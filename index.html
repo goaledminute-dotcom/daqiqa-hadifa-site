@@ -8,7 +8,7 @@
     <meta name="robots" content="index, follow" />
     <meta name="author" content="دقيقة هادفة" />
     <link rel="canonical" href="https://daqiqa-hadifa-site.vercel.app/" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://raw.githubusercontent.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://raw.githubusercontent.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="theme-color" content="#0d2b23" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -1513,6 +1513,124 @@
         *, *::before, *::after { transition: none !important; animation: none !important; }
         .reveal { transform: none; }
       }
+      /* ---------- duas + global search + notifications ---------- */
+      .duas { padding-top: clamp(3.2rem, 7vh, 4.8rem); padding-bottom: clamp(3.5rem, 8vh, 5.5rem); }
+      .search-btn { margin-inline-start: auto; }
+      @media (max-width: 64rem) { .menu-btn { margin-inline-start: 0; } .search-btn { margin-inline-start: auto; } }
+      .card-flash { outline: 3px solid var(--gold); outline-offset: 3px; }
+      .overlay {
+        position: fixed; inset: 0; z-index: 120; display: grid; place-items: start center;
+        padding: max(1rem, env(safe-area-inset-top)) 1rem 1rem;
+        background: rgba(4, 20, 16, 0.62); backdrop-filter: blur(4px);
+        overflow-y: auto; overscroll-behavior: contain;
+      }
+      .overlay[hidden] { display: none; }
+      .overlay-card {
+        width: min(42rem, 100%); margin-top: 3vh; border-radius: 1.5rem;
+        background: var(--paper); color: var(--ink);
+        border: 1px solid rgba(214, 171, 74, 0.55); box-shadow: var(--shadow);
+        padding: 1.2rem 1.25rem 1.4rem; animation: menuIn 0.22s ease;
+      }
+      .overlay-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+      .overlay-head h2 {
+        margin: 0; font-family: "Aref Ruqaa", "Amiri", serif; font-weight: 700;
+        font-size: 1.9rem; line-height: 1.55; color: var(--green-900);
+      }
+      .overlay-close {
+        flex: none; width: 2.9rem; height: 2.9rem; border-radius: 50%;
+        border: 1.5px solid rgba(18, 43, 37, 0.3); background: transparent;
+        color: var(--ink); font-size: 1.5rem; line-height: 1; display: grid; place-items: center;
+      }
+      .overlay-hint { color: var(--ink-soft); font-weight: 700; margin: 0.4rem 0 1rem; }
+      #globalSearchInput {
+        width: 100%; min-height: 3.4rem; padding: 0.5rem 1.1rem; border-radius: 999px;
+        border: 1.5px solid rgba(18, 43, 37, 0.35); background: var(--cream);
+        color: var(--ink); font: inherit; font-weight: 700; font-size: 1.05rem;
+      }
+      .search-group-title { margin: 1.1rem 0 0.45rem; font-weight: 900; color: var(--gold-deep); }
+      .search-result {
+        display: flex; align-items: center; gap: 0.7rem; width: 100%; text-align: start;
+        min-height: 3.1rem; padding: 0.45rem 0.8rem; border-radius: 0.9rem;
+        border: 1px solid rgba(18, 43, 37, 0.16); background: transparent;
+        color: var(--ink); font: inherit; font-weight: 800; cursor: pointer; margin-bottom: 0.45rem;
+      }
+      .search-result:hover, .search-result.active { background: rgba(214, 171, 74, 0.16); border-color: var(--gold); }
+      .search-result .sr-sub { display: block; font-size: 0.85rem; font-weight: 700; color: var(--ink-soft); }
+      .search-empty { text-align: center; font-weight: 800; color: var(--ink-soft); padding: 1.2rem 0 0.4rem; }
+      .notif-enable { width: 100%; min-height: 3.3rem; margin-bottom: 1rem; }
+      .notif-list { display: grid; gap: 0.5rem; margin-bottom: 1rem; }
+      .notif-row {
+        display: flex; align-items: center; gap: 0.8rem; min-height: 3.2rem;
+        padding: 0.4rem 0.9rem; border-radius: 0.95rem;
+        border: 1px solid rgba(18, 43, 37, 0.16); font-weight: 800; cursor: pointer;
+      }
+      .notif-row input { width: 1.35rem; height: 1.35rem; accent-color: var(--green-800); flex: none; }
+      .notif-row .notif-time { margin-inline-start: auto; color: var(--ink-soft); font-weight: 900; }
+      .notif-note { color: var(--ink-soft); font-weight: 700; font-size: 0.95rem; margin: 1rem 0 0; }
+      html[data-theme="dark"] .overlay-card { background: var(--green-900); color: var(--on-dark); }
+      html[data-theme="dark"] .overlay-head h2 { color: var(--gold-soft); }
+      html[data-theme="dark"] .overlay-close { color: var(--on-dark); border-color: rgba(247,239,220,0.4); }
+      html[data-theme="dark"] #globalSearchInput { background: var(--green-950); color: var(--on-dark); border-color: rgba(247,239,220,0.35); }
+      html[data-theme="dark"] .search-result { color: var(--on-dark); border-color: rgba(247,239,220,0.2); }
+      html[data-theme="dark"] .notif-row { border-color: rgba(247,239,220,0.2); }
+
+      /* ---------- sheikh series page + in-site player ---------- */
+      .seriespage { background: linear-gradient(180deg, var(--cream), #f4e9d0); padding-top: clamp(2.2rem, 5vh, 3.4rem); padding-bottom: clamp(3.5rem, 8vh, 5.5rem); }
+      .sp-back { min-height: 2.9rem; margin-bottom: 1.2rem; }
+      .sp-progress { height: 0.55rem; border-radius: 999px; background: #eadfc4; overflow: hidden; max-width: 34rem; margin-top: 0.8rem; }
+      .sp-progress i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--green-700), var(--gold)); transition: width 0.25s ease; }
+      .sp-resume { margin-top: 1rem; min-height: 3.1rem; }
+      .sp-player { margin: 1.6rem 0; scroll-margin-top: 6rem; }
+      .sp-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 1.3rem; overflow: hidden; background: #000; border: 1px solid rgba(214,171,74,0.55); box-shadow: var(--shadow); }
+      .sp-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+      .sp-now { font-family: "Aref Ruqaa", "Amiri", serif; font-weight: 700; font-size: clamp(1.4rem, 4vw, 1.9rem); line-height: 1.6; color: var(--green-900); margin: 1rem 0 0.7rem; }
+      .sp-player-btns { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+      .sp-player-btns .btn { min-height: 2.9rem; }
+      .sp-player-btns .btn[disabled] { opacity: 0.45; pointer-events: none; }
+      .sp-episodes { list-style: none; margin: 1.4rem 0 0; padding: 0; display: grid; gap: 0.7rem; }
+      @media (min-width: 62rem) { .sp-episodes { grid-template-columns: repeat(2, 1fr); } }
+      .sp-ep { display: flex; align-items: stretch; gap: 0.5rem; }
+      .sp-ep-btn {
+        flex: 1; display: flex; align-items: center; gap: 0.85rem; text-align: start;
+        padding: 0.6rem 0.8rem; border-radius: 1.1rem; cursor: pointer;
+        border: 1px solid rgba(214,171,74,0.45); background: var(--paper); color: var(--ink);
+        font: inherit; min-height: 4.6rem;
+      }
+      .sp-ep-btn:hover { border-color: var(--gold); }
+      .sp-ep.playing .sp-ep-btn { border-color: var(--gold); background: rgba(214,171,74,0.16); }
+      .sp-ep.watched .sp-ep-btn { opacity: 0.82; }
+      .sp-ep-num {
+        flex: none; width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center;
+        background: var(--green-900); color: var(--gold-soft); font-weight: 900;
+      }
+      .sp-ep.watched .sp-ep-num { background: var(--green-700); color: #fff; }
+      .sp-ep-thumb { flex: none; width: 6.2rem; aspect-ratio: 16/9; object-fit: cover; border-radius: 0.7rem; background: #000; }
+      @media (max-width: 30rem) { .sp-ep-thumb { width: 4.6rem; } }
+      .sp-ep-main { display: block; min-width: 0; }
+      .sp-ep-title { display: block; font-weight: 900; line-height: 1.55; }
+      .sp-ep-meta { display: block; color: var(--ink-soft); font-weight: 700; font-size: 0.88rem; margin-top: 0.15rem; }
+      .sp-ep-check {
+        flex: none; width: 3rem; border-radius: 1.1rem; cursor: pointer;
+        border: 1px solid rgba(18,43,37,0.3); background: transparent; color: var(--ink-soft);
+        font-size: 1.25rem; font-weight: 900;
+      }
+      .sp-ep-check[aria-pressed="true"] { background: var(--green-700); border-color: var(--green-700); color: #fff; }
+      .yt-progress {
+        padding: 0.1rem 0.7rem; border-radius: 999px; font-weight: 900; font-size: 0.85rem;
+        background: var(--green-700); color: #fff; border: 1px solid var(--green-700);
+      }
+
+      @media (max-width: 40rem) {
+        .nav { gap: 0.45rem; }
+        .brand { gap: 0.45rem; }
+        .brand-logo { width: 2.3rem; height: 2.3rem; }
+        .brand-name { font-size: 1.02rem; }
+        .brand-name .second { font-size: 0.88rem; }
+        .menu-btn, .theme-btn { width: 2.55rem; height: 2.55rem; }
+        .nav-follow { padding-inline: 0.7rem; font-size: 0.9rem; min-height: 2.55rem; }
+      }
+      .sp-ep, .sp-ep-btn { min-width: 0; }
+      .sp-ep-thumb { height: auto; }
     </style>
     <noscript>
       <style>
@@ -1522,7 +1640,8 @@
         .nav-links { display: flex !important; position: static; box-shadow: none; border: 0; background: transparent; }
         .reveal { transform: none !important; }
         .v-card[hidden] { display: flex !important; }
-      </style>
+      
+</style>
     </noscript>
   </head>
   <body>
@@ -1674,6 +1793,19 @@
         <symbol id="icon-flame" viewBox="0 0 24 24">
           <path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 21a6.2 6.2 0 0 0 6.2-6.2c0-2.6-1.3-4.4-2.7-6.1C14.3 7.2 13.2 5.4 13.2 2.8c-3 2-5 4.6-5.1 7.1-1-.7-1.7-1.8-2-3.1C4.9 8.2 4 10 4 12.2A6.2 6.2 0 0 0 12 21Z" />
         </symbol>
+        <symbol id="icon-bell" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 16.5v-5a6 6 0 1 1 12 0v5l1.6 3H4.4L6 16.5Z" />
+            <path d="M10 21a2.2 2.2 0 0 0 4 0" />
+          </g>
+        </symbol>
+        <symbol id="icon-hands" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 21v-6.5c0-2.8 1-5.5 3-7.5V4.2a1.7 1.7 0 0 1 3.4 0V9" />
+            <path d="M17 21v-6.5c0-2.8-1-5.5-3-7.5V4.2a1.7 1.7 0 0 0-3.4 0" />
+            <path d="M7 21h10" />
+          </g>
+        </symbol>
         <symbol id="icon-lock" viewBox="0 0 24 24">
           <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
             <rect x="5" y="10.5" width="14" height="9.5" rx="2" />
@@ -1783,6 +1915,9 @@
             <img class="brand-logo" decoding="async" src="data:image/jpeg;base64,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" alt="" width="160" height="160" />
             <span class="brand-name"><span>دقيقة</span><span class="second">هادفة</span></span>
           </a>
+          <button class="menu-btn search-btn" id="globalSearchBtn" type="button" aria-haspopup="dialog" aria-label="بحث شامل في الموقع">
+            <svg class="icon" aria-hidden="true"><use href="#icon-search" /></svg>
+          </button>
           <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteMenu" aria-label="افتح قائمة أقسام ومميزات الموقع">
             <svg class="icon" aria-hidden="true"><use href="#icon-menu" /></svg>
           </button>
@@ -1791,6 +1926,7 @@
             <li><a href="#videos" data-nav="videos">الفيديوهات</a></li>
             <li><a href="#series" data-nav="series">السلاسل</a></li>
             <li><a href="#adhkar" data-nav="adhkar">الأذكار</a></li>
+            <li><a href="#duas" data-nav="duas">الأدعية</a></li>
             <li><a href="#tracker" data-nav="tracker">متابعة العبادات</a></li>
           </ul>
           <div class="site-menu" id="siteMenu" hidden>
@@ -1799,9 +1935,12 @@
             <a class="site-menu-item" href="#videos" data-nav="videos"><span class="site-menu-ic"><svg class="icon" aria-hidden="true"><use href="#icon-play" fill="currentColor" /></svg></span>الفيديوهات<span class="menu-arrow" aria-hidden="true">←</span></a>
             <a class="site-menu-item" href="#series" data-nav="series"><span class="site-menu-ic"><svg class="icon" aria-hidden="true"><use href="#icon-layers" /></svg></span>السلاسل<span class="menu-arrow" aria-hidden="true">←</span></a>
             <a class="site-menu-item" href="#adhkar" data-nav="adhkar"><span class="site-menu-ic"><svg class="icon" aria-hidden="true"><use href="#icon-book" /></svg></span>الأذكار<span class="menu-arrow" aria-hidden="true">←</span></a>
+            <a class="site-menu-item" href="#duas" data-nav="duas"><span class="site-menu-ic"><svg class="icon" aria-hidden="true"><use href="#icon-hands" /></svg></span>الأدعية<span class="menu-arrow" aria-hidden="true">←</span></a>
             <a class="site-menu-item" href="#tracker" data-nav="tracker"><span class="site-menu-ic"><svg class="icon" aria-hidden="true"><use href="#icon-list-check" /></svg></span>متابعة العبادات<span class="menu-arrow" aria-hidden="true">←</span></a>
             <div class="site-menu-sep" aria-hidden="true"></div>
             <p class="site-menu-group">وصول سريع</p>
+            <button class="site-menu-item" type="button" data-menu-action="search"><span class="site-menu-ic"><svg class="icon" aria-hidden="true"><use href="#icon-search" /></svg></span>بحث شامل<span class="menu-arrow" aria-hidden="true">←</span></button>
+            <button class="site-menu-item" type="button" data-menu-action="notifications"><span class="site-menu-ic"><svg class="icon" aria-hidden="true"><use href="#icon-bell" /></svg></span>تنبيهات الصلاة والأذكار<span class="menu-arrow" aria-hidden="true">←</span></button>
             <button class="site-menu-item" type="button" data-menu-action="favorites"><span class="site-menu-ic"><svg class="icon" aria-hidden="true"><use href="#icon-heart" /></svg></span>المفضلة<span class="menu-arrow" aria-hidden="true">←</span></button>
             <a class="site-menu-item" href="#ramadan" data-menu-action="ramadan"><span class="site-menu-ic"><svg class="icon" aria-hidden="true"><use href="#icon-lantern" /></svg></span>عدّاد رمضان<span class="menu-arrow" aria-hidden="true">←</span></a>
             <a class="site-menu-item" href="#tasbih" data-menu-action="tasbih"><span class="site-menu-ic"><svg class="icon" aria-hidden="true"><use href="#icon-beads" /></svg></span>السبحة الإلكترونية<span class="menu-arrow" aria-hidden="true">←</span></a>
@@ -3037,6 +3176,34 @@
       </section>
       </div>
 
+
+      <div class="view" id="view-seriespage">
+      <section class="seriespage" id="seriespage" aria-labelledby="spTitle">
+        <div class="wrap">
+          <button class="btn btn-ghost sp-back" id="spBack" type="button">→ رجوع للسلاسل</button>
+          <div class="sec-head">
+            <div class="titles">
+              <p class="sec-label"><svg aria-hidden="true"><use href="#icon-play" /></svg><span id="spSheikh"></span></p>
+              <h1 class="sec-title" id="spTitle" tabindex="-1"></h1>
+              <p class="lead" id="spProgressText" aria-live="polite"></p>
+              <div class="sp-progress" aria-hidden="true"><i id="spProgressFill"></i></div>
+              <button class="btn btn-gold sp-resume" id="spResume" type="button" hidden></button>
+            </div>
+          </div>
+          <div class="sp-player" id="spPlayer" hidden>
+            <div class="sp-frame" id="spFrame"></div>
+            <h2 class="sp-now" id="spNowTitle"></h2>
+            <div class="sp-player-btns">
+              <button class="btn btn-ghost" id="spPrev" type="button">الحلقة اللي قبلها</button>
+              <button class="btn btn-ghost" id="spNext" type="button">الحلقة اللي بعدها</button>
+              <a class="btn btn-ghost" id="spYoutube" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer">افتحها على يوتيوب</a>
+            </div>
+          </div>
+          <ol class="sp-episodes" id="spEpisodes"></ol>
+          <p class="adhkar-source">الحلقات بتشتغل جوه الموقع من يوتيوب، وتقدّمك بيتحفظ على جهازك بس.</p>
+        </div>
+      </section>
+      </div>
       <div class="view" id="view-adhkar">
       <!-- 3) Adhkar -->
       <section class="adhkar" id="adhkar" aria-labelledby="adhkar-title">
@@ -3089,6 +3256,34 @@
         </div>
       </section>
 
+      </div>
+
+      <div class="view" id="view-duas">
+      <section class="adhkar duas" id="duas" aria-labelledby="duas-title">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <div class="titles">
+              <p class="sec-label"><svg aria-hidden="true"><use href="#icon-hands" /></svg>ادعُ ربك</p>
+              <h1 class="sec-title" id="duas-title" tabindex="-1">الأدعية<span class="dot">.</span></h1>
+              <p class="lead">أدعية من القرآن والسنة بصياغة حصن المسلم، مرتّبة حسب حاجتك: الهم والحزن، الرزق وقضاء الدين، الشفاء، السفر، الاستخارة، وأدعية جامعة. دوس «قرأته» بعد ما تدعي، وعلّم على القلب عشان تحفظ دعاءك في المفضلة.</p>
+            </div>
+          </div>
+          <div class="adhkar-tabs" id="duasTabs" role="tablist" aria-label="فئات الأدعية"></div>
+          <div id="duasPanel" role="tabpanel" aria-labelledby="duas-tab-hamm">
+          <div class="adhkar-head">
+            <h2 id="duasCatTitle">الهم والحزن والكرب</h2>
+            <span class="adhkar-progress" id="duasProgress" aria-live="polite"></span>
+            <button class="btn btn-ghost adhkar-fav-toggle" id="duasFavToggle" type="button" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-heart" /></svg>المفضلة فقط</button>
+            <button class="btn btn-ghost" id="duasResetCat" type="button">تصفير الفئة</button>
+          </div>
+          <div class="adhkar-grid" id="duasGrid"></div>
+          <p class="adhkar-empty" id="duasEmpty" hidden>لسه ما ضفتش أدعية للمفضلة. دوس على القلب على أي دعاء عشان يظهر هنا وتوصله بسرعة.</p>
+          <p class="adhkar-done-msg" id="duasDoneMsg" aria-live="polite"></p>
+          </div>
+          <p class="adhkar-source">نصوص الأدعية بصياغة <a href="https://hisnmuslim.com/i/ar/1" target="_blank" rel="noopener noreferrer">حصن المسلم</a>، ومصدر كل دعاء مكتوب على بطاقته.</p>
+          <noscript><p class="noscript-note">الأدعية محتاجة تفعيل الجافاسكربت في المتصفح عشان تظهر.</p></noscript>
+        </div>
+      </section>
       </div>
       <div class="view" id="view-tracker">
       <!-- 4) Worship tracker -->
@@ -3171,6 +3366,32 @@
       </div>
     </footer>
 
+
+    <div class="overlay" id="searchOverlay" hidden>
+      <div class="overlay-card" role="dialog" aria-modal="true" aria-labelledby="searchTitle">
+        <div class="overlay-head">
+          <h2 id="searchTitle">بحث شامل</h2>
+          <button class="overlay-close" id="searchClose" type="button" aria-label="اقفل البحث">×</button>
+        </div>
+        <label class="sr-only" for="globalSearchInput">دوّر في الفيديوهات والأذكار والأدعية والسلاسل</label>
+        <input id="globalSearchInput" type="search" autocomplete="off" placeholder="دوّر في الفيديوهات والأذكار والأدعية والسلاسل…" />
+        <p class="overlay-hint" id="searchHint">اكتب كلمة واحدة على الأقل، زي: توبة، دين، استخارة، شفاء.</p>
+        <div class="search-results" id="searchResults" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="overlay" id="notifOverlay" hidden>
+      <div class="overlay-card" role="dialog" aria-modal="true" aria-labelledby="notifTitle">
+        <div class="overlay-head">
+          <h2 id="notifTitle">تنبيهات الصلاة والأذكار</h2>
+          <button class="overlay-close" id="notifClose" type="button" aria-label="اقفل التنبيهات">×</button>
+        </div>
+        <p class="overlay-hint" id="notifStatus" aria-live="polite"></p>
+        <button class="btn btn-gold notif-enable" id="notifEnable" type="button">فعّل التنبيهات</button>
+        <div class="notif-list" id="notifList"></div>
+        <button class="btn btn-ghost" id="notifTest" type="button">جرّب تنبيه دلوقتي</button>
+        <p class="notif-note">بصراحة: التنبيهات بتشتغل وانت فاتح الموقع أو مثبّته كتطبيق ولسه شغال في الخلفية. لو قفلت المتصفح خالص، المتصفح مش بيقدر يبعت تنبيه من غير سيرفر إشعارات، فما تعتمدش عليها اعتماد كامل لصلاة الفجر.</p>
+      </div>
+    </div>
     <div class="share-menu" id="shareMenu" role="menu" aria-label="خيارات المشاركة" hidden>
       <a id="shareWhats" href="https://wa.me/" target="_blank" rel="noopener noreferrer" role="menuitem">
         <svg class="icon" aria-hidden="true"><use href="#icon-whatsapp" /></svg>
@@ -3198,12 +3419,12 @@
 
         /* ---------- favorites: videos + adhkar, saved on this device ---------- */
         var FAV_KEY = "dq-favs-v1";
-        var favs = { videos: {}, adhkar: {} };
+        var favs = { videos: {}, adhkar: {}, duas: {} };
         (function loadFavs() {
           try {
             var raw = JSON.parse(window.localStorage.getItem(FAV_KEY) || "null");
             if (!raw || typeof raw !== "object") return;
-            ["videos", "adhkar"].forEach(function (kind) {
+            ["videos", "adhkar", "duas"].forEach(function (kind) {
               if (Array.isArray(raw[kind])) {
                 raw[kind].slice(0, 1000).forEach(function (id) {
                   if (typeof id === "string" && id && id.length <= 120) favs[kind][id] = true;
@@ -3215,7 +3436,7 @@
         function saveFavs() {
           try {
             window.localStorage.setItem(FAV_KEY, JSON.stringify({
-              videos: Object.keys(favs.videos), adhkar: Object.keys(favs.adhkar)
+              videos: Object.keys(favs.videos), adhkar: Object.keys(favs.adhkar), duas: Object.keys(favs.duas)
             }));
           } catch (e) { /* storage unavailable: favorites last this visit */ }
         }
@@ -3257,6 +3478,13 @@
                 var chip = document.querySelector('.series-chip[data-series-key="favorites"]');
                 if (chip) chip.focus({ preventScroll: true });
               }
+            }
+          }
+          if (kind === "duas" && typeof duasFavOnly !== "undefined" && duasFavOnly) {
+            renderDuas();
+            if (!nowFav) {
+              var dtgl = document.getElementById("duasFavToggle");
+              if (dtgl) dtgl.focus({ preventScroll: true });
             }
           }
           if (kind === "adhkar" && adhkarFavOnly) {
@@ -3335,6 +3563,8 @@
               var action = actionEl.getAttribute("data-menu-action");
               closeMenu();
               if (action === "favorites") { goFavorites(); return; }
+              if (action === "search") { openGlobalSearch(); return; }
+              if (action === "notifications") { openNotifPanel(); return; }
               if (action === "ramadan") { goAnchor("home", "ramadan"); return; }
               if (action === "tasbih") { goAnchor("adhkar", "tasbih"); return; }
             }
@@ -3383,13 +3613,15 @@
         }
 
         /* ---------- sections: one view at a time, hash deep-links ---------- */
-        var VIEWS = ["home", "videos", "series", "adhkar", "tracker"];
+        var VIEWS = ["home", "videos", "series", "adhkar", "duas", "tracker", "seriespage"];
         var VIEW_TITLES = {
           home: "دقيقة هادفة | ١٤٢٧هـ — فيديوهات قصيرة، أذكار، مواقيت الصلاة",
           videos: "الفيديوهات | دقيقة هادفة",
           series: "السلاسل | دقيقة هادفة",
           adhkar: "الأذكار | دقيقة هادفة",
-          tracker: "متابعة العبادات | دقيقة هادفة"
+          duas: "الأدعية | دقيقة هادفة",
+          tracker: "متابعة العبادات | دقيقة هادفة",
+          seriespage: "السلاسل | دقيقة هادفة"
         };
         var HOME_ANCHORS = { top: "home", dhikr: "dhikr", follow: "follow", ramadan: "ramadan" };
         var libraryBlock = document.getElementById("libraryBlock");
@@ -3400,6 +3632,9 @@
         var currentView = "home";
         function showView(name, anchorId) {
           if (VIEWS.indexOf(name) === -1) name = "home";
+          if (name !== "seriespage" && typeof stopPlayer === "function" &&
+              document.getElementById("spFrame") &&
+              document.getElementById("spFrame").firstChild) stopPlayer();
           currentView = name;
           VIEWS.forEach(function (v) {
             document.getElementById("view-" + v).classList.toggle("active", v === name);
@@ -3411,7 +3646,7 @@
           }
           Array.prototype.forEach.call(
             document.querySelectorAll("[data-nav]"), function (a) {
-              if (a.getAttribute("data-nav") === name) a.setAttribute("aria-current", "page");
+              if (a.getAttribute("data-nav") === (name === "seriespage" ? "series" : name)) a.setAttribute("aria-current", "page");
               else a.removeAttribute("aria-current");
             });
           document.title = VIEW_TITLES[name];
@@ -3434,8 +3669,13 @@
           var hash = (location.hash || "").replace(/^#/, "");
           if (!hash || hash === "main") return;
           if (VIEWS.indexOf(hash) !== -1) { showView(hash); return; }
+          var spMatch = hash.match(/^series\/([a-z-]+)(?:\/(\d+))?$/);
+          if (spMatch && typeof openSeriesPage === "function" &&
+              openSeriesPage(spMatch[1], spMatch[2] ? +spMatch[2] : 0)) return;
           if (hash === "tasbih") { showView("adhkar", "tasbih"); return; }
           if (hash === "favorites") { goFavorites(); return; }
+          if (hash === "search") { openGlobalSearch(); return; }
+          if (hash === "notifications") { openNotifPanel(); return; }
           if (HOME_ANCHORS[hash]) { showView("home", HOME_ANCHORS[hash]); return; }
           /* unknown hash: leave the page as it is */
         }
@@ -5684,6 +5924,901 @@
         }).filter(function (i) { return i.title && i.url; }));
         /* share buttons on the embedded library cards */
         videoCards.forEach(function (c) { decorateVideoCard(c); });
+
+
+
+        /* ---------- duas (الأدعية): Hisnul Muslim, categorized ---------- */
+        var DUAS = [
+          { key: "hamm", title: "الهم والحزن والكرب", items: [
+            { name: "اللهم إني عبدك ابن عبدك", repeat: 1, note: "رواه أحمد، وصححه الألباني — حصن المسلم",
+              text: "اللَّهُمَّ إِنِّي عَبْدُكَ، ابْنُ عَبْدِكَ، ابْنُ أَمَتِكَ، نَاصِيَتِي بِيَدِكَ، مَاضٍ فِيَّ حُكْمُكَ، عَدْلٌ فِيَّ قَضَاؤُكَ، أَسْأَلُكَ بِكُلِّ اسْمٍ هُوَ لَكَ، سَمَّيْتَ بِهِ نَفْسَكَ، أَوْ أَنْزَلْتَهُ فِي كِتَابِكَ، أَوْ عَلَّمْتَهُ أَحَدًا مِنْ خَلْقِكَ، أَوِ اسْتَأْثَرْتَ بِهِ فِي عِلْمِ الْغَيْبِ عِنْدَكَ، أَنْ تَجْعَلَ الْقُرْآنَ رَبِيعَ قَلْبِي، وَنُورَ صَدْرِي، وَجَلَاءَ حُزْنِي، وَذَهَابَ هَمِّي" },
+            { name: "اللهم إني أعوذ بك من الهم والحزن", repeat: 1, note: "رواه البخاري — حصن المسلم",
+              text: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ" },
+            { name: "دعاء الكرب", repeat: 1, note: "متفق عليه — حصن المسلم",
+              text: "لَا إِلَهَ إِلَّا اللَّهُ الْعَظِيمُ الْحَلِيمُ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ السَّمَاوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ" },
+            { name: "اللهم رحمتك أرجو", repeat: 1, note: "رواه أبو داود وأحمد، وحسّنه الألباني — حصن المسلم",
+              text: "اللَّهُمَّ رَحْمَتَكَ أَرْجُو، فَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ، وَأَصْلِحْ لِي شَأْنِي كُلَّهُ، لَا إِلَهَ إِلَّا أَنْتَ" },
+            { name: "دعوة ذي النون", repeat: 1, note: "رواه الترمذي والحاكم، وصححه الألباني — حصن المسلم",
+              text: "لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ" },
+            { name: "يا حي يا قيوم", repeat: 1, note: "رواه الترمذي والحاكم، وصححه الألباني — حصن المسلم",
+              text: "يَا حَيُّ يَا قَيُّومُ، بِرَحْمَتِكَ أَسْتَغِيثُ" },
+            { name: "الله الله ربي لا أشرك به شيئًا", repeat: 1, note: "رواه أبو داود وابن ماجه، وحسّنه الألباني — حصن المسلم",
+              text: "اللَّهُ اللَّهُ رَبِّي، لَا أُشْرِكُ بِهِ شَيْئًا" },
+            { name: "حسبنا الله ونعم الوكيل", repeat: 1, note: "رواه البخاري — حصن المسلم",
+              text: "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ" },
+            { name: "دعاء من أصيب بمصيبة", repeat: 1, note: "رواه مسلم — حصن المسلم",
+              text: "إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ، اللَّهُمَّ أْجُرْنِي فِي مُصِيبَتِي، وَأَخْلِفْ لِي خَيْرًا مِنْهَا" },
+            { name: "ما يقول من استصعب عليه أمر", repeat: 1, note: "رواه ابن حبان، وصححه الألباني — حصن المسلم",
+              text: "اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا، وَأَنْتَ تَجْعَلُ الْحَزْنَ إِذَا شِئْتَ سَهْلًا" }
+          ] },
+          { key: "rizq", title: "الرزق وقضاء الدين", items: [
+            { name: "اللهم اكفني بحلالك عن حرامك", repeat: 1, note: "رواه الترمذي، وحسّنه الألباني — حصن المسلم",
+              text: "اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ" },
+            { name: "اللهم إني أعوذ بك من الهم والحزن وضلع الدين", repeat: 1, note: "رواه البخاري — حصن المسلم",
+              text: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ" },
+            { name: "اللهم إني أسألك علمًا نافعًا ورزقًا طيبًا", repeat: 1, note: "رواه ابن ماجه، وصححه الألباني — حصن المسلم، ويُقال بعد سلام الفجر",
+              text: "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا" },
+            { name: "اللهم اقض عنا الدين وأغننا من الفقر", repeat: 1, note: "رواه مسلم — حصن المسلم",
+              text: "اللَّهُمَّ رَبَّ السَّمَاوَاتِ السَّبْعِ وَرَبَّ الْأَرْضِ، وَرَبَّ الْعَرْشِ الْعَظِيمِ، رَبَّنَا وَرَبَّ كُلِّ شَيْءٍ، فَالِقَ الْحَبِّ وَالنَّوَى، وَمُنْزِلَ التَّوْرَاةِ وَالْإِنْجِيلِ وَالْفُرْقَانِ، أَعُوذُ بِكَ مِنْ شَرِّ كُلِّ شَيْءٍ أَنْتَ آخِذٌ بِنَاصِيَتِهِ، اللَّهُمَّ أَنْتَ الْأَوَّلُ فَلَيْسَ قَبْلَكَ شَيْءٌ، وَأَنْتَ الْآخِرُ فَلَيْسَ بَعْدَكَ شَيْءٌ، وَأَنْتَ الظَّاهِرُ فَلَيْسَ فَوْقَكَ شَيْءٌ، وَأَنْتَ الْبَاطِنُ فَلَيْسَ دُونَكَ شَيْءٌ، اقْضِ عَنَّا الدَّيْنَ وَأَغْنِنَا مِنَ الْفَقْرِ" }
+          ] },
+          { key: "shifa", title: "الشفاء", items: [
+            { name: "اللهم رب الناس أذهب الباس", repeat: 1, note: "متفق عليه — حصن المسلم",
+              text: "اللَّهُمَّ رَبَّ النَّاسِ، أَذْهِبِ الْبَاسَ، اشْفِ أَنْتَ الشَّافِي، لَا شِفَاءَ إِلَّا شِفَاؤُكَ، شِفَاءً لَا يُغَادِرُ سَقَمًا" },
+            { name: "أسأل الله العظيم رب العرش العظيم أن يشفيك", repeat: 7, note: "يُقال عند عيادة المريض سبع مرات — رواه أبو داود والترمذي، وصححه الألباني — حصن المسلم",
+              text: "أَسْأَلُ اللَّهَ الْعَظِيمَ، رَبَّ الْعَرْشِ الْعَظِيمِ، أَنْ يَشْفِيَكَ" },
+            { name: "بسم الله أرقيك", repeat: 1, note: "رواه مسلم — حصن المسلم",
+              text: "بِسْمِ اللَّهِ أَرْقِيكَ، مِنْ كُلِّ شَيْءٍ يُؤْذِيكَ، مِنْ شَرِّ كُلِّ نَفْسٍ أَوْ عَيْنِ حَاسِدٍ، اللَّهُ يَشْفِيكَ، بِسْمِ اللَّهِ أَرْقِيكَ" },
+            { name: "ضع يدك على ما يؤلمك وقل", repeat: 1, note: "رواه مسلم — حصن المسلم: قل «بسم الله» ثلاثًا، ثم الدعاء سبع مرات",
+              text: "بِسْمِ اللَّهِ (ثلاثًا)، أَعُوذُ بِاللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ (سبع مرات)" },
+            { name: "اللهم إني أسألك العفو والعافية", repeat: 1, note: "رواه أبو داود وابن ماجه، وصححه الألباني — حصن المسلم",
+              text: "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي" }
+          ] },
+          { key: "safar", title: "السفر", items: [
+            { name: "دعاء السفر", repeat: 1, note: "رواه مسلم — حصن المسلم",
+              text: "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ، اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَلِيفَةُ فِي الْأَهْلِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ الْمَنْظَرِ، وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالْأَهْلِ" },
+            { name: "دعاء الرجوع من السفر", repeat: 1, note: "رواه مسلم — حصن المسلم: يقول دعاء السفر ويزيد",
+              text: "آيِبُونَ، تَائِبُونَ، عَابِدُونَ، لِرَبِّنَا حَامِدُونَ" },
+            { name: "دعاء المقيم للمسافر", repeat: 1, note: "رواه الترمذي، وصححه الألباني — حصن المسلم",
+              text: "أَسْتَوْدِعُ اللَّهَ دِينَكَ، وَأَمَانَتَكَ، وَخَوَاتِيمَ عَمَلِكَ" },
+            { name: "دعاء المسافر للمقيم", repeat: 1, note: "رواه أحمد، وصححه الألباني — حصن المسلم",
+              text: "أَسْتَوْدِعُكُمُ اللَّهَ الَّذِي لَا تَضِيعُ وَدَائِعُهُ" },
+            { name: "دعاء دخول قرية أو بلدة", repeat: 1, note: "رواه الحاكم، وحسّنه الألباني — حصن المسلم",
+              text: "اللَّهُمَّ رَبَّ السَّمَاوَاتِ السَّبْعِ وَمَا أَظْلَلْنَ، وَرَبَّ الْأَرَضِينَ السَّبْعِ وَمَا أَقْلَلْنَ، وَرَبَّ الشَّيَاطِينِ وَمَا أَضْلَلْنَ، وَرَبَّ الرِّيَاحِ وَمَا ذَرَيْنَ، أَسْأَلُكَ خَيْرَ هَذِهِ الْقَرْيَةِ، وَخَيْرَ أَهْلِهَا، وَخَيْرَ مَا فِيهَا، وَأَعُوذُ بِكَ مِنْ شَرِّهَا، وَشَرِّ أَهْلِهَا، وَشَرِّ مَا فِيهَا" },
+            { name: "دعاء من نزل منزلًا", repeat: 1, note: "رواه مسلم — حصن المسلم",
+              text: "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ" }
+          ] },
+          { key: "istikhara", title: "الاستخارة", items: [
+            { name: "دعاء الاستخارة", repeat: 1, note: "رواه البخاري — حصن المسلم: يُصلّي ركعتين من غير الفريضة ثم يقول، ويُسمّي حاجته مكان «هذا الأمر»",
+              text: "اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ، وَأَسْتَقْدِرُكَ بِقُدْرَتِكَ، وَأَسْأَلُكَ مِنْ فَضْلِكَ الْعَظِيمِ، فَإِنَّكَ تَقْدِرُ وَلَا أَقْدِرُ، وَتَعْلَمُ وَلَا أَعْلَمُ، وَأَنْتَ عَلَّامُ الْغُيُوبِ، اللَّهُمَّ إِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الْأَمْرَ خَيْرٌ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي — أَوْ قَالَ: عَاجِلِ أَمْرِي وَآجِلِهِ — فَاقْدُرْهُ لِي وَيَسِّرْهُ لِي، ثُمَّ بَارِكْ لِي فِيهِ، وَإِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الْأَمْرَ شَرٌّ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي — أَوْ قَالَ: عَاجِلِ أَمْرِي وَآجِلِهِ — فَاصْرِفْهُ عَنِّي وَاصْرِفْنِي عَنْهُ، وَاقْدُرْ لِيَ الْخَيْرَ حَيْثُ كَانَ، ثُمَّ أَرْضِنِي بِهِ" }
+          ] },
+          { key: "jami", title: "أدعية جامعة", items: [
+            { name: "ربنا آتنا في الدنيا حسنة", repeat: 1, note: "سورة البقرة: ٢٠١، وكان النبي ﷺ يُكثر منها (متفق عليه)",
+              text: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ" },
+            { name: "يا مقلب القلوب ثبت قلبي على دينك", repeat: 1, note: "رواه الترمذي، وصححه الألباني",
+              text: "يَا مُقَلِّبَ الْقُلُوبِ، ثَبِّتْ قَلْبِي عَلَى دِينِكَ" },
+            { name: "اللهم آت نفسي تقواها", repeat: 1, note: "رواه مسلم",
+              text: "اللَّهُمَّ آتِ نَفْسِي تَقْوَاهَا، وَزَكِّهَا أَنْتَ خَيْرُ مَنْ زَكَّاهَا، أَنْتَ وَلِيُّهَا وَمَوْلَاهَا" },
+            { name: "اللهم إني أسألك من الخير كله", repeat: 1, note: "رواه ابن ماجه، وصححه الألباني",
+              text: "اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنَ الْخَيْرِ كُلِّهِ، عَاجِلِهِ وَآجِلِهِ، مَا عَلِمْتُ مِنْهُ وَمَا لَمْ أَعْلَمْ، وَأَعُوذُ بِكَ مِنَ الشَّرِّ كُلِّهِ، عَاجِلِهِ وَآجِلِهِ، مَا عَلِمْتُ مِنْهُ وَمَا لَمْ أَعْلَمْ، اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ خَيْرِ مَا سَأَلَكَ عَبْدُكَ وَنَبِيُّكَ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا عَاذَ بِهِ عَبْدُكَ وَنَبِيُّكَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْجَنَّةَ وَمَا قَرَّبَ إِلَيْهَا مِنْ قَوْلٍ أَوْ عَمَلٍ، وَأَعُوذُ بِكَ مِنَ النَّارِ وَمَا قَرَّبَ إِلَيْهَا مِنْ قَوْلٍ أَوْ عَمَلٍ، وَأَسْأَلُكَ أَنْ تَجْعَلَ كُلَّ قَضَاءٍ قَضَيْتَهُ لِي خَيْرًا" },
+            { name: "اللهم أعني على ذكرك وشكرك وحسن عبادتك", repeat: 1, note: "رواه أبو داود والنسائي، وصححه الألباني — حصن المسلم",
+              text: "اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ، وَشُكْرِكَ، وَحُسْنِ عِبَادَتِكَ" },
+            { name: "سيد الاستغفار", repeat: 1, note: "رواه البخاري — حصن المسلم",
+              text: "اللَّهُمَّ أَنْتَ رَبِّي، لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي، فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ" }
+          ] }
+        ];
+        var duasTabsEl = document.getElementById("duasTabs");
+        var duasGridEl = document.getElementById("duasGrid");
+        var duasTitleEl = document.getElementById("duasCatTitle");
+        var duasProgressEl = document.getElementById("duasProgress");
+        var duasDoneMsgEl = document.getElementById("duasDoneMsg");
+        var duasEmptyEl = document.getElementById("duasEmpty");
+        var duasFavToggleEl = document.getElementById("duasFavToggle");
+        var duasState = {};
+        DUAS.forEach(function (cat) {
+          duasState[cat.key] = cat.items.map(function (item) { return item.repeat; });
+        });
+        var duasCurrent = "hamm";
+        var duasFavOnly = false;
+        var duasCardEls = [];
+        function duasFavId(cat, item) {
+          var str = cat.key + "|" + item.name + "|" + item.text;
+          var hh = 5381;
+          for (var i = 0; i < str.length; i++) hh = ((hh << 5) + hh + str.charCodeAt(i)) >>> 0;
+          return cat.key + ":" + hh.toString(36);
+        }
+        function duasCat() {
+          for (var i = 0; i < DUAS.length; i++) if (DUAS[i].key === duasCurrent) return DUAS[i];
+          return DUAS[0];
+        }
+        function duasEntries() {
+          var out = [];
+          if (duasFavOnly) {
+            DUAS.forEach(function (cat) {
+              cat.items.forEach(function (item, i) {
+                if (isFav("duas", duasFavId(cat, item))) out.push({ cat: cat, item: item, i: i });
+              });
+            });
+          } else {
+            var cat = duasCat();
+            cat.items.forEach(function (item, i) { out.push({ cat: cat, item: item, i: i }); });
+          }
+          return out;
+        }
+        function updateDuasCard(listIdx) {
+          var els = duasCardEls[listIdx];
+          if (!els) return;
+          var item = els.entry.item;
+          var remain = duasState[els.entry.cat.key][els.entry.i];
+          var done = remain <= 0;
+          els.card.classList.toggle("done", done);
+          els.barFill.style.width = ((item.repeat - remain) / item.repeat * 100) + "%";
+          els.btn.textContent = "";
+          if (done) {
+            els.btn.textContent = "تم ✓ تقبّل الله";
+            els.btn.setAttribute("aria-label", "تم ✓ تقبّل الله — " + item.name);
+          } else if (item.repeat === 1) {
+            els.btn.textContent = "قرأته ودعيت به ✓";
+            els.btn.setAttribute("aria-label", "قرأته ودعيت به ✓ — " + item.name);
+          } else {
+            var remainEl = document.createElement("span");
+            remainEl.className = "remain";
+            remainEl.textContent = ar(remain);
+            var labelEl = document.createElement("span");
+            labelEl.textContent = "متبقّي من " + ar(item.repeat) + " — اضغط للعدّ";
+            els.btn.appendChild(remainEl);
+            els.btn.appendChild(labelEl);
+            els.btn.setAttribute("aria-label", ar(remain) + " متبقّي من " + ar(item.repeat) + " — اضغط للعدّ — " + item.name);
+          }
+        }
+        function updateDuasProgress() {
+          var entries = duasEntries();
+          if (!entries.length) { duasProgressEl.textContent = ""; duasDoneMsgEl.textContent = ""; return; }
+          var doneCount = entries.filter(function (en) {
+            return duasState[en.cat.key][en.i] <= 0;
+          }).length;
+          duasProgressEl.textContent = "دعوت بـ" + ar(doneCount) + " من " + ar(entries.length) + " دعاء";
+          duasDoneMsgEl.textContent = doneCount === entries.length
+            ? "تقبّل الله دعاءك، وآتاك سؤلك." : "";
+        }
+        function renderDuas() {
+          if (!duasGridEl) return;
+          var cat = duasCat();
+          var entries = duasEntries();
+          duasTitleEl.textContent = duasFavOnly ? "الأدعية المفضلة" : cat.title;
+          Array.prototype.forEach.call(duasTabsEl.children, function (tab) {
+            var selected = !duasFavOnly && tab.getAttribute("data-cat") === cat.key;
+            tab.setAttribute("aria-selected", selected ? "true" : "false");
+            tab.tabIndex = selected || (duasFavOnly && tab === duasTabsEl.children[0]) ? 0 : -1;
+          });
+          var panel = document.getElementById("duasPanel");
+          if (panel) panel.setAttribute("aria-labelledby",
+            duasFavOnly ? "duas-title" : "duas-tab-" + cat.key);
+          var resetBtn = document.getElementById("duasResetCat");
+          if (resetBtn) resetBtn.textContent = duasFavOnly ? "تصفير المفضلة" : "تصفير الفئة";
+          if (duasEmptyEl) duasEmptyEl.hidden = !(duasFavOnly && entries.length === 0);
+          duasGridEl.textContent = "";
+          duasCardEls = [];
+          entries.forEach(function (entry, listIdx) {
+            var item = entry.item;
+            var card = document.createElement("article");
+            card.className = "adhkar-card";
+            card.setAttribute("data-dua-name", item.name);
+            var top = document.createElement("div");
+            top.className = "adhkar-card-top";
+            var nameEl = document.createElement("span");
+            nameEl.className = "adhkar-name";
+            nameEl.textContent = duasFavOnly ? item.name + " — " + entry.cat.title : item.name;
+            var repeatEl = document.createElement("span");
+            repeatEl.className = "adhkar-repeat";
+            repeatEl.textContent = repeatLabel(item.repeat, false);
+            top.appendChild(nameEl);
+            top.appendChild(repeatEl);
+            card.appendChild(top);
+            var textEl = document.createElement("p");
+            textEl.className = "adhkar-text";
+            textEl.textContent = item.text;
+            card.appendChild(textEl);
+            if (item.note) {
+              var noteEl = document.createElement("p");
+              noteEl.className = "adhkar-note";
+              noteEl.textContent = item.note;
+              card.appendChild(noteEl);
+            }
+            var bar = document.createElement("div");
+            bar.className = "adhkar-bar";
+            bar.setAttribute("aria-hidden", "true");
+            var barFill = document.createElement("i");
+            bar.appendChild(barFill);
+            card.appendChild(bar);
+            var foot = document.createElement("div");
+            foot.className = "adhkar-foot";
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "adhkar-count-btn";
+            btn.addEventListener("click", function () {
+              var state = duasState[entry.cat.key];
+              if (state[entry.i] <= 0) return;
+              state[entry.i] -= 1;
+              buzz(state[entry.i] === 0 ? 60 : 12);
+              updateDuasCard(listIdx);
+              updateDuasProgress();
+            });
+            var reset = document.createElement("button");
+            reset.type = "button";
+            reset.className = "adhkar-reset";
+            reset.textContent = "↺";
+            reset.setAttribute("aria-label", "تصفير عدّاد " + item.name);
+            reset.title = "تصفير هذا الدعاء";
+            reset.addEventListener("click", function () {
+              duasState[entry.cat.key][entry.i] = item.repeat;
+              updateDuasCard(listIdx);
+              updateDuasProgress();
+            });
+            foot.appendChild(btn);
+            foot.appendChild(makeFavButton("adhkar-fav", "duas",
+              duasFavId(entry.cat, item), item.name));
+            foot.appendChild(makeShareButton("adhkar-share",
+              "شارك دعاء «" + item.name + "»",
+              function () {
+                return {
+                  title: item.name + " — دقيقة هادفة",
+                  text: item.name + ": " + item.text + (item.note ? " (" + item.note + ")" : ""),
+                  url: SITE_URL + "#duas"
+                };
+              }));
+            foot.appendChild(reset);
+            card.appendChild(foot);
+            duasGridEl.appendChild(card);
+            duasCardEls.push({ card: card, btn: btn, barFill: barFill, entry: entry });
+            updateDuasCard(listIdx);
+          });
+          updateDuasProgress();
+        }
+        if (duasTabsEl) {
+          DUAS.forEach(function (cat) {
+            var tab = document.createElement("button");
+            tab.type = "button";
+            tab.className = "adhkar-tab";
+            tab.id = "duas-tab-" + cat.key;
+            tab.setAttribute("role", "tab");
+            tab.setAttribute("data-cat", cat.key);
+            tab.setAttribute("aria-controls", "duasPanel");
+            tab.setAttribute("aria-selected", cat.key === duasCurrent ? "true" : "false");
+            tab.tabIndex = cat.key === duasCurrent ? 0 : -1;
+            tab.textContent = cat.title;
+            tab.addEventListener("click", function () {
+              duasCurrent = cat.key;
+              duasFavOnly = false;
+              if (duasFavToggleEl) duasFavToggleEl.setAttribute("aria-pressed", "false");
+              renderDuas();
+            });
+            duasTabsEl.appendChild(tab);
+          });
+          duasTabsEl.addEventListener("keydown", function (e) {
+            var tabs = Array.prototype.slice.call(duasTabsEl.children);
+            var idx = tabs.indexOf(document.activeElement);
+            if (idx === -1) return;
+            var next = null;
+            if (e.key === "ArrowLeft") next = tabs[(idx + 1) % tabs.length];
+            else if (e.key === "ArrowRight") next = tabs[(idx - 1 + tabs.length) % tabs.length];
+            else if (e.key === "Home") next = tabs[0];
+            else if (e.key === "End") next = tabs[tabs.length - 1];
+            if (!next) return;
+            e.preventDefault();
+            duasCurrent = next.getAttribute("data-cat");
+            duasFavOnly = false;
+            if (duasFavToggleEl) duasFavToggleEl.setAttribute("aria-pressed", "false");
+            renderDuas();
+            next.focus();
+          });
+          document.getElementById("duasResetCat").addEventListener("click", function () {
+            duasEntries().forEach(function (entry) {
+              duasState[entry.cat.key][entry.i] = entry.item.repeat;
+            });
+            duasCardEls.forEach(function (_, listIdx) { updateDuasCard(listIdx); });
+            updateDuasProgress();
+          });
+          if (duasFavToggleEl) {
+            duasFavToggleEl.addEventListener("click", function () {
+              duasFavOnly = !duasFavOnly;
+              duasFavToggleEl.setAttribute("aria-pressed", duasFavOnly ? "true" : "false");
+              renderDuas();
+            });
+          }
+          renderDuas();
+        }
+
+        /* ---------- global search: videos + adhkar + duas + series ---------- */
+        var searchOverlayEl = document.getElementById("searchOverlay");
+        var searchInputEl = document.getElementById("globalSearchInput");
+        var searchResultsEl = document.getElementById("searchResults");
+        var searchHintEl = document.getElementById("searchHint");
+        var searchLastFocus = null;
+        function flashCard(card) {
+          if (!card) return;
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+          card.classList.add("card-flash");
+          setTimeout(function () { card.classList.remove("card-flash"); }, 2400);
+        }
+        function goToAdhkar(catKey, itemIdx) {
+          adhkarCurrent = catKey;
+          adhkarFavOnly = false;
+          if (adhkarFavToggleEl) adhkarFavToggleEl.setAttribute("aria-pressed", "false");
+          renderAdhkar();
+          if (location.hash !== "#adhkar") history.pushState(null, "", "#adhkar");
+          showView("adhkar");
+          setTimeout(function () {
+            flashCard(adhkarGridEl.children[itemIdx]);
+          }, 60);
+        }
+        function goToDua(catKey, itemIdx) {
+          duasCurrent = catKey;
+          duasFavOnly = false;
+          if (duasFavToggleEl) duasFavToggleEl.setAttribute("aria-pressed", "false");
+          renderDuas();
+          if (location.hash !== "#duas") history.pushState(null, "", "#duas");
+          showView("duas");
+          setTimeout(function () {
+            flashCard(duasGridEl.children[itemIdx]);
+          }, 60);
+        }
+        function searchIndex() {
+          var idx = [];
+          videoCards.forEach(function (c) {
+            var title = c.getAttribute("data-title") || "";
+            if (title) idx.push({ group: "الفيديوهات", title: title,
+              sub: seriesName(c.getAttribute("data-series")) || "فيديو من القناة",
+              hay: normalize(title),
+              act: function () { window.open(c.getAttribute("href"), "_blank", "noopener"); } });
+          });
+          ADHKAR.forEach(function (cat) {
+            cat.items.forEach(function (item, i) {
+              idx.push({ group: "الأذكار", title: item.name, sub: cat.title,
+                hay: normalize(item.name + " " + cat.title + " " + item.text),
+                act: function () { goToAdhkar(cat.key, i); } });
+            });
+          });
+          DUAS.forEach(function (cat) {
+            cat.items.forEach(function (item, i) {
+              idx.push({ group: "الأدعية", title: item.name, sub: cat.title,
+                hay: normalize(item.name + " " + cat.title + " " + item.text),
+                act: function () { goToDua(cat.key, i); } });
+            });
+          });
+          SERIES.forEach(function (ser) {
+            idx.push({ group: "السلاسل", title: ser.name, sub: "فيديوهات القناة حسب الموضوع",
+              hay: normalize(ser.name),
+              act: function () {
+                if (location.hash !== "#videos") history.pushState(null, "", "#videos");
+                showView("videos");
+                var chip = document.querySelector('[data-series-key="' + ser.key + '"]');
+                if (chip && chip.getAttribute("aria-pressed") !== "true") chip.click();
+              } });
+          });
+          Array.prototype.forEach.call(document.querySelectorAll(".yt-card"), function (card) {
+            var t = card.querySelector("h3");
+            var s = card.querySelector(".yt-sheikh");
+            if (!t) return;
+            idx.push({ group: "السلاسل", title: t.textContent.trim(),
+              sub: (s ? s.textContent.trim() + " — " : "") + "على يوتيوب",
+              hay: normalize(t.textContent + " " + (s ? s.textContent : "")),
+              act: function () {
+                var key = card.getAttribute("data-series-page");
+                if (key) openSeriesPage(key);
+                else window.open(card.getAttribute("href"), "_blank", "noopener");
+              } });
+          });
+          return idx;
+        }
+        function renderSearchResults() {
+          var q = normalize(searchInputEl.value);
+          searchResultsEl.textContent = "";
+          if (!q) {
+            searchHintEl.textContent = "اكتب كلمة واحدة على الأقل، زي: توبة، دين، استخارة، شفاء.";
+            return;
+          }
+          var words = q.split(" ");
+          var hits = searchIndex().filter(function (en) {
+            return words.every(function (w) { return en.hay.indexOf(w) !== -1; });
+          });
+          if (!hits.length) {
+            var empty = document.createElement("p");
+            empty.className = "search-empty";
+            empty.textContent = "مفيش نتائج لـ«" + searchInputEl.value.trim() + "». جرّب كلمة تانية أو أقصر.";
+            searchResultsEl.appendChild(empty);
+            searchHintEl.textContent = "";
+            return;
+          }
+          searchHintEl.textContent = "لقينا " + ar(hits.length) + " نتيجة. دوس على أي نتيجة عشان تروح لها.";
+          ["الفيديوهات", "الأذكار", "الأدعية", "السلاسل"].forEach(function (group) {
+            var inGroup = hits.filter(function (en) { return en.group === group; }).slice(0, 8);
+            if (!inGroup.length) return;
+            var gt = document.createElement("p");
+            gt.className = "search-group-title";
+            gt.textContent = group;
+            searchResultsEl.appendChild(gt);
+            inGroup.forEach(function (en) {
+              var btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "search-result";
+              var main = document.createElement("span");
+              main.textContent = en.title;
+              var sub = document.createElement("span");
+              sub.className = "sr-sub";
+              sub.textContent = en.sub;
+              main.appendChild(sub);
+              btn.appendChild(main);
+              btn.addEventListener("click", function () {
+                closeGlobalSearch();
+                en.act();
+              });
+              searchResultsEl.appendChild(btn);
+            });
+          });
+        }
+        function openGlobalSearch() {
+          if (typeof searchOverlayEl === "undefined" || !searchOverlayEl) return;
+          searchLastFocus = document.activeElement;
+          searchOverlayEl.hidden = false;
+          renderSearchResults();
+          setTimeout(function () { searchInputEl.focus(); }, 30);
+        }
+        function closeGlobalSearch() {
+          if (!searchOverlayEl || searchOverlayEl.hidden) return;
+          searchOverlayEl.hidden = true;
+          if (searchLastFocus && searchLastFocus.focus) searchLastFocus.focus({ preventScroll: true });
+        }
+        if (searchOverlayEl) {
+          document.getElementById("globalSearchBtn").addEventListener("click", openGlobalSearch);
+          document.getElementById("searchClose").addEventListener("click", closeGlobalSearch);
+          searchOverlayEl.addEventListener("click", function (e) {
+            if (e.target === searchOverlayEl) closeGlobalSearch();
+          });
+          searchInputEl.addEventListener("input", renderSearchResults);
+          searchOverlayEl.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") { closeGlobalSearch(); return; }
+            var results = Array.prototype.slice.call(
+              searchResultsEl.querySelectorAll(".search-result"));
+            if (!results.length) return;
+            var idx = results.indexOf(document.activeElement);
+            if (e.key === "ArrowDown") {
+              e.preventDefault();
+              (results[idx + 1] || results[0]).focus();
+            } else if (e.key === "ArrowUp") {
+              e.preventDefault();
+              if (idx <= 0) searchInputEl.focus();
+              else results[idx - 1].focus();
+            } else if (e.key === "Enter" && document.activeElement === searchInputEl) {
+              e.preventDefault();
+              results[0].click();
+            }
+          });
+        }
+
+        /* ---------- notifications: prayers + morning/evening adhkar ---------- */
+        var NOTIF_KEY = "dq-notif-v1";
+        var NOTIF_FIRED_KEY = "dq-notif-fired-v1";
+        var NOTIF_DEFS = [
+          { key: "fajr", label: "صلاة الفجر", prayer: "fajr", body: "حان الآن وقت صلاة الفجر. الصلاة خير من النوم." },
+          { key: "dhuhr", label: "صلاة الظهر", prayer: "dhuhr", body: "حان الآن وقت صلاة الظهر." },
+          { key: "asr", label: "صلاة العصر", prayer: "asr", body: "حان الآن وقت صلاة العصر." },
+          { key: "maghrib", label: "صلاة المغرب", prayer: "maghrib", body: "حان الآن وقت صلاة المغرب." },
+          { key: "isha", label: "صلاة العشاء", prayer: "isha", body: "حان الآن وقت صلاة العشاء." },
+          { key: "adhkarMorning", label: "أذكار الصباح", prayer: "fajr", body: "وقت أذكار الصباح، حصّن يومك.", hash: "#adhkar" },
+          { key: "adhkarEvening", label: "أذكار المساء", prayer: "asr", body: "وقت أذكار المساء، حصّن ليلتك.", hash: "#adhkar" }
+        ];
+        var notifPrefs = { enabled: false };
+        NOTIF_DEFS.forEach(function (d) { notifPrefs[d.key] = true; });
+        try {
+          var savedNotif = JSON.parse(window.localStorage.getItem(NOTIF_KEY) || "null");
+          if (savedNotif && typeof savedNotif === "object") {
+            notifPrefs.enabled = !!savedNotif.enabled;
+            NOTIF_DEFS.forEach(function (d) {
+              if (typeof savedNotif[d.key] === "boolean") notifPrefs[d.key] = savedNotif[d.key];
+            });
+          }
+        } catch (e) { /* defaults */ }
+        function saveNotifPrefs() {
+          try { window.localStorage.setItem(NOTIF_KEY, JSON.stringify(notifPrefs)); } catch (e) {}
+        }
+        function notifSupported() {
+          return "Notification" in window;
+        }
+        function showSiteNotification(title, body, hash) {
+          var opts = { body: body, tag: "daqiqa-" + title, lang: "ar", dir: "rtl",
+                       data: { url: SITE_URL + (hash || "") } };
+          if ("serviceWorker" in navigator && navigator.serviceWorker.ready) {
+            return navigator.serviceWorker.ready.then(function (reg) {
+              return reg.showNotification(title, opts);
+            }).catch(function () {
+              try { new Notification(title, opts); } catch (e) {}
+            });
+          }
+          try { new Notification(title, opts); } catch (e) {}
+          return Promise.resolve();
+        }
+        var notifOverlayEl = document.getElementById("notifOverlay");
+        var notifStatusEl = document.getElementById("notifStatus");
+        var notifEnableEl = document.getElementById("notifEnable");
+        var notifListEl = document.getElementById("notifList");
+        var notifLastFocus = null;
+        function renderNotifPanel() {
+          if (!notifOverlayEl) return;
+          if (!notifSupported()) {
+            notifStatusEl.textContent = "المتصفح ده مش بيدعم التنبيهات. جرّب تثبّت الموقع كتطبيق أو تستخدم متصفح تاني.";
+            notifEnableEl.hidden = true;
+          } else if (Notification.permission === "denied") {
+            notifStatusEl.textContent = "إذن التنبيهات مرفوض من المتصفح. فعّله من إعدادات الموقع في المتصفح وبعدين ارجع هنا.";
+            notifEnableEl.hidden = true;
+          } else if (notifPrefs.enabled && Notification.permission === "granted") {
+            notifStatusEl.textContent = "التنبيهات مفعّلة. اختار اللي عايز يوصلك:";
+            notifEnableEl.textContent = "أوقف التنبيهات";
+            notifEnableEl.hidden = false;
+          } else {
+            notifStatusEl.textContent = "فعّل التنبيهات عشان يوصلك تذكير بكل صلاة وبأذكار الصباح والمساء، على مواقيت مدينتك المختارة.";
+            notifEnableEl.textContent = "فعّل التنبيهات";
+            notifEnableEl.hidden = false;
+          }
+          notifListEl.textContent = "";
+          NOTIF_DEFS.forEach(function (def) {
+            var row = document.createElement("label");
+            row.className = "notif-row";
+            var box = document.createElement("input");
+            box.type = "checkbox";
+            box.checked = !!notifPrefs[def.key];
+            box.setAttribute("aria-label", "تنبيه " + def.label);
+            box.addEventListener("change", function () {
+              notifPrefs[def.key] = box.checked;
+              saveNotifPrefs();
+            });
+            var label = document.createElement("span");
+            label.textContent = def.label;
+            var time = document.createElement("span");
+            time.className = "notif-time";
+            if (prayerToday && isFinite(prayerToday[def.prayer])) {
+              var f = fmtPrayerTime(prayerToday[def.prayer]);
+              time.textContent = f.time + " " + f.ampm;
+            }
+            row.appendChild(box);
+            row.appendChild(label);
+            row.appendChild(time);
+            notifListEl.appendChild(row);
+          });
+        }
+        function openNotifPanel() {
+          if (typeof notifOverlayEl === "undefined" || !notifOverlayEl) return;
+          notifLastFocus = document.activeElement;
+          renderNotifPanel();
+          notifOverlayEl.hidden = false;
+          setTimeout(function () {
+            var target = notifEnableEl.hidden
+              ? document.getElementById("notifClose") : notifEnableEl;
+            target.focus();
+          }, 30);
+        }
+        function closeNotifPanel() {
+          if (!notifOverlayEl || notifOverlayEl.hidden) return;
+          notifOverlayEl.hidden = true;
+          if (notifLastFocus && notifLastFocus.focus) notifLastFocus.focus({ preventScroll: true });
+        }
+        if (notifOverlayEl) {
+          document.getElementById("notifClose").addEventListener("click", closeNotifPanel);
+          notifOverlayEl.addEventListener("click", function (e) {
+            if (e.target === notifOverlayEl) closeNotifPanel();
+          });
+          notifOverlayEl.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") closeNotifPanel();
+          });
+          notifEnableEl.addEventListener("click", function () {
+            if (notifPrefs.enabled && Notification.permission === "granted") {
+              notifPrefs.enabled = false;
+              saveNotifPrefs();
+              renderNotifPanel();
+              showToast("اتوقفت التنبيهات");
+              return;
+            }
+            if (!notifSupported()) { renderNotifPanel(); return; }
+            Notification.requestPermission().then(function (perm) {
+              if (perm === "granted") {
+                notifPrefs.enabled = true;
+                saveNotifPrefs();
+                showToast("اتفعّلت التنبيهات ✓");
+                showSiteNotification("دقيقة هادفة", "التنبيهات اشتغلت. هنفكّرك بالصلاة والأذكار في معادها إن شاء الله.", "");
+              } else {
+                showToast("محتاجين إذنك عشان نبعت تنبيهات");
+              }
+              renderNotifPanel();
+            }).catch(function () { renderNotifPanel(); });
+          });
+          document.getElementById("notifTest").addEventListener("click", function () {
+            if (!notifSupported()) { showToast("المتصفح ده مش بيدعم التنبيهات"); return; }
+            if (Notification.permission === "granted") {
+              showSiteNotification("دقيقة هادفة", "ده تنبيه تجريبي. كده التنبيهات شغالة عندك ✓", "");
+              showToast("بعتنا تنبيه تجريبي");
+            } else {
+              Notification.requestPermission().then(function (perm) {
+                if (perm === "granted") {
+                  notifPrefs.enabled = true;
+                  saveNotifPrefs();
+                  showSiteNotification("دقيقة هادفة", "ده تنبيه تجريبي. كده التنبيهات شغالة عندك ✓", "");
+                }
+                renderNotifPanel();
+              }).catch(function () { renderNotifPanel(); });
+            }
+          });
+        }
+        function notifTick() {
+          if (!notifPrefs.enabled || !notifSupported() ||
+              Notification.permission !== "granted" || !prayerToday) return;
+          var now = new Date();
+          var zp = zonedParts(prayerLoc.tz, now);
+          var nowH = zp.hh + zp.mm / 60 + zp.ss / 3600;
+          var dayKey = zp.y + "-" + zp.m + "-" + zp.d;
+          var fired = {};
+          try {
+            fired = JSON.parse(window.localStorage.getItem(NOTIF_FIRED_KEY) || "{}") || {};
+          } catch (e) { fired = {}; }
+          var changed = false;
+          NOTIF_DEFS.forEach(function (def) {
+            if (!notifPrefs[def.key]) return;
+            var at = prayerToday[def.prayer];
+            if (!isFinite(at)) return;
+            var fireKey = dayKey + "|" + def.key;
+            if (nowH >= at && nowH < at + 3 / 60 && !fired[fireKey]) {
+              fired[fireKey] = true;
+              changed = true;
+              showSiteNotification("دقيقة هادفة — " + def.label, def.body, def.hash || "");
+            }
+          });
+          if (changed) {
+            Object.keys(fired).forEach(function (k) {
+              if (k.indexOf(dayKey + "|") !== 0) delete fired[k];
+            });
+            try { window.localStorage.setItem(NOTIF_FIRED_KEY, JSON.stringify(fired)); } catch (e) {}
+          }
+        }
+        setInterval(notifTick, 20000);
+        notifTick();
+
+
+        var SHEIKH_SERIES = [{"key":"ramadan-prep","title":"سلسلة الاستعداد لرمضان","sheikh":"الشيخ أمجد سمير","recommended":true,"playlist":"PLEheG9D9a5nN6_0l_yM41uy42mCHBkl-T","episodes":[["EvnGxEeOc5o","الاستعداد لرمضان",3968],["nzQzzYdNI_g","منزلة اليقظة | الدرس الثاني من سلسلة الاستعداد لرمضان ١٤٤٧",4363],["4OQ8oOsUiTs","شعبان اليقظة | الدرس الثالث من سلسلة الاستعداد لرمضان ١٤٤٧",4012],["8vStDmF-mgM","رمضان الجوع | الدرس الرابع من سلسلة الاستعداد لرمضان ١٤٤٧",4539],["vBcvppXGz3Y","رمضان التعافي | الدرس الخامس من سلسلة الاستعداد لرمضان ١٤٤٧",3485],["aCFez-PtOKw","منزلة التوبة (١) | الدرس السادس من سلسلة الاستعداد لرمضان ١٤٤٧",4833],["Kt1Qor1jwZI","منزلة التوبة (٢) | الدرس السابع من سلسلة الاستعداد لرمضان ١٤٤٧",4118]]},{"key":"lazem-tetharrar","title":"سلسلة لازم تتحرر","sheikh":"الشيخ أمجد سمير — فاهم بودكاست","recommended":false,"playlist":"PLSFJcWy6euuAZPTasEUJRSrKEp85h6HPY","episodes":[["agFMbV32JIc","فاهم 54 | لازم تتحرر - (1) التحرر من الغفلة | مع الشيخ/ أمجد سمير",5948],["DdxrQV_bkkY","فاهم 55 | لازم تتحرر - (2) التحرر من التفاهة | مع الشيخ/ أمجد سمير",6383],["f8croUJLd3Y","فاهم 56 | لازم تتحرر - (3) التحرر من سلوك القطيع | مع الشيخ/ أمجد سمير",6236],["-W6ijtUgXiU","فاهم 57 | لازم تتحرر - (4) التحرر من العادة | مع الشيخ/ أمجد سمير",6477],["f0AHyAhNulc","فاهم 70 | لازم تتحرر - (5) التحرر من التشتت | مع الشيخ/ أمجد سمير",7029],["zRvZtwTSM6Q","فاهم 73 | لازم تتحرر - (6) التحرر من التحيزات العقلية | مع الشيخ/ أمجد سمير",6690]]},{"key":"kahf","title":"تأملات في سورة الكهف","sheikh":"الشيخ أمجد سمير","recommended":false,"playlist":"PLykWJC-FDR2Ps8GSABouaoMoCwQs7eqBr","episodes":[["9QBnVPF5PDo","الشيخ امجد سمير سلسلة تأملات سورة الكهف البداية 1",2554],["kFK6W2scaQE","الشيخ امجد سمير سلسلة تأملات سورة الكهف الفواتح 2",3430],["ZNnaWOi-PiU","الشيخ امجد سمير سلسلة تأملات سورة الكهف قصة اصحاب الكهف",3974],["QYBB46oGbtE","الشيخ امجد سمير سلسلة تأملات سورة الكهف قصة اصحاب الكهف II",4304],["2w6xBlgzQsg","الشيخ امجد سمير سلسلة تأملات سورة الكهف قصة اصحاب الكهف III",4896],["z1hLMsXrWiI","الشيخ امجد سمير سلسلة تأملات سورة الكهف قصة موسى والخضر",4781],["G90EoHmLU3g","الشيخ امجد سمير سلسلة تأملات سورة الكهف قصة ذي القرنين",4990]]},{"key":"muhlikat","title":"ربع المهلكات | مختصر منهاج القاصدين","sheikh":"الشيخ أمجد سمير","recommended":false,"playlist":"PLjCaO4tQeFkEe768ylZGHqO00XvIWdlr9","episodes":[["jid5Uf16wXg","١ - المقدمة | \"ربع المهلكات\" مختصر منهاج القاصدين",3372],["S-NJn_GCR0Y","٢ - تابع المقدمة | \"ربع المهلكات\" مختصر منهاج القاصدين",3317],["46vNj02aZBM","٣ - كتاب رياضة النفس | \"ربع المهلكات\" مختصر منهاج القاصدين",4534],["COk3OjzM4ds","٤ - تابع كتاب رياضة النفس | \"ربع المهلكات\" مختصر منهاج القاصدين",4191],["aJupwKX9wIA","٥ - تابع كتاب رياضة النفس | \"ربع المهلكات\" مختصر منهاج القاصدين",3321],["ZVEt8dJpqto","٦- تابع كتاب رياضة النفس | \"ربع المهلكات\" مختصر منهاج القاصدين",3383],["UF5QBKB0B3w","٧- تابع كتاب رياضة النفس | \"ربع المهلكات\" مختصر منهاج القاصدين",3674],["CPOiDt3tlhg","٨- تابع كتاب رياضة النفس | \"ربع المهلكات\" مختصر منهاج القاصدين",3523],["waqb_2X0_AE","٩- كتاب كسر الشهوتين: شهوة البطن، وشهوة الفرج | \"ربع المهلكات\" مختصر منهاج القاصدين",3752],["g0Ws1mAheBI","١٠- كتاب آفات اللسان | \"ربع المهلكات\" مختصر منهاج القاصدين",3676],["tsukLcOc6Ko","١١ - تابع كتاب آفات اللسان | \"ربع المهلكات\" مختصر منهاج القاصدين",3884],["R6Al9oPECiM","١٢ - تابع كتاب آفات اللسان | \"ربع المهلكات\" مختصر منهاج القاصدين",4302],["1iiRbYaaeTQ","١٣ - تابع كتاب آفات اللسان | \"ربع المهلكات\" مختصر منهاج القاصدين",3460],["wpZ-5Nsl6T0","١٤ - تابع كتاب آفات اللسان | \"ربع المهلكات\" مختصر منهاج القاصدين",2694],["xXSn_5L0DTo","١٥ - كتاب ذم الغضب | \"ربع المهلكات\" مختصر منهاج القاصدين",1892],["FSsDWn_x_yI","١٦ - تابع كتاب ذم الغضب | \"ربع المهلكات\" مختصر منهاج القاصدين",3405],["WvaLM5unIUo","١٧ - تابع كتاب ذم الغضب | \"ربع المهلكات\" مختصر منهاج القاصدين",4073],["78EdF7bKN-4","١٨ - تتمة كتاب ذم الغضب | \"ربع المهلكات\" مختصر منهاج القاصدين",3005],["s5OEYQCa7qQ","١٩ - كتاب ذم الحقد و الحسد | \"ربع المهلكات\" مختصر منهاج القاصدين",4198]]},{"key":"daa-dawaa","title":"شرح كتاب الداء والدواء لابن القيم","sheikh":"الشيخ أمجد سمير","recommended":false,"playlist":"PLO3HEd6mbQveIngBf7zjzyP2eiJda4aRA","episodes":[["XPo20YxY7Wo","علاج الداء بالقرآن والدعاء | شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس الأول",1946],["RrLAkDDfzFs","الدعاء:سلاح المؤمن ودواء البلاء| شرح كتاب الداء و الدواء لإبن القيم| الشيخ أمجد سمير | المجلس الثاني",1951],["qMSLYx8y5MU","الدعاء ، القدر والشبهات حوله | شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس الثالث",1819],["qmHoiQrRO6k","أهمية الأخذ بالأسباب | شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس الرابع",1770],["YXIK3guBbls","تصحيح مفهوم الاغترار بالله وحسن الظن|شرح كتاب الداء والدواء لإبن القيم|الشيخ أمجد سمير|المجلس الخامس",1719],["5dMYFj1twGY","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس السادس",1816],["RjJyTLE2VME","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس السابع",1751],["F-aS56cUTWk","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس الثامن",1936],["JbfmtWnKgE8","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس التاسع",1985],["rQayV9zoUIs","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس العاشر",2019],["lE3KW2rV8Eo","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس الحادي عشر",1930],["ncPsIUhiKdw","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس الثاني عشر",2041],["kmLHangvZcs","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس الثالث عشر",1862],["P0SaVws7-SM","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس الرابع",2200],["rpzZgApqwMw","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس الخامس عشر",1857],["Z83-dX_EywU","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس السادس عشر",1846],["DkpFtD61Tg4","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس السابع عشر",1974],["tg3ingSEsqM","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس الثامن عشر",2262],["aaDYRYje-V4","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس التاسع عشر",2204],["jjKQc01l2Rg","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس العشرين",2172],["pHYWUVw1tsM","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس الحادي و العشرين",1812],["pPyIbZCKMBQ","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس الثاني و العشرين",2102],["eQ3wIl_eomo","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس الثالث و العشرين",2137],["c3hTBRshWUY","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس الرابع و العشرين",1873],["sVCvkPoOE80","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس الخامس و العشرين",1915],["IWClm3eqNr4","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس السادس و العشرين",1922],["VgXutjwsu-s","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس السابع و العشرين",2003],["L4uUiP_cZuI","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس الثامن و العشرين",1882],["qpoyZI3E5Hw","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس التاسع و العشرين",2015],["1RJG_Nh61bs","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس الثلاثون",2131],["ju4N9vCqEs8","الاستعداد للقاء الله| شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس الحادي والثلاثون",2133],["u-Xx-J0-cWI","التوحيد (١) | شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس الثاني والثلاثون",2065],["jwnQVL2FYuw","التوحيد (٢) | شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس الثالث والثلاثون",2177],["w_R8coB9EIM","العبودية | شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس الرابع والثلاثون",2110],["1xbu_4FvVLY","اليقظة | شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس الخامس والثلاثون",1940],["XNXdIu0ulGM","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس السادس و الثلاثون",1869],["akB461CVt_g","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس السابع و الثلاثون",2031],["QzxW0okzeJQ","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس الثامن و الثلاثون",2059],["3lQOUIwQo_M","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس التاسع و الثلاثون",1237],["bGJefVhRy8E","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس الاربعون",2132],["wyuP6ylQeqA","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس الحادي و الاربعون",1967],["OVvrcHN3W4c","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس الثاني و الاربعون",2455],["dA8OmIb1VqA","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس الثالث و الاربعون",1731],["zRglF_SETZs","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس الرابع و الاربعون",1580],["Ty3F4npNHao","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس الخامس و الاربعون",1978],["x6F0TLyDQqY","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس السادس و الاربعون",1937],["NnA5pPgUq2c","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس (47)",1916],["cMSdJyVco1U","حفظ البصر و القلب | شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس (48)",1992],["DVg7NK8a8ik","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس (49)",1998],["wyyVu0lSRk4","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس (50)",1828],["rOCeJFaAi1s","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس (51)",2024],["a1ywnq4Rdx8","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس (52)",2057],["-0alG4QHKEo","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس (53)",1793],["bQZa1tDEgn0","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس (54)",1776],["tCWbEBqugvY","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس (55)",1802],["iPi56jJlSBo","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس (56)",1679],["pt7EnXpzXAI","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس (57)",2099],["YDX5J2eWVF4","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس (58)",1772],["T4PwOL4mRho","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس (59)",1728],["6p7OwTMuH4A","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس (60)",2167],["G66TMfrP-Eo","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس (61)",2483],["Sy6xKEebacM","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس (62)",2009],["hGFjwv1RnSQ","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس (63)",1861],["JwLMdYnI0B4","شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس (64)",2177],["5vayijl_l4w","(المجلس الأخير 🎉) شرح كتاب الداء و الدواء لإبن القيم | الشيخ أمجد سمير | المجلس (65)",1164]]},{"key":"manazil","title":"شرح منازل السائرين","sheikh":"الشيخ أمجد سمير","recommended":false,"playlist":"PLIi5nfiD0RbPpNON_IjQfyHzlB8UBbZUi","episodes":[["nzQzzYdNI_g","منزلة اليقظة | الدرس الثاني من سلسلة الاستعداد لرمضان ١٤٤٧",4363],["aCFez-PtOKw","منزلة التوبة (١) | الدرس السادس من سلسلة الاستعداد لرمضان ١٤٤٧",4833],["Kt1Qor1jwZI","منزلة التوبة (٢) | الدرس السابع من سلسلة الاستعداد لرمضان ١٤٤٧",4118],["tle7HHrKkPg","منزلة المحاسبة (الدرس الأول) ",4009],["H6eSb1eQcTc","منزلة المحاسبة (الدرس الثاني)",3884],["gDeDk5270Uk","منزلة الإنابة",4417]]},{"key":"qawaid","title":"قواعد السير إلى الله تعالى","sheikh":"الشيخ أمجد سمير","recommended":false,"playlist":"PLIi5nfiD0RbNAuv553A5G8pQ9SZ-rC4Zd","episodes":[["LdWE2BSft8c","تدبر سورة الكهف 04",2266],["5MaPPdqIjKw","قصة الأشهر الحُرُم و منازعة الله تعالى في الاختيار",2474],["7AYoOGTxE3k","الفرق بين (الله)و(الرب) و السير إلى الله تعالى بين مشاهدة المِنَّة و مطالعة عيب النفس و العمل",2307],["8GK_9T56Vhk","لن يُنجيَ أحدا عملُه",2955],["Fyrxxajwb_g","إنما الأعمال بالنيات",3174],["1xfMFrzl4R8","لكل امرئ ما نوى",3036],["CnlBXTPQfMs","فهو رَدٌّ",2871],["oRzyi8if3s0","وظائف شهر شعبان و إعمار أوقات الغفلة",3160],["JvYjvz1gduA","اتقوا الشبهات",3296],["6lkFz8T--UA","العمل بالحديث الضعيف في فضائل الأعمال و فضل ليلة النصف من شعبان",2942],["_88W16NoN30","تأملات في آيات الصيام (1)",2421],["ewxIMWfDqW8","أهمية القلب",2613],["ZFVAwMDLZc8","عوامل الثبات بعد رمضان",3218],["p9JHt35QTT4","الأشهر الحُرم و قضية الاختيار",4447],["GGBZs4ETilA","شعبان و الغفلة",3160],["K4wjVT-rGyg","العمل بالحديث الضعيف و فضل ليلة النصف من شعبان",2942],["0BF11vEUxdk","أيها المدثر...قُم",4628],["bJK-MarSZyE","وقفات مع سورة القدر",2432],["yYOuiBaNMrQ","الصخرة",4778],["LESo_X3j5II","أعظم آية | تأملات في آية الكرسي",3958],["4OQ8oOsUiTs","شعبان اليقظة | الدرس الثالث من سلسلة الاستعداد لرمضان ١٤٤٧",4012],["8vStDmF-mgM","رمضان الجوع | الدرس الرابع من سلسلة الاستعداد لرمضان ١٤٤٧",4539],["aCFez-PtOKw","منزلة التوبة (١) | الدرس السادس من سلسلة الاستعداد لرمضان ١٤٤٧",4833],["tle7HHrKkPg","منزلة المحاسبة (الدرس الأول) ",4009],["H6eSb1eQcTc","منزلة المحاسبة (الدرس الثاني)",3884],["gDeDk5270Uk","منزلة الإنابة",4417],["KB9__WJkSwY","١- فاتحة الفاتحة | اهدنا | تأملات في سورة الفاتحة",5002],["dOQ6T7voZS0","٢- مقاصد الفاتحة | اهدنا | تدبر سورة الفاتحة",4769],["avh5JegXOKE","4- الصلاة | اهدنا | تدبر سورة الفاتحة",3726],["R6X8Ql2HiAk","5- الأساس | اهدنا | تدبر سورة الفاتحة",3974],["Fg4MJIorMlc","١- وضعتها أنثى | السيدة مريم | قدوتكِ",4621],["5xUFG5MJZgE","٣- هو علي هين | السيدة مريم | قدوتكِ",4249],["Pq0iNJ4HVqc","ألهاكم التكاثر | تدبر سورة التكاثر",3783],["sLy8yMk2qcE","أستخيرك | تأملات في دعاء الاستخارة",4200],["-uTVAQc_Exg","منزلة التفكر | الدرس الثاني",5370],["h_hxg4BpMwk","تدبر الفاتحة الآيات من ٤ إلى ٧",3502],["Sszx7GLkWcg","وليَ دينِ | تدبر سورة الكافرون",4650]]},{"key":"ihdina","title":"اهدنا | تدبر سورة الفاتحة","sheikh":"الشيخ أمجد سمير","recommended":false,"playlist":"PLfXwNzxm6Q0U","episodes":[["KB9__WJkSwY","١- فاتحة الفاتحة | اهدنا | تأملات في سورة الفاتحة",5002],["dOQ6T7voZS0","٢- مقاصد الفاتحة | اهدنا | تدبر سورة الفاتحة",4769],["mKB1oGRH2HM","3- الشافية | اهدنا | تدبر سورة الفاتحة",4776],["avh5JegXOKE","4- الصلاة | اهدنا | تدبر سورة الفاتحة",3726],["R6X8Ql2HiAk","5- الأساس | اهدنا | تدبر سورة الفاتحة",3974],["c-ATANwS30A","تدبر الفاتحة (الآيات من ١ إلى ٣)",5129]]},{"key":"ala-fein","title":"سلسلة على فين يا شباب","sheikh":"الشيخ حازم شومان","recommended":false,"playlist":"PLHLjj2pX-pqv00t_QGSz9RPAg5hicAkgW","episodes":[["Sphwj9L2StA","01- سلسلة على فين يا شباب الحلقة الأولى | على فين ياشباب - المقدمة ( 1-9-2008) | الشيخ حازم شومان",1689],["UQyvzB77tXA","02- سلسلة على فين يا شباب الحلقة الثانية | ينتظركم أيام رائعة (2-9-2008) | الشيخ حازم شومان",1745],["1xyTgmWvacM","03- سلسلة على فين يا شباب الحلقة الثالثة | شاب غير عادى ( التوبة ) (3-9-2008) | الشيخ حازم شومان",1572],["IQJlY1_lWi0","04- سلسلة على فين يا شباب الحلقة الرابعة | ليلة خميس (4-9-2008) | الشيخ حازم شومان",1488],["3fQZkt8QRkE","05- سلسلة على فين يا شباب الحلقة الخامسة | إنما الدنيا لأربع (5-9-2008) | الشيخ حازم شومان",1313],["N8UvrJZxU-w","06- سلسلة على فين يا شباب الحلقة السادسة | ربنا كبير (6-9-2008) | الشيخ حازم شومان",1990],["fpHWhoP3ie8","07- سلسلة على فين يا شباب الحلقة السابعة | طوق النجاة (7-9-2008) | الشيخ حازم شومان",1510],["8RqQi8JFg6I","08- سلسلة على فين يا شباب الحلقة الثامنة | إعترافات ليلية (8-9-2008) | الشيخ حازم شومان",1787],["pWduAHMAce4","09- سلسلة على فين يا شباب الحلقة التاسعة | ستار أكاديمى ( 9-9-2008) | الشيخ حازم شومان",1608],["N45hjNGJhdA","10- سلسلة على فين يا شباب الحلقة العاشرة | الكلام ده أنا عارفه (10-9-2008) | الشيخ حازم شومان",1448],["Tj_RBNUaKuQ","11- سلسلة على فين يا شباب الحلقة الحادية عشر | موعدكم الحوض (11-9-2008) | الشيخ حازم شومان",1556],["bmmLj6s3ejc","12- سلسلة على فين يا شباب الحلقة الثانية عشر | لو ذنب واحد متغفرش (12-9-2008) | الشيخ حازم شومان",1817],["-Ym3xV4CSyA","13- سلسلة على فين يا شباب الحلقة الثالثة عشر | انت مبتزكيش ليه ( 13-9-2008) | الشيخ حازم شومان",1565],["a3WxV8tMTJI","14- سلسلة على فين يا شباب الحلقة الرابعة عشر | ياليتنى كنت معهم (14-9-2008 ) | الشيخ حازم شومان",1705],["ihze_pw_Xrk","15- سلسلة على فين يا شباب الحلقة الخامسة عشر | الإنذار الأخير (15-9-2008) | الشيخ حازم شومان",1665],["im690SNUZZk","16- سلسلة على فين يا شباب الحلقة السادسة عشر | لما قضى الامر (16-9-2008) | الشيخ حازم شومان",1582],["MNKlZmvo6gA","17- سلسلة على فين يا شباب الحلقة السابعة عشر | أوقات فراغ (17-9-2008) | الشيخ حازم شومان",1645],["3PM2ebYAqac","18- سلسلة على فين يا شباب الحلقة الثامنة عشر | إبدأ صح (18-9-2008) | الشيخ حازم شومان",1465],["9ewm-aXWkvY","19- سلسلة على فين يا شباب الحلقة التاسعة عشر | صح النوم (19-9-2008) | الشيخ حازم شومان",1678],["5Z5FZtlyPq0","20- سلسلة على فين يا شباب الحلقة العشرون | هم درجات عند الله (20-9-2008) | الشيخ حازم شومان",1416],["mj7w2z3Xu2s","21- سلسلة على فين يا شباب | قبل أن يوضع الميزان (21-9-2008) | الشيخ حازم شومان",1490],["W-LKDIIA8V0","22- سلسلة على فين يا شباب الحلقة الثانية والعشرون | بتحلم بإيه ( 22-9-2008) | الشيخ حازم شومان",1732],["Da2NtZMwjfg","23- سلسلة على فين يا شباب | رجل على وجه السرعة (23-9-2008) | الشيخ حازم شومان",1237],["xRoOGnSKp08","24- سلسلة على فين يا شباب الحلقة الرابعة والعشرون | غباء فى غباء ( 24-9-2008) | الشيخ حازم شومان",1331],["daOqxpNy2nw","25- سلسلة على فين يا شباب الحلقة الخامسة والعشرون | أرض الحب (25-9-2008) | الشيخ حازم شومان",1181],["YElWY1ME5cY","26- سلسلة على فين يا شباب الحلقة السادسة والعشرون | هل لى من توبة (26-9-2008) | الشيخ حازم شومان",1727],["HF4FzmppFNE","27- سلسلة على فين يا شباب | لو تقدر عليه... إعصيه  (27-9-2008) | الشيخ حازم شومان",1419],["sTHn54Wp180","28- سلسلة على فين يا شباب | الدرس الاخير ( للكبار فقط  ) (28-9-2008) | الشيخ حازم شومان",1523]]},{"key":"tariq-quran","title":"الطريق إلى القرآن","sheikh":"د. حازم شومان","recommended":false,"playlist":"PLVPp4tYPys9PGUOX-jpD3KunoUWkYChR4","episodes":[["K5EHR-bMrZE","تفسير الجزء الأول | اللقاء ( 01 ) | #الطريق_إلى_القرآن | د . حازم شومان",4351],["LWi6Tk0LKxE","تفسير الجزء الثاني | اللقاء ( 02 ) | #الطريق_إلى_القرآن | د . حازم شومان",3335],["rJot_6VT9Io","تفسير الجزء الثالث | اللقاء ( 03 ) | #الطريق_إلى_القرآن | د . حازم شومان",3766],["yVb41ymfNHI","تفسير الجزء الرابع | اللقاء ( 04 ) | #الطريق_إلى_القرآن | د . حازم شومان",3931],["gRJWcQNnUBU","تفسير الجزء الخامس | اللقاء ( 05 ) | #الطريق_إلى_القرآن | د . حازم شومان",3594],["4SmGe3COD9c","تفسير الجزء السادس | اللقاء ( 06 ) | #الطريق_إلى_القرآن | د . حازم شومان",3907],["HvauzUZ5dXY","تفسير الجزء السابع | اللقاء ( 07 ) | #الطريق_إلى_القرآن | د . حازم شومان",3825],["t0eRDnIwKpY","تفسير الجزء الثامن | اللقاء ( 08 ) | #الطريق_إلى_القرآن | د . حازم شومان",3958],["finqqJNFF10","تفسير الجزء التاسع | اللقاء ( 09 ) | #الطريق_إلى_القرآن | د . حازم شومان",3982],["wRVonC4PH4Q","تفسير الجزء العاشر | اللقاء ( 10 ) | #الطريق_إلى_القرآن | د . حازم شومان",4135],["Hdacb8topDQ","تفسير الجزء الحادي عشر | اللقاء ( 11 ) | #الطريق_إلى_القرآن | د . حازم شومان",4245],["lfNp7ZH88K4","تفسير الجزء الثاني عشر | اللقاء ( 12 ) | #الطريق_إلى_القرآن | د . حازم شومان",4067],["cqIfXL7KsX4","تفسير الجزء الثالث عشر | اللقاء ( 13 ) | #الطريق_إلى_القرآن | د . حازم شومان",4082],["dCUYArSOwkg","تفسير الجزء الرابع عشر | اللقاء ( 14 ) | #الطريق_إلى_القرآن | د . حازم شومان",3946],["nL0dC_2ve2Y","تفسير الجزء الخامس عشر | اللقاء ( 15 ) | #الطريق_إلى_القرآن | د . حازم شومان",4139],["AJX5IMV-XCo","تفسير الجزء السادس عشر | اللقاء ( 16 ) | #الطريق_إلى_القرآن | د . حازم شومان",4273],["g2LHnbUm6KU","تفسير الجزء السابع عشر | اللقاء ( 17 ) | #الطريق_إلى_القرآن | د . حازم شومان",4061],["rygKvUkffDg","تفسير الجزء الثامن عشر | اللقاء ( 18 ) | #الطريق_إلى_القرآن | د . حازم شومان",4432],["QQuO-HuZY2k","تفسير الجزء التاسع عشر | اللقاء ( 19 ) | #الطريق_إلى_القرآن | د . حازم شومان",4243],["21h_yCHZOwQ","تفسير الجزء العشرين | اللقاء ( 20 ) | #الطريق_إلى_القرآن | د . حازم شومان",4227],["6EA7FpPPUhU","تفسير الجزء الحادي و العشرين | اللقاء ( 21 ) | #الطريق_إلى_القرآن | د . حازم شومان",2351],["34IsL9WKl0I","تفسير الجزء الثاني و العشرين | اللقاء ( 22 ) | #الطريق_إلى_القرآن | د . حازم شومان",3892],["42MFflhZWdE","تفسير الجزء الثالث و العشرين | اللقاء ( 23 ) | #الطريق_إلى_القرآن | د . حازم شومان",3997],["tjBTFqr_I6k","تفسير الجزء الرابع و العشرين | اللقاء ( 24 ) | #الطريق_إلى_القرآن | د . حازم شومان",3956],["M3YDj9pYSYo","تفسير الجزء الخامس و العشرين | اللقاء ( 25 ) | #الطريق_إلى_القرآن | د . حازم شومان",3026],["k8VM1CcyrSI","تفسير الجزء السادس و العشرين | اللقاء ( 26 ) | #الطريق_إلى_القرآن | د . حازم شومان",3069],["BRWZN2NWM5w","تفسير الجزء السابع و العشرين | اللقاء ( 27 ) | #الطريق_إلى_القرآن | د . حازم شومان",3598],["BrQTmOBiMGw","تفسير الجزء الثامن و العشرين | اللقاء ( 28 ) | #الطريق_إلى_القرآن | د . حازم شومان",2570],["t0Bikz9QCE8","تفسير الجزء التاسع و العشرين | اللقاء ( 29 ) | #الطريق_إلى_القرآن | د . حازم شومان",3440],["sSIrD1kPQK0","تفسير الجزء الثلاثون | اللقاء ( 30 ) | #الطريق_إلى_القرآن | د . حازم شومان",2587]]},{"key":"sihhat-qalb","title":"صحة القلب","sheikh":"الشيخ سمير مصطفى","recommended":false,"playlist":"PL-Dzgo98o8TKCrp0IIsTYpdHuhAlJ7PSN","episodes":[["VKH9795YBOg","سلسلة: صِحَّةُ القَلبِ (1) || لفضيلة الشيخ سمير مصطفى",4563],["Lg6GNW_4nKQ","سلسلة: صِحَّةُ القَلبِ (2) || لفضيلة الشيخ سمير مصطفى",5920],["fbB0WsSfGK0","سلسلة: صِحَّةُ القَلبِ (3) || لفضيلة الشيخ سمير مصطفى",6406],["6eIZRH_FI4s","رعايــة الصــلاة ج1 || الشيخ سمير مصطفى",4646],["eVeRy8RCwoI","رعايــة الصــلاة ج2 || الشيخ سمير مصطفى",7304],["b0AFJkEGzR4","إصلاح الصلاة || للشيخ سمير مصطفى",3444],["acbkxJ0U76I","الخشوع || للشيخ سمير مصطفى",5741]]}];
+
+        /* ---------- sheikh series pages: episodes play inside the site ---------- */
+        var SERIES_PROGRESS_KEY = "dq-series-v1";
+        var seriesProgress = {};
+        try {
+          var savedSp = JSON.parse(window.localStorage.getItem(SERIES_PROGRESS_KEY) || "null");
+          if (savedSp && typeof savedSp === "object") seriesProgress = savedSp;
+        } catch (e) { seriesProgress = {}; }
+        function saveSeriesProgress() {
+          try { window.localStorage.setItem(SERIES_PROGRESS_KEY, JSON.stringify(seriesProgress)); } catch (e) {}
+        }
+        function spState(key) {
+          if (!seriesProgress[key] || typeof seriesProgress[key] !== "object") {
+            seriesProgress[key] = { watched: {}, last: "" };
+          }
+          if (!seriesProgress[key].watched) seriesProgress[key].watched = {};
+          return seriesProgress[key];
+        }
+        function sheikhSeriesByKey(key) {
+          if (typeof SHEIKH_SERIES === "undefined") return null;
+          for (var i = 0; i < SHEIKH_SERIES.length; i++) {
+            if (SHEIKH_SERIES[i].key === key) return SHEIKH_SERIES[i];
+          }
+          return null;
+        }
+        function fmtDuration(sec) {
+          if (!sec) return "";
+          var h = Math.floor(sec / 3600);
+          var m = Math.floor((sec % 3600) / 60);
+          var s = sec % 60;
+          var mm = h && m < 10 ? "0" + m : String(m);
+          var ss = s < 10 ? "0" + s : String(s);
+          return ar(h ? h + ":" + mm + ":" + ss : mm + ":" + ss);
+        }
+        var spCurrent = null;
+        var spCurrentIdx = -1;
+        function spWatchedCount(ser) {
+          var st = spState(ser.key);
+          return ser.episodes.filter(function (ep) { return st.watched[ep[0]]; }).length;
+        }
+        function updateSeriesCardProgress() {
+          Array.prototype.forEach.call(document.querySelectorAll(".yt-card"), function (card) {
+            var key = card.getAttribute("data-series-page");
+            var ser = key && sheikhSeriesByKey(key);
+            if (!ser) return;
+            var n = spWatchedCount(ser);
+            var badge = card.querySelector(".yt-progress");
+            if (n > 0) {
+              if (!badge) {
+                badge = document.createElement("span");
+                badge.className = "yt-progress";
+                var top = card.querySelector(".yt-top");
+                if (top) top.appendChild(badge);
+              }
+              badge.textContent = "شاهدت " + ar(n) + " من " + ar(ser.episodes.length);
+            } else if (badge) {
+              badge.remove();
+            }
+            var go = card.querySelector(".yt-go");
+            if (go) {
+              go.textContent = "";
+              go.appendChild(document.createTextNode(n > 0 ? "كمّل المشاهدة " : "شاهد الحلقات هنا "));
+              var arrow = document.createElement("span");
+              arrow.className = "arrow";
+              arrow.setAttribute("aria-hidden", "true");
+              arrow.textContent = "←";
+              go.appendChild(arrow);
+            }
+          });
+        }
+        function renderSeriesPage() {
+          var ser = spCurrent;
+          if (!ser) return;
+          var st = spState(ser.key);
+          document.getElementById("spSheikh").textContent = ser.sheikh +
+            (ser.recommended ? " — ★ موصى بها" : "");
+          document.getElementById("spTitle").textContent = ser.title;
+          var watched = spWatchedCount(ser);
+          document.getElementById("spProgressText").textContent =
+            ar(ser.episodes.length) + " حلقة — شاهدت " + ar(watched) + " منها" +
+            (watched === ser.episodes.length ? ". خلّصت السلسلة، تقبّل الله منك." : "");
+          document.getElementById("spProgressFill").style.width =
+            (ser.episodes.length ? watched / ser.episodes.length * 100 : 0) + "%";
+          var resumeBtn = document.getElementById("spResume");
+          var lastIdx = -1;
+          ser.episodes.forEach(function (ep, i) { if (ep[0] === st.last) lastIdx = i; });
+          if (lastIdx >= 0 && watched < ser.episodes.length) {
+            resumeBtn.hidden = false;
+            resumeBtn.textContent = "كمّل من الحلقة " + ar(lastIdx + 1);
+            resumeBtn.onclick = function () { playEpisode(lastIdx); };
+          } else {
+            resumeBtn.hidden = true;
+            resumeBtn.onclick = null;
+          }
+          var list = document.getElementById("spEpisodes");
+          list.textContent = "";
+          ser.episodes.forEach(function (ep, i) {
+            var li = document.createElement("li");
+            li.className = "sp-ep" + (st.watched[ep[0]] ? " watched" : "") +
+              (i === spCurrentIdx ? " playing" : "");
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "sp-ep-btn";
+            btn.setAttribute("aria-label", "شغّل الحلقة " + ar(i + 1) + ": " + ep[1]);
+            var num = document.createElement("span");
+            num.className = "sp-ep-num";
+            num.textContent = ar(i + 1);
+            var thumb = document.createElement("img");
+            thumb.className = "sp-ep-thumb";
+            thumb.src = "https://i.ytimg.com/vi/" + ep[0] + "/mqdefault.jpg";
+            thumb.alt = "";
+            thumb.width = 320; thumb.height = 180;
+            thumb.loading = "lazy";
+            thumb.onerror = function () { thumb.style.display = "none"; };
+            thumb.decoding = "async";
+            var main = document.createElement("span");
+            main.className = "sp-ep-main";
+            var title = document.createElement("span");
+            title.className = "sp-ep-title";
+            title.textContent = ep[1];
+            var meta = document.createElement("span");
+            meta.className = "sp-ep-meta";
+            meta.textContent = (fmtDuration(ep[2]) ? fmtDuration(ep[2]) + " — " : "") +
+              (i === spCurrentIdx ? "بتشتغل دلوقتي" :
+               st.watched[ep[0]] ? "شاهدتها ✓" : "اضغط للتشغيل");
+            main.appendChild(title);
+            main.appendChild(meta);
+            btn.appendChild(num);
+            btn.appendChild(thumb);
+            btn.appendChild(main);
+            btn.addEventListener("click", function () { playEpisode(i); });
+            var check = document.createElement("button");
+            check.type = "button";
+            check.className = "sp-ep-check";
+            check.textContent = st.watched[ep[0]] ? "✓" : "○";
+            check.setAttribute("aria-pressed", st.watched[ep[0]] ? "true" : "false");
+            check.setAttribute("aria-label",
+              (st.watched[ep[0]] ? "شيل علامة المشاهدة من الحلقة " : "علّم الحلقة كمشاهدة ") + ar(i + 1));
+            check.addEventListener("click", function () {
+              if (st.watched[ep[0]]) delete st.watched[ep[0]];
+              else st.watched[ep[0]] = true;
+              saveSeriesProgress();
+              renderSeriesPage();
+              updateSeriesCardProgress();
+            });
+            li.appendChild(btn);
+            li.appendChild(check);
+            list.appendChild(li);
+          });
+        }
+        function playEpisode(idx) {
+          var ser = spCurrent;
+          if (!ser || idx < 0 || idx >= ser.episodes.length) return;
+          spCurrentIdx = idx;
+          var ep = ser.episodes[idx];
+          var st = spState(ser.key);
+          st.watched[ep[0]] = true;
+          st.last = ep[0];
+          saveSeriesProgress();
+          var player = document.getElementById("spPlayer");
+          player.hidden = false;
+          var frame = document.getElementById("spFrame");
+          frame.textContent = "";
+          var iframe = document.createElement("iframe");
+          iframe.src = "https://www.youtube-nocookie.com/embed/" + ep[0] +
+            "?rel=0&playsinline=1&autoplay=1";
+          iframe.title = ep[1];
+          iframe.allow = "accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen";
+          iframe.setAttribute("allowfullscreen", "");
+          iframe.referrerPolicy = "strict-origin-when-cross-origin";
+          frame.appendChild(iframe);
+          document.getElementById("spNowTitle").textContent =
+            "الحلقة " + ar(idx + 1) + ": " + ep[1];
+          document.getElementById("spYoutube").href =
+            "https://www.youtube.com/watch?v=" + ep[0] + "&list=" + ser.playlist;
+          document.getElementById("spPrev").disabled = idx === 0;
+          document.getElementById("spNext").disabled = idx === ser.episodes.length - 1;
+          if (location.hash !== "#series/" + ser.key + "/" + (idx + 1)) {
+            history.pushState(null, "", "#series/" + ser.key + "/" + (idx + 1));
+          }
+          renderSeriesPage();
+          updateSeriesCardProgress();
+          player.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        function stopPlayer() {
+          var frame = document.getElementById("spFrame");
+          if (frame) frame.textContent = "";
+          var player = document.getElementById("spPlayer");
+          if (player) player.hidden = true;
+          spCurrentIdx = -1;
+        }
+        function openSeriesPage(key, epNum) {
+          var ser = sheikhSeriesByKey(key);
+          if (!ser) return false;
+          if (!spCurrent || spCurrent.key !== key) stopPlayer();
+          spCurrent = ser;
+          document.title = ser.title + " | دقيقة هادفة";
+          if (location.hash !== "#series/" + key && !epNum) {
+            history.pushState(null, "", "#series/" + key);
+          }
+          showView("seriespage");
+          document.title = ser.title + " | دقيقة هادفة";
+          renderSeriesPage();
+          if (epNum && epNum >= 1 && epNum <= ser.episodes.length) {
+            playEpisode(epNum - 1);
+          }
+          return true;
+        }
+        document.getElementById("spBack").addEventListener("click", function () {
+          stopPlayer();
+          if (location.hash !== "#series") history.pushState(null, "", "#series");
+          showView("series");
+          updateSeriesCardProgress();
+        });
+        document.getElementById("spPrev").addEventListener("click", function () {
+          playEpisode(spCurrentIdx - 1);
+        });
+        document.getElementById("spNext").addEventListener("click", function () {
+          playEpisode(spCurrentIdx + 1);
+        });
+        /* series cards open the in-site page (href stays for no-JS / long-press) */
+        Array.prototype.forEach.call(document.querySelectorAll(".yt-card"), function (card) {
+          var href = card.getAttribute("href") || "";
+          var m = href.match(/[?&]list=([^&]+)/);
+          if (!m) return;
+          var ser = null;
+          SHEIKH_SERIES.forEach(function (s) { if (s.playlist === m[1]) ser = s; });
+          if (!ser) return;
+          card.setAttribute("data-series-page", ser.key);
+          card.addEventListener("click", function (e) {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            e.preventDefault();
+            openSeriesPage(ser.key);
+          });
+        });
+        updateSeriesCardProgress();
+        routeFromHash(); /* deep links: #series/<key>[/<ep>], #search, #notifications */
 
 
         /* ---------- copy channel link ---------- */
