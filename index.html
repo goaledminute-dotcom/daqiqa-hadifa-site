@@ -54,7 +54,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Aref+Ruqaa:wght@700&family=Cairo:wght@700;800;900&family=Tajawal:wght@400;500;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@700&family=Aref+Ruqaa:wght@700&family=Cairo:wght@700;800;900&family=Tajawal:wght@400;500;700;800&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -1631,6 +1631,74 @@
       }
       .sp-ep, .sp-ep-btn { min-width: 0; }
       .sp-ep-thumb { height: auto; }
+      /* ---------- seasonal Christmas notice (approved design) ---------- */
+      .xmas-overlay {
+        position: fixed; inset: 0; z-index: 200; display: grid; place-items: center;
+        padding: max(0.75rem, env(safe-area-inset-top)) 0.75rem max(0.75rem, env(safe-area-inset-bottom));
+        background: rgba(3, 10, 18, 0.72); backdrop-filter: blur(4px);
+        overscroll-behavior: contain;
+      }
+      .xmas-overlay[hidden] { display: none; }
+      .xmas-card {
+        box-sizing: border-box; width: min(430px, 100%);
+        max-height: calc(100dvh - 1.5rem); overflow-y: auto; overscroll-behavior: contain;
+        background: linear-gradient(180deg, #0a1e33, #071627);
+        border: 2px solid #c9a227; border-radius: 22px; color: #f6efdd;
+        text-align: center; box-shadow: 0 26px 60px rgba(3, 10, 18, 0.55);
+        font-family: "Aref Ruqaa", "Amiri", serif; animation: menuIn 0.25s ease;
+        scrollbar-width: thin;
+      }
+      .xmas-head { position: relative; }
+      .xmas-head img { display: block; width: 100%; height: auto; aspect-ratio: 900 / 208; object-fit: cover; background: #0a1e33; }
+      .xmas-close {
+        position: absolute; top: 12px; inset-inline-start: 12px; width: 38px; height: 38px;
+        border-radius: 50%; background: #071627; border: 2px solid #c9a227; color: #e7cf8a;
+        font-size: 20px; line-height: 1; font-weight: 700; display: grid; place-items: center; cursor: pointer;
+      }
+      .xmas-body { padding: 0 22px 20px; position: relative; }
+      .xmas-banner {
+        display: inline-block; margin-top: -26px; position: relative;
+        background: linear-gradient(180deg, #a41623, #6d0d18); border: 2px solid #d4af37;
+        border-radius: 14px; padding: 8px 42px; font-weight: 700; font-size: 30px;
+        line-height: 1.5; color: #ffe9a8; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      }
+      .xmas-title { font-weight: 700; font-size: 27px; line-height: 1.75; margin: 18px 0 6px; color: #fff; }
+      .xmas-title .gold { color: #e7cf8a; }
+      .xmas-title .red { color: #ff6b6b; }
+      .xmas-rule { color: #d4af37; font-size: 13px; margin: 10px 0; font-family: "Tajawal", sans-serif; }
+      .xmas-text { margin: 0 auto 16px; max-width: 360px; font-size: 19px; line-height: 1.9; color: #e9e2cf; }
+      .xmas-text .gold { color: #e7cf8a; font-weight: 700; }
+      .xmas-verse {
+        background: linear-gradient(160deg, #0d3527, #082419);
+        border: 1.5px solid rgba(212, 175, 55, 0.75); border-radius: 16px;
+        padding: 16px 12px 12px; margin-bottom: 16px;
+      }
+      .xmas-verse .ayah {
+        font-family: "Amiri Quran", "Amiri", serif; font-size: 24px; line-height: 2.05;
+        color: #fff6dd; white-space: nowrap;
+      }
+      .xmas-verse .num {
+        font-family: "Cairo", sans-serif; font-size: 12px; font-weight: 800; color: #071627;
+        background: #d4af37; border-radius: 999px; padding: 2px 8px; vertical-align: middle;
+      }
+      .xmas-verse .src { font-family: "Tajawal", sans-serif; font-size: 12.5px; color: #e7cf8a; margin-top: 6px; }
+      .xmas-hadith { margin: 0; font-weight: 700; font-size: 21px; line-height: 1.85; color: #fff; }
+      .xmas-hadith-src { font-family: "Tajawal", sans-serif; font-size: 12.5px; color: #e7cf8a; margin: 2px 0 12px; }
+      .xmas-note { margin: 0 auto 18px; max-width: 360px; font-size: 16.5px; line-height: 1.9; color: #d9d2bd; }
+      .xmas-ok {
+        box-sizing: border-box; width: 100%; border: 0; border-radius: 999px; padding: 15px;
+        background: linear-gradient(180deg, #f0d98f, #c9a227); color: #14261f;
+        font-family: "Aref Ruqaa", "Amiri", serif; font-size: 20px; font-weight: 700;
+        cursor: pointer; box-shadow: 0 10px 24px rgba(201, 162, 39, 0.35);
+      }
+      @media (max-width: 22.5rem) {
+        .xmas-body { padding: 0 14px 16px; }
+        .xmas-banner { font-size: 26px; padding: 6px 30px; }
+        .xmas-title { font-size: 23px; }
+        .xmas-verse .ayah { font-size: 20px; }
+        .xmas-text { font-size: 17px; }
+      }
+
     </style>
     <noscript>
       <style>
@@ -3367,6 +3435,30 @@
     </footer>
 
 
+
+    <div class="xmas-overlay" id="xmasOverlay" hidden>
+      <div class="xmas-card" role="dialog" aria-modal="true" aria-labelledby="xmasTitle" aria-describedby="xmasText">
+        <div class="xmas-head">
+          <img id="xmasImg" data-src="assets/christmas-header.svg" alt="مسجد وهلال بجانب شجرة كريسماس عليها علامة منع" width="900" height="208" />
+          <button class="xmas-close" id="xmasClose" type="button" aria-label="اقفل التنبيه">×</button>
+        </div>
+        <div class="xmas-body">
+          <div class="xmas-banner">تنبيه مهم</div>
+          <div class="xmas-title" id="xmasTitle">هل تعلم أن الاحتفال بأعياد<br /><span class="gold">غير المسلمين</span> وتهنئتهم بها <span class="red">حرام</span>؟</div>
+          <div class="xmas-rule" aria-hidden="true">─ ✦ ─</div>
+          <p class="xmas-text" id="xmasText">المسلم يعتز بدينه وهويته، ويحافظ على عقيدته، ويحرص على عدم المشاركة في الشعائر الدينية <span class="gold">المخالفة للإسلام</span>.</p>
+          <div class="xmas-verse">
+            <div class="ayah">وَقَالُوا اتَّخَذَ الرَّحْمَٰنُ وَلَدًا <span class="num">٨٨</span></div>
+            <div class="ayah">لَّقَدْ جِئْتُمْ شَيْئًا إِدًّا <span class="num">٨٩</span></div>
+            <div class="src">سورة مريم · الآيتان ٨٨–٨٩</div>
+          </div>
+          <p class="xmas-hadith">قال النبي ﷺ: «مَن تشبَّه بقومٍ فهو منهم»</p>
+          <div class="xmas-hadith-src">رواه أبو داود</div>
+          <p class="xmas-note">حُسن الخلق والبرّ بالجيران لا يعني المشاركة في أعيادهم الدينية أو تهنئتهم بها.</p>
+          <button class="xmas-ok" id="xmasOk" type="button">— فهمت، جزاك الله خيرًا —</button>
+        </div>
+      </div>
+    </div>
     <div class="overlay" id="searchOverlay" hidden>
       <div class="overlay-card" role="dialog" aria-modal="true" aria-labelledby="searchTitle">
         <div class="overlay-head">
@@ -7025,6 +7117,58 @@
             copyFallback();
           }
         });
+      })();
+    </script>
+
+    <script>
+      /* seasonal notice: 20 Dec - 7 Jan, once per day per device */
+      (function () {
+        "use strict";
+        var overlay = document.getElementById("xmasOverlay");
+        if (!overlay) return;
+        var now = new Date();
+        var m = now.getMonth() + 1, d = now.getDate();
+        var inSeason = (m === 12 && d >= 20) || (m === 1 && d <= 7);
+        if (!inSeason) return;
+        var today = now.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (d < 10 ? "0" : "") + d;
+        var KEY = "dq-xmas-popup-date";
+        try { if (window.localStorage.getItem(KEY) === today) return; } catch (e) {}
+        var closeBtn = document.getElementById("xmasClose");
+        var okBtn = document.getElementById("xmasOk");
+        var img = document.getElementById("xmasImg");
+        var lastFocus = document.activeElement;
+        var prevOverflow = "";
+        function close() {
+          overlay.hidden = true;
+          document.body.style.overflow = prevOverflow;
+          document.removeEventListener("keydown", onKey, true);
+          if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+        }
+        function onKey(e) {
+          if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(); return; }
+          if (e.key === "Tab") {
+            var first = closeBtn, last = okBtn;
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+          }
+        }
+        function open() {
+          try { window.localStorage.setItem(KEY, today); } catch (e) {}
+          if (img && !img.getAttribute("src")) img.setAttribute("src", img.getAttribute("data-src"));
+          prevOverflow = document.body.style.overflow;
+          document.body.style.overflow = "hidden";
+          overlay.hidden = false;
+          document.addEventListener("keydown", onKey, true);
+          if (closeBtn) closeBtn.focus();
+        }
+        if (closeBtn) closeBtn.addEventListener("click", close);
+        if (okBtn) okBtn.addEventListener("click", close);
+        overlay.addEventListener("click", function (e) { if (e.target === overlay) close(); });
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", function () { window.setTimeout(open, 350); });
+        } else {
+          window.setTimeout(open, 350);
+        }
       })();
     </script>
     <script>
