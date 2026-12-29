@@ -9,7 +9,7 @@
     <meta name="author" content="دقيقة هادفة" />
     <meta name="google-site-verification" content="Brfe3PStY-tZ_EcXzqKnCNtQmMm8TQHR7_3mquD4wr8" />
     <link rel="canonical" href="https://daqiqa-hadifa-site.vercel.app/" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://raw.githubusercontent.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://raw.githubusercontent.com https://abacus.jasoncameron.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="theme-color" content="#0d2b23" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -1274,6 +1274,74 @@
 
 
       /* ---------- Ramadan countdown (home) ---------- */
+
+      /* ---------- collective daily challenge ---------- */
+      .challenge { padding-block: clamp(1.6rem, 4vh, 2.6rem) 0; background: linear-gradient(180deg, var(--cream), #fbf4e2); }
+      .challenge-panel {
+        position: relative; overflow: hidden; text-align: center; color: var(--on-dark);
+        border-radius: 1.8rem; padding: clamp(1.4rem, 3.5vw, 2.2rem);
+        border: 1px solid rgba(214, 171, 74, 0.55);
+        background:
+          radial-gradient(28rem 14rem at 50% -20%, rgba(214, 171, 74, 0.28), transparent 62%),
+          linear-gradient(155deg, #0a1e33, var(--green-950));
+        box-shadow: var(--shadow-card);
+      }
+      .challenge-panel::before {
+        content: ""; position: absolute; inset: 0;
+        background-image: var(--pattern); background-size: 4.75rem 4.75rem; opacity: 0.4;
+      }
+      .challenge-panel > * { position: relative; }
+      .challenge-panel .sec-label { color: var(--gold-soft); justify-content: center; }
+      .challenge-panel h2 {
+        margin: 0; font-family: "Aref Ruqaa", "Amiri", serif; font-weight: 700;
+        font-size: clamp(1.9rem, 5vw, 2.6rem); line-height: 1.55; color: #fbf3dd;
+      }
+      .challenge-dhikr {
+        margin: 0.35rem auto 0; max-width: 36rem;
+        font-family: "Aref Ruqaa", "Amiri", serif; font-weight: 700;
+        font-size: clamp(1.45rem, 4.6vw, 2.1rem); line-height: 1.8; color: var(--gold-soft);
+      }
+      .challenge-sub { margin: 0.3rem auto 0; max-width: 34rem; font-weight: 700; color: rgba(247, 239, 220, 0.88); }
+      .challenge-total {
+        display: block; margin-top: 0.9rem; font-family: "Cairo", sans-serif; font-weight: 900;
+        font-size: clamp(2.4rem, 8vw, 3.6rem); line-height: 1.2; color: #fff;
+        font-variant-numeric: tabular-nums;
+      }
+      .challenge-total-lab { font-weight: 800; color: rgba(247, 239, 220, 0.85); }
+      .challenge-bar {
+        max-width: 34rem; height: 0.85rem; margin: 0.9rem auto 0; border-radius: 999px;
+        background: rgba(247, 239, 220, 0.14); border: 1px solid rgba(214, 171, 74, 0.45);
+        overflow: hidden;
+      }
+      .challenge-fill {
+        height: 100%; width: 0%; border-radius: 999px;
+        background: linear-gradient(90deg, var(--gold-deep), var(--gold), var(--gold-soft));
+        transition: width 0.45s ease;
+      }
+      .challenge-goal { margin: 0.55rem 0 0; font-weight: 800; color: var(--gold-soft); }
+      .challenge-mine { margin: 0.2rem 0 0; font-weight: 800; color: #fff; }
+      .challenge-mine b { font-family: "Cairo", sans-serif; font-weight: 900; color: var(--gold-soft); }
+      .challenge-tap {
+        display: block; width: min(100%, 22rem); margin: 1.15rem auto 0;
+        min-height: 4.4rem; padding: 0.8rem 1.5rem; border-radius: 999px;
+        border: 2px solid rgba(240, 207, 122, 0.85);
+        background: linear-gradient(180deg, #e3ba5c, var(--gold));
+        color: #1d2b1a; font-family: "Cairo", "Tajawal", sans-serif;
+        font-weight: 900; font-size: 1.25rem; line-height: 1.4;
+        box-shadow: 0 14px 34px rgba(214, 171, 74, 0.35);
+        -webkit-user-select: none; user-select: none;
+      }
+      .challenge-tap:active { transform: scale(0.97); }
+      .challenge-actions { display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem; }
+      .challenge-panel .btn-ghost { color: var(--on-dark); border-color: rgba(214, 171, 74, 0.6); background: rgba(247, 239, 220, 0.06); }
+      .challenge-msg { margin: 0.85rem auto 0; min-height: 1.75em; max-width: 34rem; font-weight: 900; color: var(--gold-soft); }
+      .challenge-status { margin: 0.15rem auto 0; max-width: 34rem; font-weight: 700; font-size: 0.94rem; color: rgba(247, 239, 220, 0.78); }
+      html[data-theme="dark"] .challenge { background: var(--cream); }
+      @media (prefers-reduced-motion: reduce) {
+        .challenge-fill { transition: none; }
+        .challenge-tap:active { transform: none; }
+      }
+
       .ramadan { padding-block: clamp(1.6rem, 4vh, 2.6rem) 0; background: linear-gradient(180deg, #fbf4e2, var(--cream)); }
       .ramadan-panel {
         position: relative; overflow: hidden; text-align: center; color: var(--on-dark);
@@ -2008,6 +2076,7 @@
             <a class="site-menu-item" href="#tracker" data-nav="tracker"><span class="site-menu-ic"><svg class="icon" aria-hidden="true"><use href="#icon-list-check" /></svg></span>متابعة العبادات<span class="menu-arrow" aria-hidden="true">←</span></a>
             <div class="site-menu-sep" aria-hidden="true"></div>
             <p class="site-menu-group">وصول سريع</p>
+            <a class="site-menu-item" href="#challenge" data-menu-action="challenge"><span class="site-menu-ic"><svg class="icon" aria-hidden="true"><use href="#icon-flame" /></svg></span>التحدي الجماعي<span class="menu-arrow" aria-hidden="true">←</span></a>
             <button class="site-menu-item" type="button" data-menu-action="search"><span class="site-menu-ic"><svg class="icon" aria-hidden="true"><use href="#icon-search" /></svg></span>بحث شامل<span class="menu-arrow" aria-hidden="true">←</span></button>
             <button class="site-menu-item" type="button" data-menu-action="notifications"><span class="site-menu-ic"><svg class="icon" aria-hidden="true"><use href="#icon-bell" /></svg></span>تنبيهات الصلاة والأذكار<span class="menu-arrow" aria-hidden="true">←</span></button>
             <button class="site-menu-item" type="button" data-menu-action="favorites"><span class="site-menu-ic"><svg class="icon" aria-hidden="true"><use href="#icon-heart" /></svg></span>المفضلة<span class="menu-arrow" aria-hidden="true">←</span></button>
@@ -2151,6 +2220,34 @@
         </div>
       </section>
 
+
+
+      <section class="challenge" id="challenge" aria-labelledby="challenge-title">
+        <div class="wrap">
+          <div class="challenge-panel reveal">
+            <p class="sec-label"><svg aria-hidden="true"><use href="#icon-flame" /></svg>تحدي النهاردة</p>
+            <h2 id="challenge-title">التحدي الجماعي</h2>
+            <p class="challenge-dhikr" id="challengeDhikr">اللَّهُمَّ صَلِّ وَسَلِّمْ على نبينا محمد</p>
+            <p class="challenge-sub" id="challengeSub">كل دوسة منك بتزوّد عدّاد زوار الموقع كلهم. شارك، وابعته لحد يكمل معانا.</p>
+            <span class="challenge-total" id="challengeTotal">…</span>
+            <span class="challenge-total-lab">مجموع مساهمات الزوار النهاردة</span>
+            <div class="challenge-bar" id="challengeBar" role="progressbar" aria-label="تقدم التحدي الجماعي نحو هدف اليوم" aria-valuemin="0" aria-valuemax="10000" aria-valuenow="0">
+              <div class="challenge-fill" id="challengeFill"></div>
+            </div>
+            <p class="challenge-goal" id="challengeGoal">هدف النهاردة: ١٠٬٠٠٠</p>
+            <p class="challenge-mine">مساهمتك النهاردة: <b id="challengeMine">٠</b></p>
+            <button class="challenge-tap" id="challengeTap" type="button" aria-label="زوّد مساهمتك في التحدي الجماعي بواحدة">دوس وشارك في الأجر +١</button>
+            <div class="challenge-actions">
+              <button class="btn btn-ghost" id="challengeShare" type="button" aria-haspopup="menu" aria-expanded="false">
+                <svg class="icon" aria-hidden="true"><use href="#icon-share" /></svg>
+                شارك التحدي وادعُ غيرك
+              </button>
+            </div>
+            <p class="challenge-msg" id="challengeMsg" aria-live="polite"></p>
+            <p class="challenge-status" id="challengeStatus" role="status"></p>
+          </div>
+        </div>
+      </section>
 
       <section class="ramadan" id="ramadan" aria-labelledby="ramadan-title">
         <div class="wrap">
@@ -3659,6 +3756,7 @@
               if (action === "search") { openGlobalSearch(); return; }
               if (action === "notifications") { openNotifPanel(); return; }
               if (action === "ramadan") { goAnchor("home", "ramadan"); return; }
+              if (action === "challenge") { goAnchor("home", "challenge"); return; }
               if (action === "tasbih") { goAnchor("adhkar", "tasbih"); return; }
             }
             if (e.target.closest("#menuThemeBtn")) {
@@ -3716,7 +3814,7 @@
           tracker: "متابعة العبادات | دقيقة هادفة",
           seriespage: "السلاسل | دقيقة هادفة"
         };
-        var HOME_ANCHORS = { top: "home", dhikr: "dhikr", follow: "follow", ramadan: "ramadan" };
+        var HOME_ANCHORS = { top: "home", dhikr: "dhikr", follow: "follow", ramadan: "ramadan", challenge: "challenge" };
         var libraryBlock = document.getElementById("libraryBlock");
         var librarySlots = {
           videos: document.getElementById("librarySlotVideos"),
@@ -7118,6 +7216,247 @@
             copyFallback();
           }
         });
+
+        /* ---------- collective daily challenge (real shared counter) ---------- */
+        (function initChallenge() {
+          var tapBtn = document.getElementById("challengeTap");
+          if (!tapBtn) return;
+          var totalEl = document.getElementById("challengeTotal");
+          var mineEl = document.getElementById("challengeMine");
+          var fillEl = document.getElementById("challengeFill");
+          var barEl = document.getElementById("challengeBar");
+          var goalEl = document.getElementById("challengeGoal");
+          var dhikrEl = document.getElementById("challengeDhikr");
+          var subEl = document.getElementById("challengeSub");
+          var msgEl = document.getElementById("challengeMsg");
+          var statusEl = document.getElementById("challengeStatus");
+          var shareBtn = document.getElementById("challengeShare");
+
+          var API = "https://abacus.jasoncameron.dev";
+          var NS = "dqhd-7f3k9x2m8q4w";
+          var GOAL = 10000;
+          var CHALLENGES = [
+            { id: "salawat", dhikr: "اللَّهُمَّ صَلِّ وَسَلِّمْ على نبينا محمد", name: "الصلاة على النبي ﷺ" },
+            { id: "istighfar", dhikr: "أَسْتَغْفِرُ اللَّهَ", name: "الاستغفار" },
+            { id: "subhan", dhikr: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ", name: "سبحان الله وبحمده" }
+          ];
+
+          function cairoToday() {
+            try {
+              var parts = new Intl.DateTimeFormat("en-CA", {
+                timeZone: "Africa/Cairo", year: "numeric", month: "2-digit",
+                day: "2-digit", weekday: "short"
+              }).formatToParts(new Date());
+              var o = {};
+              parts.forEach(function (x) { o[x.type] = x.value; });
+              return { date: o.year + "-" + o.month + "-" + o.day, weekday: o.weekday };
+            } catch (e) {
+              var n = new Date();
+              var mm = String(n.getMonth() + 1), dd = String(n.getDate());
+              return {
+                date: n.getFullYear() + "-" + (mm.length < 2 ? "0" + mm : mm) + "-" + (dd.length < 2 ? "0" + dd : dd),
+                weekday: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][n.getDay()]
+              };
+            }
+          }
+          var today = cairoToday();
+          var epochDay = Math.floor(Date.parse(today.date + "T12:00:00Z") / 86400000);
+          var challenge = today.weekday === "Fri"
+            ? CHALLENGES[0]
+            : CHALLENGES[((epochDay % 3) + 3) % 3];
+          var KEY = today.date + "-" + challenge.id;
+
+          var LS = "dq-challenge-v1";
+          var st = { date: today.date, mine: 0, pending: 0, lastTotal: null, oldKey: null, oldPending: 0 };
+          try {
+            var saved = JSON.parse(window.localStorage.getItem(LS) || "null");
+            if (saved && typeof saved === "object") {
+              if (saved.date === today.date) {
+                st.mine = Math.max(0, saved.mine | 0);
+                st.pending = Math.max(0, saved.pending | 0);
+                st.lastTotal = (typeof saved.lastTotal === "number" && saved.lastTotal >= 0) ? saved.lastTotal : null;
+                st.oldKey = saved.oldKey || null;
+                st.oldPending = Math.max(0, saved.oldPending | 0);
+              } else if (saved.pending > 0 && saved.key) {
+                /* yesterday's unsent taps still belong to yesterday's counter */
+                st.oldKey = saved.key;
+                st.oldPending = Math.max(0, saved.pending | 0);
+              }
+            }
+          } catch (e) { /* storage unavailable: this visit only */ }
+          function save() {
+            try {
+              window.localStorage.setItem(LS, JSON.stringify({
+                date: today.date, key: KEY, mine: st.mine, pending: st.pending,
+                lastTotal: st.lastTotal, oldKey: st.oldKey, oldPending: st.oldPending
+              }));
+            } catch (e) {}
+          }
+
+          function fmt(n) {
+            return ar(String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "٬"));
+          }
+          function displayTotal() {
+            if (st.lastTotal === null) return null;
+            return st.lastTotal + st.pending;
+          }
+          var goalAnnounced = false;
+          function render(announce) {
+            mineEl.textContent = fmt(st.mine);
+            var total = displayTotal();
+            if (total === null) {
+              totalEl.textContent = "—";
+              fillEl.style.width = "0%";
+              goalEl.textContent = "هدف النهاردة: " + fmt(GOAL);
+            } else {
+              totalEl.textContent = fmt(total);
+              var pct = Math.min(100, Math.floor(total * 100 / GOAL));
+              fillEl.style.width = pct + "%";
+              goalEl.textContent = total >= GOAL
+                ? "الحمد لله، وصلنا هدف النهاردة " + fmt(GOAL) + " 🎉 وكملوا، الأجر ما بيقفش عند الهدف"
+                : "هدف النهاردة: " + fmt(GOAL) + " · وصلنا " + ar(pct) + "٪";
+              if (announce) barEl.setAttribute("aria-valuenow", String(Math.min(total, GOAL)));
+              if (total >= GOAL && !goalAnnounced) {
+                goalAnnounced = true;
+                msgEl.textContent = "🎉 وصلنا هدف النهاردة بفضل الله، بارك الله في كل من شارك";
+              }
+            }
+          }
+
+          dhikrEl.textContent = challenge.dhikr;
+          subEl.textContent = (today.weekday === "Fri"
+            ? "يوم الجمعة، وتحدي النهاردة " + challenge.name + ". "
+            : "تحدي النهاردة " + challenge.name + ". ")
+            + "كل دوسة منك بتزوّد عدّاد زوار الموقع كلهم، وبيتصفر كل يوم بتوقيت القاهرة.";
+          tapBtn.setAttribute("aria-label", "زوّد مساهمتك في تحدي " + challenge.name + " بواحدة");
+          render(true);
+
+          var online = null; /* null unknown, true reachable, false unreachable */
+          function setStatus() {
+            if (online === false) {
+              statusEl.textContent = st.lastTotal === null
+                ? "المجموع مش متاح دلوقتي، بس مساهمتك محفوظة على جهازك وهتتبعت أول ما الاتصال يرجع."
+                : "ده آخر مجموع معروف، ومساهمتك محفوظة وهتتزامن أول ما الاتصال يرجع.";
+            } else if (st.pending > 0 || st.oldPending > 0) {
+              statusEl.textContent = "بنبعت مساهماتك…";
+            } else {
+              statusEl.textContent = "";
+            }
+          }
+
+          function fetchJson(url) {
+            var ctrl = ("AbortController" in window) ? new AbortController() : null;
+            var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
+            return fetch(url, ctrl ? { signal: ctrl.signal, cache: "no-store" } : { cache: "no-store" })
+              .then(function (res) {
+                if (timer) clearTimeout(timer);
+                if (res.status === 404) return { value: 0, missing: true };
+                if (!res.ok) throw new Error("http " + res.status);
+                return res.json();
+              })
+              .catch(function (err) { if (timer) clearTimeout(timer); throw err; });
+          }
+
+          function syncTotal() {
+            return fetchJson(API + "/get/" + NS + "/" + KEY).then(function (data) {
+              online = true;
+              if (typeof data.value === "number") {
+                if (st.lastTotal === null || data.value > st.lastTotal) st.lastTotal = data.value;
+                save();
+              }
+              render(true); setStatus();
+            }).catch(function () {
+              online = false; render(true); setStatus();
+            });
+          }
+
+          /* send queued taps one by one, ~2.5/sec, under the service limit */
+          var sending = false;
+          var lastHitAt = 0;
+          var pumpTimer = null;
+          function pump() {
+            if (sending || pumpTimer) return;
+            var useOld = st.oldPending > 0 && st.oldKey;
+            if (!useOld && st.pending <= 0) { setStatus(); return; }
+            var wait = 500 - (Date.now() - lastHitAt);
+            if (wait > 0) {
+              pumpTimer = setTimeout(function () { pumpTimer = null; pump(); }, wait);
+              return;
+            }
+            sending = true;
+            lastHitAt = Date.now();
+            var key = useOld ? st.oldKey : KEY;
+            fetchJson(API + "/hit/" + NS + "/" + key).then(function (data) {
+              online = true;
+              if (useOld) {
+                st.oldPending -= 1;
+                if (st.oldPending <= 0) { st.oldPending = 0; st.oldKey = null; }
+              } else {
+                st.pending = Math.max(0, st.pending - 1);
+                if (typeof data.value === "number" &&
+                    (st.lastTotal === null || data.value > st.lastTotal)) {
+                  st.lastTotal = data.value;
+                }
+              }
+              save(); render(false); setStatus();
+              sending = false;
+              pump();
+            }).catch(function () {
+              online = false;
+              sending = false;
+              save(); render(true); setStatus();
+              pumpTimer = setTimeout(function () { pumpTimer = null; pump(); }, 6000); /* retry; taps stay saved */
+            });
+          }
+
+          var MILESTONES = {
+            33: "٣٣ 🌿 بداية جميلة، كمّل",
+            100: "١٠٠ 💛 بارك الله فيك، دي مساهمة محترمة",
+            300: "٣٠٠ 🔥 ما شاء الله، لسه مكمل؟",
+            500: "٥٠٠ 🌟 نص ألف، ربنا يتقبل",
+            1000: "١٠٠٠ 🎉 ألف كاملة منك النهاردة، جزاك الله خيرًا"
+          };
+          tapBtn.addEventListener("click", function () {
+            st.mine += 1;
+            st.pending += 1;
+            save(); render(false); setStatus();
+            if (MILESTONES[st.mine]) {
+              msgEl.textContent = MILESTONES[st.mine];
+              render(true);
+            }
+            if ((st.mine === 33 || st.mine === 100 || st.mine === 500) && navigator.vibrate) {
+              try { navigator.vibrate(30); } catch (e) {}
+            }
+            pump();
+          });
+
+          if (shareBtn) {
+            shareBtn.addEventListener("click", function () {
+              var total = displayTotal();
+              var lines = ["🤲 تحدي النهاردة الجماعي في «دقيقة هادفة»: " + challenge.name];
+              if (st.mine > 0) lines.push("أنا شاركت بـ" + fmt(st.mine) + " النهاردة.");
+              if (total !== null) {
+                lines.push("مجموعنا لحد دلوقتي " + fmt(total) + " من هدف " + fmt(GOAL) + ".");
+              }
+              lines.push("تعالى دوس معانا وزوّد العدّاد، وابعته لحد يكمل:");
+              openShareMenu(shareBtn, {
+                title: "التحدي الجماعي | دقيقة هادفة",
+                text: lines.join("\n"),
+                url: SITE_URL + "#challenge"
+              });
+            });
+          }
+
+          syncTotal().then(pump);
+          setInterval(function () {
+            if (!document.hidden) syncTotal();
+          }, 30000);
+          document.addEventListener("visibilitychange", function () {
+            if (!document.hidden) { syncTotal(); pump(); }
+          });
+          window.addEventListener("online", function () { syncTotal(); pump(); });
+        })();
+
       })();
     </script>
 
