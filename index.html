@@ -7547,19 +7547,24 @@
           if (!member || !state || pushBackendReady === false) {
             slot.hidden = true; slot.innerHTML = ""; return;
           }
-          slot.hidden = false;
           var title = "🔔 تذكير حتى لو الموقع مقفول";
           var sub, btn = "";
           if (!pushSupported()) {
+            slot.hidden = false;
             sub = isIos() && !isStandalone()
               ? "على آيفون، الإشعارات بتشتغل بس لو ثبّت الموقع على الشاشة الرئيسية الأول: زرار المشاركة ← إضافة إلى الشاشة الرئيسية، وبعدين افتحه من هناك وفعّل التذكير."
               : "المتصفح ده مش بيدعم إشعارات Push. جرّب كروم على أندرويد أو ثبّت الموقع كتطبيق.";
           } else if (Notification.permission === "denied") {
+            slot.hidden = false;
             sub = "إذن الإشعارات مرفوض من المتصفح. فعّله من إعدادات الموقع في المتصفح وبعدين ارجع هنا.";
           } else {
-            sub = "هنبعتلك إشعار بعد كل صلاة بربع ساعة لو لسه ما علّمتش عليها، حتى لو الموقع مقفول. إشعار واحد بس لكل صلاة، وتقدر تقفله أي وقت." +
+            /* stay hidden until we know: if already subscribed the card
+               disappears entirely (user request); it only shows when
+               notifications still need enabling */
+            slot.hidden = true;
+            sub = "هنبعتلك إشعار بعد كل صلاة بربع ساعة لو لسه ما علّمتش عليها، حتى لو الموقع مقفول. إشعار واحد بس لكل صلاة، وتقدر تقفله أي وقت من إعدادات المتصفح." +
               (isIos() ? " على آيفون لازم الموقع يكون مثبّت على الشاشة الرئيسية." : "");
-            btn = '<button type="button" class="rafqa-push-btn" id="rqPushBtn">…</button>';
+            btn = '<button type="button" class="rafqa-push-btn" id="rqPushBtn">فعّل إشعارات التذكير</button>';
           }
           slot.innerHTML = '<p class="rafqa-push-title">' + title + '</p>' +
             '<p class="rafqa-push-sub">' + sub + '</p>' + btn;
@@ -7569,19 +7574,20 @@
             return reg.pushManager.getSubscription();
           }).then(function (sub2) {
             if (!document.getElementById("rqPushBtn")) return;
-            if (sub2) {
-              b.textContent = "إشعارات التذكير شغالة ✓ — دوس للإيقاف";
-              b.classList.add("off");
+            if (sub2 && Notification.permission === "granted") {
+              /* already enabled: hide the card completely */
+              slot.hidden = true; slot.innerHTML = "";
               if (!pushSynced) {
                 pushSynced = true;
                 sendSubscriptionToServer(sub2).catch(function () {});
               }
-            } else {
-              b.textContent = "فعّل إشعارات التذكير";
-              b.classList.remove("off");
+              return;
             }
+            slot.hidden = false;
+            b.textContent = "فعّل إشعارات التذكير";
             b.onclick = function () { togglePush(b); };
           }).catch(function () {
+            slot.hidden = false;
             b.textContent = "فعّل إشعارات التذكير";
             b.onclick = function () { togglePush(b); };
           });
