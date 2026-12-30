@@ -1340,8 +1340,6 @@
       .rafqa-dot.locked { border-style: dashed; border-color: rgba(214,171,74,0.55); color: var(--gold-soft); opacity: 0.72; }
       .rafqa-dot.locked .icon { width: 0.85rem; height: 0.85rem; }
       button.rafqa-dot[disabled] { cursor: not-allowed; }
-      .rafqa-locknote { margin: 0.5rem 0 0; font-size: 0.8rem; font-weight: 800; color: rgba(247,239,220,0.8); display: flex; align-items: center; gap: 0.35rem; }
-      .rafqa-locknote .icon { width: 0.9rem; height: 0.9rem; flex: 0 0 auto; color: var(--gold-soft); }
       .rafqa-dotlabel { font-size: 0.68rem; font-weight: 700; color: rgba(247,239,220,0.72); line-height: 1.3; white-space: nowrap; }
       .rafqa-cheer { margin-top: 0.45rem; border: 1px solid rgba(214,171,74,0.6); background: transparent; color: var(--gold-soft); border-radius: 999px; padding: 0.22rem 0.7rem; font: inherit; font-size: 0.8rem; font-weight: 900; cursor: pointer; white-space: nowrap; }
       .rafqa-adhkar { display: flex; gap: 0.55rem; max-width: 34rem; margin: 0.7rem auto 0; }
@@ -7344,8 +7342,7 @@
           var api = window.dqPrayerLock ? window.dqPrayerLock() : null;
           if (!api || !isFinite(api.times[key])) return null;
           if (api.nowHours >= api.times[key]) return null;
-          var f = api.fmt(api.times[key] % 24);
-          return { at: api.times[key], label: f.time + " " + f.ampm, city: api.city };
+          return { at: api.times[key] };
         }
         function lockSig() {
           var mine = me();
@@ -7514,24 +7511,12 @@
           for (var i = 0; i < state.members.length; i++) if (state.members[i].isMe) return state.members[i];
           return null;
         }
-        function lockNoteHtml(mine) {
-          if (!mine) return "";
-          var next = null;
-          PRAYERS.forEach(function (p) {
-            var l = lockInfo(p[0], !!mine.prayers[p[0]]);
-            if (l && (!next || l.at < next.lock.at)) next = { name: p[1], lock: l };
-          });
-          if (!next) return "";
-          return '<p class="rafqa-locknote"><svg class="icon" aria-hidden="true"><use href="#icon-lock" /></svg>' +
-            'المقفول بيفتح في معاده على مواقيت ' + esc(next.lock.city) + ' · أقرب صلاة مقفولة: ' +
-            esc(next.name) + ' تُفتح الساعة ' + esc(next.lock.label) + '</p>';
-        }
         function adhkarBtn(id, label, done, lockKey) {
           var lock = lockInfo(lockKey, !!done);
           if (lock) {
             return '<button type="button" id="' + id + '" class="locked" disabled aria-disabled="true" ' +
-              'title="تُفتح الساعة ' + lock.label + '" aria-label="' + label + '، مقفولة وتُفتح الساعة ' + lock.label + '">' +
-              '<svg class="icon" aria-hidden="true"><use href="#icon-lock" /></svg> ' + label + ' · تُفتح ' + lock.label + '</button>';
+              'aria-label="' + label + '، مقفولة لحد ما ييجي معادها">' +
+              '<svg class="icon" aria-hidden="true"><use href="#icon-lock" /></svg> ' + label + '</button>';
           }
           return '<button type="button" id="' + id + '" class="' + (done ? "done" : "") + '" aria-pressed="' + !!done + '">' +
             label + (done ? " ✓" : "") + '</button>';
@@ -7550,7 +7535,7 @@
               var lock = m.isMe ? lockInfo(p[0], on) : null;
               var dot = m.isMe ?
                 (lock ?
-                  '<button type="button" class="rafqa-dot locked" data-prayer="' + p[0] + '" disabled aria-disabled="true" title="تُفتح الساعة ' + lock.label + '" aria-label="صلاة ' + p[1] + '، مقفولة وتُفتح الساعة ' + lock.label + '"><svg class="icon" aria-hidden="true"><use href="#icon-lock" /></svg></button>' :
+                  '<button type="button" class="rafqa-dot locked" data-prayer="' + p[0] + '" disabled aria-disabled="true" aria-label="صلاة ' + p[1] + '، مقفولة لحد ما ييجي معادها"><svg class="icon" aria-hidden="true"><use href="#icon-lock" /></svg></button>' :
                   '<button type="button" class="rafqa-dot' + (on ? " done" : "") + '" data-prayer="' + p[0] + '" aria-pressed="' + on + '" aria-label="صلاة ' + p[1] + (on ? "، اتعلّم عليها" : "، علّم عليها لما تصليها") + '">' + (on ? "✓" : "") + '</button>') :
                 '<span class="rafqa-dot' + (on ? " done" : "") + '" role="img" aria-label="صلاة ' + p[1] + (on ? " اتصلت" : " لسه") + '">' + (on ? "✓" : "") + '</span>';
               return '<span class="rafqa-dotwrap">' + dot + '<span class="rafqa-dotlabel">' + p[1].replace("ال", "") + '</span></span>';
@@ -7576,7 +7561,7 @@
               '<p class="rafqa-group-line">جروب ' + esc(g.name) + '</p>' +
               '<p class="rafqa-group-meta">' + fmt(g.memberCount) + ' أصدقاء · صحبة على الطاعة</p></div>' +
               streakHtml(state.streakDays) + '</div>' +
-            '<div class="rafqa-card"><h3>صلوات النهاردة 🕌</h3>' + rows + lockNoteHtml(mine) + '</div>' +
+            '<div class="rafqa-card"><h3>صلوات النهاردة 🕌</h3>' + rows + '</div>' +
             '<div class="rafqa-adhkar">' +
               adhkarBtn("rqAdhkarMorning", "☀️ أذكار الصباح", mine && mine.adhkarMorning, "fajr") +
               adhkarBtn("rqAdhkarEvening", "🌙 أذكار المساء", mine && mine.adhkarEvening, "asr") +
@@ -7601,7 +7586,7 @@
               var key = btn.getAttribute("data-prayer");
               var mine = me(); if (!mine) return;
               var lock = lockInfo(key, !!mine.prayers[key]);
-              if (lock) { setMsg("لسه ما جاش معادها، تُفتح الساعة " + lock.label, true); return; }
+              if (lock) { setMsg("لسه ما جاش معادها", true); return; }
               var next = !mine.prayers[key];
               mine.prayers[key] = next;
               btn.classList.toggle("done", next); btn.textContent = next ? "✓" : "";
@@ -7620,7 +7605,7 @@
             btn.addEventListener("click", function () {
               var mine = me(); if (!mine) return;
               var lock = lockInfo(cfg[1] === "morning" ? "fajr" : "asr", !!mine[cfg[2]]);
-              if (lock) { setMsg("لسه ما جاش معادها، تُفتح الساعة " + lock.label, true); return; }
+              if (lock) { setMsg("لسه ما جاش معادها", true); return; }
               var next = !mine[cfg[2]];
               mine[cfg[2]] = next;
               btn.classList.toggle("done", next); btn.setAttribute("aria-pressed", String(next));
