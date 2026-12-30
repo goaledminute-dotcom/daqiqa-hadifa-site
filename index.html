@@ -1343,65 +1343,88 @@
       }
 
 
-      /* ---------- rafqat daqiqa: friend groups ---------- */
-      .rafqa { padding-block: clamp(1.6rem, 4vh, 2.6rem) 0; background: linear-gradient(180deg, #fbf4e2, var(--cream)); }
+      /* ---------- rafqat daqiqa: friend groups (compact) ---------- */
+      .rafqa { padding-block: clamp(1.1rem, 3vh, 1.8rem) 0; background: linear-gradient(180deg, #fbf4e2, var(--cream)); }
       .rafqa-panel {
         position: relative; overflow: hidden; text-align: center; color: var(--on-dark);
-        border-radius: 1.8rem; padding: clamp(1.4rem, 3.5vw, 2.2rem);
+        border-radius: 1.4rem; padding: clamp(1rem, 3vw, 1.6rem);
         border: 1px solid rgba(214, 171, 74, 0.55);
         background:
-          radial-gradient(28rem 14rem at 50% -20%, rgba(214, 171, 74, 0.28), transparent 62%),
+          radial-gradient(24rem 12rem at 50% -20%, rgba(214, 171, 74, 0.26), transparent 62%),
           linear-gradient(155deg, #0d3527, #071627 72%);
         box-shadow: var(--shadow-card);
       }
-      .rafqa-panel::before { content: ""; position: absolute; inset: 0; background-image: var(--pattern); background-size: 4.75rem 4.75rem; opacity: 0.35; }
+      .rafqa-panel::before { content: ""; position: absolute; inset: 0; background-image: var(--pattern); background-size: 4.75rem 4.75rem; opacity: 0.3; }
       .rafqa-panel > * { position: relative; }
-      .rafqa-panel .sec-label { color: var(--gold-soft); justify-content: center; }
-      .rafqa-panel h2 { margin: 0; font-family: "Aref Ruqaa", "Amiri", serif; font-weight: 700; font-size: clamp(1.9rem, 5vw, 2.6rem); line-height: 1.55; color: #fbf3dd; }
-      .rafqa-sub { margin: 0.3rem auto 0; max-width: 36rem; font-weight: 700; color: rgba(247,239,220,0.88); }
-      .rafqa-card { max-width: 36rem; margin: 1.1rem auto 0; background: rgba(255,255,255,0.06); border: 1px solid rgba(214,171,74,0.35); border-radius: 1.1rem; padding: 1rem; text-align: start; }
-      .rafqa-card h3 { margin: 0 0 0.6rem; font-size: 1.05rem; color: #fff; }
-      .rafqa-field { display: block; margin-top: 0.7rem; font-weight: 800; color: var(--gold-soft); font-size: 0.92rem; }
-      .rafqa-input { box-sizing: border-box; width: 100%; margin-top: 0.35rem; padding: 0.8rem 1rem; border-radius: 0.9rem; border: 1.5px solid rgba(214,171,74,0.55); background: rgba(255,255,255,0.08); color: #fff; font: inherit; font-weight: 700; text-align: center; }
+      .rafqa-panel .sec-label { color: var(--gold-soft); justify-content: center; font-size: 0.85rem; margin-bottom: 0.15rem; }
+      .rafqa-panel h2 { margin: 0; font-family: "Aref Ruqaa", "Amiri", serif; font-weight: 700; font-size: clamp(1.45rem, 4.5vw, 1.9rem); line-height: 1.45; color: #fbf3dd; }
+      .rafqa-sub { margin: 0.25rem auto 0; max-width: 32rem; font-size: 0.95rem; line-height: 1.7; font-weight: 700; color: rgba(247,239,220,0.88); }
+      .rafqa-sub[hidden] { display: none; }
+      .rafqa-card { max-width: 34rem; margin: 0.8rem auto 0; background: rgba(255,255,255,0.055); border: 1px solid rgba(214,171,74,0.32); border-radius: 1rem; padding: 0.85rem; text-align: start; }
+      .rafqa-card h3 { margin: 0 0 0.45rem; font-size: 0.98rem; color: #fff; }
+      .rafqa-field { display: block; margin-top: 0.55rem; font-weight: 800; color: var(--gold-soft); font-size: 0.88rem; }
+      .rafqa-input { box-sizing: border-box; width: 100%; margin-top: 0.3rem; padding: 0.62rem 0.9rem; border-radius: 0.8rem; border: 1.5px solid rgba(214,171,74,0.55); background: rgba(255,255,255,0.08); color: #fff; font: inherit; font-size: 0.98rem; font-weight: 700; text-align: center; }
       .rafqa-input::placeholder { color: rgba(247,239,220,0.55); }
-      .rafqa-btn { display: block; width: 100%; margin-top: 0.9rem; min-height: 3.4rem; padding: 0.7rem 1.2rem; border-radius: 999px; border: 2px solid rgba(240,207,122,0.85); background: linear-gradient(180deg, #e3ba5c, var(--gold)); color: #1d2b1a; font-family: "Cairo","Tajawal",sans-serif; font-weight: 900; font-size: 1.05rem; cursor: pointer; }
+      .rafqa-btn { display: block; width: 100%; margin-top: 0.75rem; min-height: 2.9rem; padding: 0.55rem 1.1rem; border-radius: 999px; border: 2px solid rgba(240,207,122,0.85); background: linear-gradient(180deg, #e3ba5c, var(--gold)); color: #1d2b1a; font-family: "Cairo","Tajawal",sans-serif; font-weight: 900; font-size: 1rem; cursor: pointer; }
       .rafqa-btn:active { transform: scale(0.98); }
       .rafqa-btn[disabled] { opacity: 0.55; cursor: wait; }
       .rafqa-btn-ghost { background: rgba(247,239,220,0.06); color: var(--on-dark); border-color: rgba(214,171,74,0.6); }
-      .rafqa-or { text-align: center; margin: 1rem auto 0; max-width: 36rem; font-weight: 900; color: var(--gold-soft); }
-      .rafqa-msg { margin: 0.85rem auto 0; min-height: 1.75em; max-width: 36rem; font-weight: 900; color: var(--gold-soft); text-align: center; }
+      .rafqa-or { text-align: center; margin: 0.7rem auto 0; max-width: 34rem; font-weight: 900; color: var(--gold-soft); }
+      .rafqa-msg { margin: 0.6rem auto 0; max-width: 34rem; font-size: 0.95rem; font-weight: 900; color: var(--gold-soft); text-align: center; }
+      .rafqa-msg:empty { display: none; }
       .rafqa-err { color: #ffb4a2; }
-      .rafqa-group-line { margin-top: 0.4rem; font-weight: 800; color: rgba(247,239,220,0.9); }
-      .rafqa-streak { display: inline-block; margin-top: 0.7rem; background: rgba(214,171,74,0.15); border: 1px solid rgba(214,171,74,0.7); border-radius: 999px; padding: 0.35rem 1rem; font-weight: 900; color: var(--gold-soft); }
-      .rafqa-member { display: flex; align-items: center; gap: 0.65rem; padding: 0.55rem 0.1rem; }
+      /* group header: name + streak flame level */
+      .rafqa-groupbar { max-width: 34rem; margin: 0.65rem auto 0; display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; background: rgba(255,255,255,0.055); border: 1px solid rgba(214,171,74,0.32); border-radius: 1rem; padding: 0.6rem 0.85rem; text-align: start; }
+      .rafqa-group-info { flex: 1 1 7.5rem; min-width: 0; }
+      .rafqa-group-line { margin: 0; font-size: 1rem; font-weight: 900; color: #fff; overflow-wrap: anywhere; }
+      .rafqa-group-meta { margin: 0.1rem 0 0; font-size: 0.82rem; font-weight: 700; color: rgba(247,239,220,0.78); }
+      .rafqa-streak { flex: 0 0 auto; display: flex; align-items: center; gap: 0.55rem; }
+      .rafqa-flame { position: relative; flex: 0 0 auto; width: 2.6rem; height: 2.6rem; display: grid; place-items: center; }
+      .rafqa-flame svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 0.55rem var(--flame-glow, rgba(255,150,50,0.75))); }
+      .rafqa-flame .flame-rings { transform-origin: 32px 40px; animation: rafqa-spin 7s linear infinite; }
+      .rafqa-flame .flame-body { transform-origin: 32px 54px; animation: rafqa-flicker 2.6s ease-in-out infinite; }
+      @keyframes rafqa-spin { to { transform: rotate(360deg); } }
+      @keyframes rafqa-flicker { 0%,100% { transform: scale(1); } 50% { transform: scale(1.045, 1.07); } }
+      .rafqa-streak-text { text-align: start; line-height: 1.45; }
+      .rafqa-streak-days { display: block; font-weight: 900; font-size: 0.95rem; color: #fff; white-space: nowrap; }
+      .rafqa-streak-level { display: inline-block; margin-top: 0.12rem; padding: 0.05rem 0.55rem; border-radius: 999px; border: 1px solid var(--flame-edge, rgba(214,171,74,0.7)); background: rgba(0,0,0,0.28); color: var(--flame-text, var(--gold-soft)); font-size: 0.78rem; font-weight: 900; white-space: nowrap; }
+      .rafqa-streak-next { display: block; margin-top: 0.15rem; font-size: 0.76rem; font-weight: 700; color: rgba(247,239,220,0.75); }
+      /* member rows: dots are fixed-size circles, never squeezed */
+      .rafqa-member { display: flex; align-items: flex-start; gap: 0.6rem; padding: 0.55rem 0.05rem; }
       .rafqa-member + .rafqa-member { border-top: 1px solid rgba(255,255,255,0.08); }
-      .rafqa-avatar { width: 2.6rem; height: 2.6rem; flex: 0 0 2.6rem; border-radius: 50%; background: rgba(255,255,255,0.14); color: var(--gold-soft); display: flex; align-items: center; justify-content: center; font-weight: 900; }
+      .rafqa-avatar { width: 2.35rem; height: 2.35rem; flex: 0 0 2.35rem; border-radius: 50%; background: rgba(255,255,255,0.14); color: var(--gold-soft); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: 900; }
       .rafqa-avatar.me { background: var(--gold); color: #1d2b1a; }
-      .rafqa-member-main { flex: 1; min-width: 0; }
-      .rafqa-member-name { font-weight: 900; color: #fff; overflow-wrap: anywhere; }
-      .rafqa-member-name span { color: rgba(247,239,220,0.75); font-size: 0.85rem; font-weight: 700; }
-      .rafqa-dots { display: flex; gap: 0.4rem; margin-top: 0.35rem; }
-      .rafqa-dot { width: 2.15rem; height: 2.15rem; border-radius: 50%; border: 2px solid rgba(255,255,255,0.35); background: transparent; color: #1d2b1a; font-weight: 900; padding: 0; }
+      .rafqa-member-main { flex: 1 1 auto; min-width: 0; }
+      .rafqa-member-head { display: flex; align-items: center; gap: 0.5rem; }
+      .rafqa-member-name { flex: 1 1 auto; min-width: 0; font-size: 1rem; font-weight: 900; color: #fff; overflow-wrap: anywhere; line-height: 1.5; }
+      .rafqa-member-name span { color: rgba(247,239,220,0.72); font-size: 0.78rem; font-weight: 700; }
+      .rafqa-pct { flex: 0 0 auto; padding: 0.08rem 0.55rem; border-radius: 999px; background: rgba(214,171,74,0.16); border: 1px solid rgba(214,171,74,0.55); color: var(--gold-soft); font-size: 0.8rem; font-weight: 900; }
+      .rafqa-dots { display: flex; gap: 0.45rem; margin-top: 0.4rem; }
+      .rafqa-dotwrap { flex: 0 0 auto; width: 2.1rem; display: flex; flex-direction: column; align-items: center; gap: 0.14rem; }
+      .rafqa-dot { flex: 0 0 auto; width: 2rem; height: 2rem; aspect-ratio: 1; box-sizing: border-box; border-radius: 50%; border: 2px solid rgba(255,255,255,0.35); background: transparent; color: #1d2b1a; font-size: 0.95rem; font-weight: 900; padding: 0; display: grid; place-items: center; line-height: 1; }
       .rafqa-dot.done { background: var(--gold); border-color: var(--gold); }
       button.rafqa-dot { cursor: pointer; }
-      .rafqa-cheer { border: 1px solid rgba(214,171,74,0.6); background: transparent; color: var(--gold-soft); border-radius: 999px; padding: 0.3rem 0.7rem; font: inherit; font-size: 0.8rem; font-weight: 900; cursor: pointer; white-space: nowrap; }
-      .rafqa-adhkar { display: flex; gap: 0.6rem; max-width: 36rem; margin: 0.9rem auto 0; }
-      .rafqa-adhkar button { flex: 1; padding: 0.85rem 0.3rem; border-radius: 0.95rem; border: 1.5px solid rgba(214,171,74,0.6); background: transparent; color: var(--on-dark); font: inherit; font-weight: 900; cursor: pointer; }
+      .rafqa-dotlabel { font-size: 0.68rem; font-weight: 700; color: rgba(247,239,220,0.72); line-height: 1.3; white-space: nowrap; }
+      .rafqa-cheer { margin-top: 0.45rem; border: 1px solid rgba(214,171,74,0.6); background: transparent; color: var(--gold-soft); border-radius: 999px; padding: 0.22rem 0.7rem; font: inherit; font-size: 0.8rem; font-weight: 900; cursor: pointer; white-space: nowrap; }
+      .rafqa-adhkar { display: flex; gap: 0.55rem; max-width: 34rem; margin: 0.7rem auto 0; }
+      .rafqa-adhkar button { flex: 1; padding: 0.62rem 0.3rem; border-radius: 0.85rem; border: 1.5px solid rgba(214,171,74,0.6); background: transparent; color: var(--on-dark); font: inherit; font-size: 0.95rem; font-weight: 900; cursor: pointer; }
       .rafqa-adhkar button.done { background: var(--gold); border-color: var(--gold); color: #1d2b1a; }
-      .rafqa-bar { height: 0.9rem; margin: 0.8rem 0 0.5rem; border-radius: 999px; background: rgba(247,239,220,0.14); border: 1px solid rgba(214,171,74,0.45); overflow: hidden; }
+      .rafqa-bar { height: 0.75rem; margin: 0.6rem 0 0.4rem; border-radius: 999px; background: rgba(247,239,220,0.14); border: 1px solid rgba(214,171,74,0.45); overflow: hidden; }
       .rafqa-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--gold-deep), var(--gold), var(--gold-soft)); transition: width 0.45s ease; }
-      .rafqa-tasbih { display: block; margin: 1rem auto 0.4rem; width: 8.2rem; height: 8.2rem; border-radius: 50%; border: 3px solid var(--gold); background: radial-gradient(circle at 35% 30%, #14532d, #082419); color: var(--gold-soft); font-family: "Aref Ruqaa","Amiri",serif; font-weight: 700; font-size: 1.35rem; line-height: 1.5; cursor: pointer; box-shadow: 0 12px 28px rgba(0,0,0,0.4); -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+      .rafqa-total { margin: 0.25rem 0 0; font-size: 0.95rem; }
+      .rafqa-tasbih { display: block; margin: 0.8rem auto 0.35rem; width: 6.9rem; height: 6.9rem; border-radius: 50%; border: 3px solid var(--gold); background: radial-gradient(circle at 35% 30%, #14532d, #082419); color: var(--gold-soft); font-family: "Aref Ruqaa","Amiri",serif; font-weight: 700; font-size: 1.18rem; line-height: 1.45; cursor: pointer; box-shadow: 0 10px 24px rgba(0,0,0,0.4); -webkit-user-select: none; user-select: none; touch-action: manipulation; }
       .rafqa-tasbih:active { transform: scale(0.96); }
-      .rafqa-actions { display: flex; justify-content: center; gap: 0.6rem; flex-wrap: wrap; margin-top: 1rem; }
-      .rafqa-actions .btn { min-height: 3rem; }
+      .rafqa-actions { display: flex; justify-content: center; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.8rem; }
+      .rafqa-actions .btn { min-height: 2.65rem; padding: 0.45rem 1.1rem; font-size: 0.94rem; }
       .rafqa-panel .btn-ghost { color: var(--on-dark); border-color: rgba(214,171,74,0.6); background: rgba(247,239,220,0.06); }
-      .rafqa-small { font-size: 0.85rem; font-weight: 700; color: rgba(247,239,220,0.75); text-align: center; }
-      .rafqa-settings { max-width: 36rem; margin: 1rem auto 0; text-align: start; }
-      .rafqa-settings summary { cursor: pointer; font-weight: 900; color: var(--gold-soft); text-align: center; }
+      .rafqa-small { font-size: 0.8rem; font-weight: 700; color: rgba(247,239,220,0.75); text-align: center; }
+      .rafqa-settings { max-width: 34rem; margin: 0.8rem auto 0; text-align: start; }
+      .rafqa-settings summary { cursor: pointer; font-weight: 900; font-size: 0.94rem; color: var(--gold-soft); text-align: center; }
       html[data-theme="dark"] .rafqa { background: var(--cream); }
       @media (prefers-reduced-motion: reduce) {
         .rafqa-fill { transition: none; }
         .rafqa-tasbih:active, .rafqa-btn:active { transform: none; }
+        .rafqa-flame .flame-rings, .rafqa-flame .flame-body { animation: none; }
       }
 
       .ramadan { padding-block: clamp(1.6rem, 4vh, 2.6rem) 0; background: linear-gradient(180deg, #fbf4e2, var(--cream)); }
@@ -2318,7 +2341,7 @@
           <div class="rafqa-panel reveal">
             <p class="sec-label"><svg aria-hidden="true"><use href="#icon-heart" /></svg>صحبة على الطاعة</p>
             <h2 id="rafqa-title">رفقة دقيقة 🤝</h2>
-            <p class="rafqa-sub">اعمل جروب مع صحابك، وتابعوا صلواتكم وأذكاركم وتحدي التسبيح مع بعض كل يوم. من غير تسجيل ولا كلمة سر، اسم مستعار بس.</p>
+            <p class="rafqa-sub" id="rafqaSub">اعمل جروب مع صحابك، وتابعوا صلواتكم وأذكاركم وتحدي التسبيح مع بعض كل يوم. من غير تسجيل ولا كلمة سر، اسم مستعار بس.</p>
             <div id="rafqaBody">
               <p class="rafqa-msg" role="status">بنجهّز رفقتك…</p>
             </div>
@@ -7596,6 +7619,7 @@
       (function () {
         var body = document.getElementById("rafqaBody");
         var msgEl = document.getElementById("rafqaMsg");
+        var subEl = document.getElementById("rafqaSub");
         if (!body) return;
         var SB_URL = "https://qmqxhsixkbphsrqdgyxw.supabase.co";
         var SB_KEY = "sb_publishable_ltuAo3Y_EEPkxjnSHwpYTA_DalrpyzR";
@@ -7663,6 +7687,7 @@
 
         /* ---------- guest view ---------- */
         function renderGuest(prefillCode) {
+          if (subEl) subEl.hidden = false;
           body.innerHTML =
             '<div class="rafqa-card">' +
               '<h3>اعمل جروب جديد 🎉</h3>' +
@@ -7677,7 +7702,7 @@
               '<label class="rafqa-field">اسمك المستعار<input class="rafqa-input" id="rqNickJoin" maxlength="30" placeholder="الاسم اللي صحابك هيشوفوه" autocomplete="off"></label>' +
               '<button class="rafqa-btn rafqa-btn-ghost" id="rqJoin" type="button">انضم للجروب</button>' +
             '</div>' +
-            '<p class="rafqa-small" style="margin-top:0.9rem">عضويتك بتتحفظ على جهازك ده بس، وصحابك بيشوفوا اسمك المستعار وتقدمك في الجروب.</p>';
+            '<p class="rafqa-small" style="margin-top:0.7rem">عضويتك بتتحفظ على جهازك ده بس، وصحابك بيشوفوا اسمك المستعار وتقدمك في الجروب.</p>';
           document.getElementById("rqCreate").addEventListener("click", function () {
             var g = document.getElementById("rqGroupName").value.trim();
             var n = document.getElementById("rqNickCreate").value.trim();
@@ -7687,7 +7712,8 @@
               member = { memberId: d.memberId, token: d.token, groupId: d.groupId, groupName: d.groupName, inviteCode: d.inviteCode, isFounder: !!d.isFounder, lastCheerId: 0, pendingTasbih: 0 };
               saveMember(member);
               setMsg("اتعمل جروب «" + d.groupName + "» 🎉 ابعت رابط الدعوة لصحابك من زرار الدعوة تحت.");
-              refresh(true);
+              if (member && subEl) subEl.hidden = true;
+        refresh(true);
             });
           });
           document.getElementById("rqJoin").addEventListener("click", function () {
@@ -7718,6 +7744,62 @@
           });
         }
 
+
+        /* streak flame levels: every 10 days a new colour, like the reference art.
+           Light inline SVG gradients instead of a heavy image. */
+        var FLAME_LEVELS = [
+          ["#ffd9a0", "#ff9a3c", "#f06414"], /* warm starter, under 10 days */
+          ["#d8ffe2", "#3fe07a", "#0da34e"], /* 1 green 10 */
+          ["#e0f7ff", "#2fc4f5", "#0b7fd4"], /* 2 sky 20 */
+          ["#dbe9ff", "#3d8bff", "#173fcf"], /* 3 blue 30 */
+          ["#f3e2ff", "#b44dff", "#6d12d9"], /* 4 purple 40 */
+          ["#ffe0ef", "#ff4d9d", "#d90452"], /* 5 pink 50 */
+          ["#ffe3da", "#ff3b30", "#c40000"], /* 6 red 60 */
+          ["#fff0d6", "#ff8a00", "#e63e00"], /* 7 orange 70 */
+          ["#fff8d6", "#ffc61a", "#e08a00"], /* 8 gold 80 */
+          ["#fffbe0", "#ffd21a", "#f09a00"], /* 9 gold + rings 90 */
+          ["#fff3c4", "#ff7ad9", "#7a3cff"]  /* 10 rainbow gold 100+ */
+        ];
+        function streakInfo(days) {
+          days = Math.max(0, Math.floor(Number(days) || 0));
+          var level = Math.min(10, Math.floor(days / 10));
+          var next = level >= 10 ? 0 : (level + 1) * 10 - days;
+          return { days: days, level: level, next: next, colors: FLAME_LEVELS[level] };
+        }
+        function flameSvg(info) {
+          var c = info.colors;
+          var extra = "";
+          if (info.level === 10) {
+            extra = '<path d="M34 12c1 7 10 12 10 23a12 12 0 1 1-24 0c0-6 3-10 6-14 0 4 2 6 4 7-1-6 0-11 4-16z" fill="url(#rqFlameRainbow)" opacity="0.85"/>';
+          }
+          var rings = info.level >= 9 ?
+            '<g class="flame-rings" fill="none" stroke="#ffd21a" stroke-width="2.4" stroke-linecap="round" opacity="0.9">' +
+            '<ellipse cx="32" cy="42" rx="24" ry="7" transform="rotate(-14 32 42)"/>' +
+            '<ellipse cx="32" cy="48" rx="21" ry="6" transform="rotate(10 32 48)"/></g>' : "";
+          return '<span class="rafqa-flame" style="--flame-glow:' + c[1] + '99;--flame-edge:' + c[1] + ';--flame-text:' + c[0] + '" aria-hidden="true">' +
+            '<svg viewBox="0 0 64 64" role="img" aria-hidden="true"><defs>' +
+            '<linearGradient id="rqFlameGrad" x1="0" y1="1" x2="0" y2="0">' +
+            '<stop offset="0" stop-color="' + c[2] + '"/><stop offset="0.55" stop-color="' + c[1] + '"/><stop offset="1" stop-color="' + c[0] + '"/></linearGradient>' +
+            '<linearGradient id="rqFlameRainbow" x1="0" y1="1" x2="1" y2="0">' +
+            '<stop offset="0" stop-color="#2fe6a8"/><stop offset="0.35" stop-color="#2fb9ff"/><stop offset="0.65" stop-color="#b44dff"/><stop offset="1" stop-color="#ff4d9d"/></linearGradient></defs>' +
+            '<ellipse cx="32" cy="57" rx="17" ry="3.4" fill="' + c[1] + '" opacity="0.45"/>' +
+            '<g class="flame-body">' +
+            '<path d="M34 2c1 9 14 16 14 33a16 16 0 1 1-32 0c0-8 4-14 8-19 0 5 2 8 5 10-2-8 0-16 5-24z" fill="url(#rqFlameGrad)"/>' +
+            '<path d="M33 22c1 6 7 9 7 16a8 8 0 1 1-16 0c0-4 2-7 4-10 0 3 1 4 3 5-1-4 0-7 2-11z" fill="' + c[0] + '" opacity="0.8"/>' +
+            extra + '</g>' + rings + '</svg></span>';
+        }
+        function streakHtml(days) {
+          var info = streakInfo(days);
+          var levelText = info.level === 0 ? "شعلة البداية" : "المستوى " + fmt(info.level);
+          var nextText = info.level >= 10 ? "أعلى مستوى 🏆" :
+            "باقي " + fmt(info.next) + (info.next === 1 ? " يوم" : " أيام") + " على المستوى " + fmt(info.level + 1);
+          return '<div class="rafqa-streak">' + flameSvg(info) +
+            '<span class="rafqa-streak-text" style="--flame-edge:' + info.colors[1] + ';--flame-text:' + info.colors[0] + '">' +
+            '<span class="rafqa-streak-days">سلسلة الجروب: ' + fmt(info.days) + (info.days === 1 ? " يوم" : " أيام") + '</span>' +
+            '<span class="rafqa-streak-level">' + levelText + '</span>' +
+            '<span class="rafqa-streak-next">' + nextText + '</span></span></div>';
+        }
+
         /* ---------- member view ---------- */
         function me() {
           if (!state) return null;
@@ -7725,6 +7807,7 @@
           return null;
         }
         function renderMember() {
+          if (subEl) subEl.hidden = true;
           var g = state.group, mine = me();
           var pending = member.pendingTasbih || 0;
           var total = (state.week.tasbihTotal || 0) + pending;
@@ -7734,19 +7817,19 @@
             var done = PRAYERS.filter(function (p) { return m.prayers[p[0]]; }).length;
             var dots = PRAYERS.map(function (p) {
               var on = !!m.prayers[p[0]];
-              if (m.isMe) {
-                return '<button type="button" class="rafqa-dot' + (on ? " done" : "") + '" data-prayer="' + p[0] + '" aria-pressed="' + on + '" aria-label="صلاة ' + p[1] + (on ? "، اتعلّم عليها" : "، علّم عليها لما تصليها") + '">' + (on ? "✓" : "") + '</button>';
-              }
-              return '<span class="rafqa-dot' + (on ? " done" : "") + '" role="img" aria-label="صلاة ' + p[1] + (on ? " اتصلت" : " لسه") + '">' + (on ? "✓" : "") + '</span>';
+              var dot = m.isMe ?
+                '<button type="button" class="rafqa-dot' + (on ? " done" : "") + '" data-prayer="' + p[0] + '" aria-pressed="' + on + '" aria-label="صلاة ' + p[1] + (on ? "، اتعلّم عليها" : "، علّم عليها لما تصليها") + '">' + (on ? "✓" : "") + '</button>' :
+                '<span class="rafqa-dot' + (on ? " done" : "") + '" role="img" aria-label="صلاة ' + p[1] + (on ? " اتصلت" : " لسه") + '">' + (on ? "✓" : "") + '</span>';
+              return '<span class="rafqa-dotwrap">' + dot + '<span class="rafqa-dotlabel">' + p[1].replace("ال", "") + '</span></span>';
             }).join("");
             var cheer = m.isMe ? "" :
               '<button type="button" class="rafqa-cheer" data-cheer="' + esc(m.memberId) + '" data-name="' + esc(m.nickname) + '" aria-label="شجّع ' + esc(m.nickname) + '">شد حيلك 💪</button>';
             return '<div class="rafqa-member">' +
-              '<div class="rafqa-avatar' + (m.isMe ? " me" : "") + '" aria-hidden="true">' + esc(m.nickname.slice(0, 2)) + '</div>' +
-              '<div class="rafqa-member-main"><div class="rafqa-member-name">' + esc(m.isMe ? "أنت" : m.nickname) +
-              (m.isFounder ? ' <span>· مؤسس الجروب</span>' : "") +
-              ' <span>· ' + fmt(Math.round(done / 5 * 100)) + '٪</span></div>' +
-              '<div class="rafqa-dots">' + dots + '</div></div>' + cheer + '</div>';
+              '<div class="rafqa-avatar' + (m.isMe ? " me" : "") + '" aria-hidden="true">' + esc(m.nickname.slice(0, 1)) + '</div>' +
+              '<div class="rafqa-member-main"><div class="rafqa-member-head"><div class="rafqa-member-name">' + esc(m.isMe ? "أنت" : m.nickname) +
+              (m.isFounder ? ' <span>· مؤسس الجروب</span>' : "") + '</div>' +
+              '<span class="rafqa-pct">' + fmt(Math.round(done / 5 * 100)) + '٪</span></div>' +
+              '<div class="rafqa-dots">' + dots + '</div>' + cheer + '</div></div>';
           }).join("");
           var founderTools = member.isFounder ?
             '<details class="rafqa-settings"><summary>إعدادات المؤسس ⚙️</summary><div class="rafqa-card">' +
@@ -7756,17 +7839,18 @@
               '<p class="rafqa-small">تجديد الكود بيبطل الكود القديم، والأعضاء الحاليين زي ما هما.</p>' +
             '</div></details>' : "";
           body.innerHTML =
-            '<p class="rafqa-group-line">جروب <b>' + esc(g.name) + '</b> · ' + fmt(g.memberCount) + ' أصدقاء</p>' +
-            '<span class="rafqa-streak">🔥 سلسلة الجروب: ' + fmt(state.streakDays) + ' يوم</span>' +
-            '<div class="rafqa-card"><h3>صلوات النهاردة 🕌</h3>' + rows +
-              '<p class="rafqa-small" style="text-align:start;margin-top:0.5rem">دوّس على نقط صلواتك انت عشان تعلّم عليها (فجر · ظهر · عصر · مغرب · عشاء)</p></div>' +
+            '<div class="rafqa-groupbar"><div class="rafqa-group-info">' +
+              '<p class="rafqa-group-line">جروب ' + esc(g.name) + '</p>' +
+              '<p class="rafqa-group-meta">' + fmt(g.memberCount) + ' أصدقاء · صحبة على الطاعة</p></div>' +
+              streakHtml(state.streakDays) + '</div>' +
+            '<div class="rafqa-card"><h3>صلوات النهاردة 🕌</h3>' + rows + '</div>' +
             '<div class="rafqa-adhkar">' +
               '<button type="button" id="rqAdhkarMorning" class="' + (mine && mine.adhkarMorning ? "done" : "") + '" aria-pressed="' + !!(mine && mine.adhkarMorning) + '">☀️ أذكار الصباح' + (mine && mine.adhkarMorning ? " ✓" : "") + '</button>' +
               '<button type="button" id="rqAdhkarEvening" class="' + (mine && mine.adhkarEvening ? "done" : "") + '" aria-pressed="' + !!(mine && mine.adhkarEvening) + '">🌙 أذكار المساء' + (mine && mine.adhkarEvening ? " ✓" : "") + '</button>' +
             '</div>' +
             '<div class="rafqa-card" style="text-align:center"><h3 style="text-align:center">تحدي الأسبوع: ' + fmt(g.weeklyGoal) + ' استغفار 📿</h3>' +
               '<div class="rafqa-bar" role="progressbar" aria-label="تقدم الجروب نحو هدف الأسبوع" aria-valuemin="0" aria-valuemax="' + esc(g.weeklyGoal) + '" aria-valuenow="' + esc(Math.min(total, g.weeklyGoal)) + '"><div class="rafqa-fill" id="rqFill" style="width:' + pct + '%"></div></div>' +
-              '<p id="rqTotalLine">وصلنا <b>' + fmt(total) + '</b> من ' + fmt(g.weeklyGoal) + ' (' + fmt(pct) + '٪) · مساهمتك <b>' + fmt(myWeek) + '</b></p>' +
+              '<p class="rafqa-total" id="rqTotalLine">وصلنا <b>' + fmt(total) + '</b> من ' + fmt(g.weeklyGoal) + ' (' + fmt(pct) + '٪) · مساهمتك <b>' + fmt(myWeek) + '</b></p>' +
               '<button type="button" class="rafqa-tasbih" id="rqTasbih" aria-label="زوّد استغفارك في تحدي الجروب بواحدة">أستغفر<br>الله</button>' +
               '<p class="rafqa-small">كل دوسة بتزود عدّادك وعدّاد الجروب</p></div>' +
             '<div class="rafqa-actions">' +
