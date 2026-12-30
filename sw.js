@@ -1,7 +1,7 @@
 /* Daqiqa Hadifa service worker: offline shell for the single-file site.
    Same-origin GETs are cached; cross-origin (fonts, videos.json) always
    goes to the network so follower/view counts stay live. */
-var CACHE = "daqiqa-hadifa-v23";
+var CACHE = "daqiqa-hadifa-v25";
 self.addEventListener("install", function (e) {
   e.waitUntil(
     caches.open(CACHE).then(function (c) {
@@ -47,6 +47,25 @@ self.addEventListener("fetch", function (e) {
       return hit || net;
     })
   );
+});
+
+/* web push: rafqa prayer reminder, works even when the site is closed */
+self.addEventListener("push", function (e) {
+  var data = {};
+  try { data = e.data ? e.data.json() : {}; } catch (err) {
+    data = { body: e.data ? e.data.text() : "" };
+  }
+  var title = data.title || "دقيقة هادفة — رفقة دقيقة";
+  var opts = {
+    body: data.body || "صلّيت؟ علّم على صلاتك عشان صحابك يشوفوا تقدمك",
+    tag: data.tag || "rafqa-prayer",
+    lang: "ar",
+    dir: "rtl",
+    icon: "./assets/logo.svg",
+    badge: "./assets/logo.svg",
+    data: { url: data.url || "./#rafqa" }
+  };
+  e.waitUntil(self.registration.showNotification(title, opts));
 });
 
 self.addEventListener("notificationclick", function (e) {
