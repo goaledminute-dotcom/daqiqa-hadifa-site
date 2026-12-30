@@ -9,7 +9,7 @@
     <meta name="author" content="دقيقة هادفة" />
     <meta name="google-site-verification" content="Brfe3PStY-tZ_EcXzqKnCNtQmMm8TQHR7_3mquD4wr8" />
     <link rel="canonical" href="https://daqiqa-hadifa-site.vercel.app/" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://raw.githubusercontent.com https://abacus.jasoncameron.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://raw.githubusercontent.com https://abacus.jasoncameron.dev https://qmqxhsixkbphsrqdgyxw.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="theme-color" content="#0d2b23" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -1342,6 +1342,68 @@
         .challenge-tap:active { transform: none; }
       }
 
+
+      /* ---------- rafqat daqiqa: friend groups ---------- */
+      .rafqa { padding-block: clamp(1.6rem, 4vh, 2.6rem) 0; background: linear-gradient(180deg, #fbf4e2, var(--cream)); }
+      .rafqa-panel {
+        position: relative; overflow: hidden; text-align: center; color: var(--on-dark);
+        border-radius: 1.8rem; padding: clamp(1.4rem, 3.5vw, 2.2rem);
+        border: 1px solid rgba(214, 171, 74, 0.55);
+        background:
+          radial-gradient(28rem 14rem at 50% -20%, rgba(214, 171, 74, 0.28), transparent 62%),
+          linear-gradient(155deg, #0d3527, #071627 72%);
+        box-shadow: var(--shadow-card);
+      }
+      .rafqa-panel::before { content: ""; position: absolute; inset: 0; background-image: var(--pattern); background-size: 4.75rem 4.75rem; opacity: 0.35; }
+      .rafqa-panel > * { position: relative; }
+      .rafqa-panel .sec-label { color: var(--gold-soft); justify-content: center; }
+      .rafqa-panel h2 { margin: 0; font-family: "Aref Ruqaa", "Amiri", serif; font-weight: 700; font-size: clamp(1.9rem, 5vw, 2.6rem); line-height: 1.55; color: #fbf3dd; }
+      .rafqa-sub { margin: 0.3rem auto 0; max-width: 36rem; font-weight: 700; color: rgba(247,239,220,0.88); }
+      .rafqa-card { max-width: 36rem; margin: 1.1rem auto 0; background: rgba(255,255,255,0.06); border: 1px solid rgba(214,171,74,0.35); border-radius: 1.1rem; padding: 1rem; text-align: start; }
+      .rafqa-card h3 { margin: 0 0 0.6rem; font-size: 1.05rem; color: #fff; }
+      .rafqa-field { display: block; margin-top: 0.7rem; font-weight: 800; color: var(--gold-soft); font-size: 0.92rem; }
+      .rafqa-input { box-sizing: border-box; width: 100%; margin-top: 0.35rem; padding: 0.8rem 1rem; border-radius: 0.9rem; border: 1.5px solid rgba(214,171,74,0.55); background: rgba(255,255,255,0.08); color: #fff; font: inherit; font-weight: 700; text-align: center; }
+      .rafqa-input::placeholder { color: rgba(247,239,220,0.55); }
+      .rafqa-btn { display: block; width: 100%; margin-top: 0.9rem; min-height: 3.4rem; padding: 0.7rem 1.2rem; border-radius: 999px; border: 2px solid rgba(240,207,122,0.85); background: linear-gradient(180deg, #e3ba5c, var(--gold)); color: #1d2b1a; font-family: "Cairo","Tajawal",sans-serif; font-weight: 900; font-size: 1.05rem; cursor: pointer; }
+      .rafqa-btn:active { transform: scale(0.98); }
+      .rafqa-btn[disabled] { opacity: 0.55; cursor: wait; }
+      .rafqa-btn-ghost { background: rgba(247,239,220,0.06); color: var(--on-dark); border-color: rgba(214,171,74,0.6); }
+      .rafqa-or { text-align: center; margin: 1rem auto 0; max-width: 36rem; font-weight: 900; color: var(--gold-soft); }
+      .rafqa-msg { margin: 0.85rem auto 0; min-height: 1.75em; max-width: 36rem; font-weight: 900; color: var(--gold-soft); text-align: center; }
+      .rafqa-err { color: #ffb4a2; }
+      .rafqa-group-line { margin-top: 0.4rem; font-weight: 800; color: rgba(247,239,220,0.9); }
+      .rafqa-streak { display: inline-block; margin-top: 0.7rem; background: rgba(214,171,74,0.15); border: 1px solid rgba(214,171,74,0.7); border-radius: 999px; padding: 0.35rem 1rem; font-weight: 900; color: var(--gold-soft); }
+      .rafqa-member { display: flex; align-items: center; gap: 0.65rem; padding: 0.55rem 0.1rem; }
+      .rafqa-member + .rafqa-member { border-top: 1px solid rgba(255,255,255,0.08); }
+      .rafqa-avatar { width: 2.6rem; height: 2.6rem; flex: 0 0 2.6rem; border-radius: 50%; background: rgba(255,255,255,0.14); color: var(--gold-soft); display: flex; align-items: center; justify-content: center; font-weight: 900; }
+      .rafqa-avatar.me { background: var(--gold); color: #1d2b1a; }
+      .rafqa-member-main { flex: 1; min-width: 0; }
+      .rafqa-member-name { font-weight: 900; color: #fff; overflow-wrap: anywhere; }
+      .rafqa-member-name span { color: rgba(247,239,220,0.75); font-size: 0.85rem; font-weight: 700; }
+      .rafqa-dots { display: flex; gap: 0.4rem; margin-top: 0.35rem; }
+      .rafqa-dot { width: 2.15rem; height: 2.15rem; border-radius: 50%; border: 2px solid rgba(255,255,255,0.35); background: transparent; color: #1d2b1a; font-weight: 900; padding: 0; }
+      .rafqa-dot.done { background: var(--gold); border-color: var(--gold); }
+      button.rafqa-dot { cursor: pointer; }
+      .rafqa-cheer { border: 1px solid rgba(214,171,74,0.6); background: transparent; color: var(--gold-soft); border-radius: 999px; padding: 0.3rem 0.7rem; font: inherit; font-size: 0.8rem; font-weight: 900; cursor: pointer; white-space: nowrap; }
+      .rafqa-adhkar { display: flex; gap: 0.6rem; max-width: 36rem; margin: 0.9rem auto 0; }
+      .rafqa-adhkar button { flex: 1; padding: 0.85rem 0.3rem; border-radius: 0.95rem; border: 1.5px solid rgba(214,171,74,0.6); background: transparent; color: var(--on-dark); font: inherit; font-weight: 900; cursor: pointer; }
+      .rafqa-adhkar button.done { background: var(--gold); border-color: var(--gold); color: #1d2b1a; }
+      .rafqa-bar { height: 0.9rem; margin: 0.8rem 0 0.5rem; border-radius: 999px; background: rgba(247,239,220,0.14); border: 1px solid rgba(214,171,74,0.45); overflow: hidden; }
+      .rafqa-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--gold-deep), var(--gold), var(--gold-soft)); transition: width 0.45s ease; }
+      .rafqa-tasbih { display: block; margin: 1rem auto 0.4rem; width: 8.2rem; height: 8.2rem; border-radius: 50%; border: 3px solid var(--gold); background: radial-gradient(circle at 35% 30%, #14532d, #082419); color: var(--gold-soft); font-family: "Aref Ruqaa","Amiri",serif; font-weight: 700; font-size: 1.35rem; line-height: 1.5; cursor: pointer; box-shadow: 0 12px 28px rgba(0,0,0,0.4); -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+      .rafqa-tasbih:active { transform: scale(0.96); }
+      .rafqa-actions { display: flex; justify-content: center; gap: 0.6rem; flex-wrap: wrap; margin-top: 1rem; }
+      .rafqa-actions .btn { min-height: 3rem; }
+      .rafqa-panel .btn-ghost { color: var(--on-dark); border-color: rgba(214,171,74,0.6); background: rgba(247,239,220,0.06); }
+      .rafqa-small { font-size: 0.85rem; font-weight: 700; color: rgba(247,239,220,0.75); text-align: center; }
+      .rafqa-settings { max-width: 36rem; margin: 1rem auto 0; text-align: start; }
+      .rafqa-settings summary { cursor: pointer; font-weight: 900; color: var(--gold-soft); text-align: center; }
+      html[data-theme="dark"] .rafqa { background: var(--cream); }
+      @media (prefers-reduced-motion: reduce) {
+        .rafqa-fill { transition: none; }
+        .rafqa-tasbih:active, .rafqa-btn:active { transform: none; }
+      }
+
       .ramadan { padding-block: clamp(1.6rem, 4vh, 2.6rem) 0; background: linear-gradient(180deg, #fbf4e2, var(--cream)); }
       .ramadan-panel {
         position: relative; overflow: hidden; text-align: center; color: var(--on-dark);
@@ -2077,6 +2139,7 @@
             <div class="site-menu-sep" aria-hidden="true"></div>
             <p class="site-menu-group">وصول سريع</p>
             <a class="site-menu-item" href="#challenge" data-menu-action="challenge"><span class="site-menu-ic"><svg class="icon" aria-hidden="true"><use href="#icon-flame" /></svg></span>التحدي الجماعي<span class="menu-arrow" aria-hidden="true">←</span></a>
+            <a class="site-menu-item" href="#rafqa" data-menu-action="rafqa"><span class="site-menu-ic"><svg class="icon" aria-hidden="true"><use href="#icon-heart" /></svg></span>رفقة دقيقة<span class="menu-arrow" aria-hidden="true">←</span></a>
             <button class="site-menu-item" type="button" data-menu-action="search"><span class="site-menu-ic"><svg class="icon" aria-hidden="true"><use href="#icon-search" /></svg></span>بحث شامل<span class="menu-arrow" aria-hidden="true">←</span></button>
             <button class="site-menu-item" type="button" data-menu-action="notifications"><span class="site-menu-ic"><svg class="icon" aria-hidden="true"><use href="#icon-bell" /></svg></span>تنبيهات الصلاة والأذكار<span class="menu-arrow" aria-hidden="true">←</span></button>
             <button class="site-menu-item" type="button" data-menu-action="favorites"><span class="site-menu-ic"><svg class="icon" aria-hidden="true"><use href="#icon-heart" /></svg></span>المفضلة<span class="menu-arrow" aria-hidden="true">←</span></button>
@@ -2245,6 +2308,21 @@
             </div>
             <p class="challenge-msg" id="challengeMsg" aria-live="polite"></p>
             <p class="challenge-status" id="challengeStatus" role="status"></p>
+          </div>
+        </div>
+      </section>
+
+
+      <section class="rafqa" id="rafqa" aria-labelledby="rafqa-title">
+        <div class="wrap">
+          <div class="rafqa-panel reveal">
+            <p class="sec-label"><svg aria-hidden="true"><use href="#icon-heart" /></svg>صحبة على الطاعة</p>
+            <h2 id="rafqa-title">رفقة دقيقة 🤝</h2>
+            <p class="rafqa-sub">اعمل جروب مع صحابك، وتابعوا صلواتكم وأذكاركم وتحدي التسبيح مع بعض كل يوم. من غير تسجيل ولا كلمة سر، اسم مستعار بس.</p>
+            <div id="rafqaBody">
+              <p class="rafqa-msg" role="status">بنجهّز رفقتك…</p>
+            </div>
+            <p class="rafqa-msg" id="rafqaMsg" aria-live="polite"></p>
           </div>
         </div>
       </section>
@@ -3757,6 +3835,7 @@
               if (action === "notifications") { openNotifPanel(); return; }
               if (action === "ramadan") { goAnchor("home", "ramadan"); return; }
               if (action === "challenge") { goAnchor("home", "challenge"); return; }
+              if (action === "rafqa") { goAnchor("home", "rafqa"); return; }
               if (action === "tasbih") { goAnchor("adhkar", "tasbih"); return; }
             }
             if (e.target.closest("#menuThemeBtn")) {
@@ -3814,7 +3893,7 @@
           tracker: "متابعة العبادات | دقيقة هادفة",
           seriespage: "السلاسل | دقيقة هادفة"
         };
-        var HOME_ANCHORS = { top: "home", dhikr: "dhikr", follow: "follow", ramadan: "ramadan", challenge: "challenge" };
+        var HOME_ANCHORS = { top: "home", dhikr: "dhikr", follow: "follow", ramadan: "ramadan", challenge: "challenge", rafqa: "rafqa" };
         var libraryBlock = document.getElementById("libraryBlock");
         var librarySlots = {
           videos: document.getElementById("librarySlotVideos"),
@@ -3867,6 +3946,7 @@
           if (hash === "favorites") { goFavorites(); return; }
           if (hash === "search") { openGlobalSearch(); return; }
           if (hash === "notifications") { openNotifPanel(); return; }
+          if (hash.indexOf("rafqa") === 0) { showView("home", "rafqa"); return; }
           if (HOME_ANCHORS[hash]) { showView("home", HOME_ANCHORS[hash]); return; }
           /* unknown hash: leave the page as it is */
         }
@@ -7509,6 +7589,366 @@
         } else {
           window.setTimeout(open, 350);
         }
+      })();
+    </script>
+    <script>
+      /* ---------- rafqat daqiqa: friend groups (Supabase RPC) ---------- */
+      (function () {
+        var body = document.getElementById("rafqaBody");
+        var msgEl = document.getElementById("rafqaMsg");
+        if (!body) return;
+        var SB_URL = "https://qmqxhsixkbphsrqdgyxw.supabase.co";
+        var SB_KEY = "sb_publishable_ltuAo3Y_EEPkxjnSHwpYTA_DalrpyzR";
+        var LS_KEY = "dq-rafqa-v1";
+        var PRAYERS = [["fajr", "الفجر"], ["dhuhr", "الظهر"], ["asr", "العصر"], ["maghrib", "المغرب"], ["isha", "العشاء"]];
+        var CHEER_TEXT = {
+          keep_going: "شد حيلك يا بطل 💪",
+          mashaallah: "ما شاء الله عليك 🌟",
+          fajr_hero: "بطل الفجر 🌅",
+          proud_of_you: "فخور بيك 👏",
+          dont_give_up: "ما تستسلمش، كمّل 💚"
+        };
+        var fmt = function (n) { return Number(n || 0).toLocaleString("ar-EG"); };
+        function esc(s) {
+          return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+            return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+          });
+        }
+        function loadMember() {
+          try { return JSON.parse(localStorage.getItem(LS_KEY) || "null"); } catch (e) { return null; }
+        }
+        function saveMember(m) {
+          try {
+            if (m) localStorage.setItem(LS_KEY, JSON.stringify(m));
+            else localStorage.removeItem(LS_KEY);
+          } catch (e) {}
+        }
+        var member = loadMember();
+        var state = null;
+        var busy = false;
+        var tasbihTimer = null;
+
+        function setMsg(text, isErr) {
+          msgEl.textContent = text || "";
+          msgEl.classList.toggle("rafqa-err", !!isErr);
+        }
+        function rpc(name, params) {
+          var ctrl = ("AbortController" in window) ? new AbortController() : null;
+          var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 20000) : null;
+          return fetch(SB_URL + "/rest/v1/rpc/" + name, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "apikey": SB_KEY,
+              "Authorization": "Bearer " + SB_KEY
+            },
+            body: JSON.stringify(params || {}),
+            signal: ctrl ? ctrl.signal : undefined
+          }).then(function (res) {
+            if (timer) clearTimeout(timer);
+            if (!res.ok) throw new Error("http_" + res.status);
+            return res.json();
+          }).catch(function (err) {
+            if (timer) clearTimeout(timer);
+            throw err;
+          });
+        }
+        function inviteLink(code) {
+          return location.origin + location.pathname + "#rafqa?join=" + encodeURIComponent(code);
+        }
+        function joinCodeFromHash() {
+          var m = (location.hash || "").match(/rafqa\?join=([A-Za-z0-9_-]+)/);
+          return m ? decodeURIComponent(m[1]) : "";
+        }
+
+        /* ---------- guest view ---------- */
+        function renderGuest(prefillCode) {
+          body.innerHTML =
+            '<div class="rafqa-card">' +
+              '<h3>اعمل جروب جديد 🎉</h3>' +
+              '<label class="rafqa-field">اسم الجروب<input class="rafqa-input" id="rqGroupName" maxlength="40" placeholder="مثال: صحبة الفجر" autocomplete="off"></label>' +
+              '<label class="rafqa-field">اسمك المستعار<input class="rafqa-input" id="rqNickCreate" maxlength="30" placeholder="الاسم اللي صحابك هيشوفوه" autocomplete="off"></label>' +
+              '<button class="rafqa-btn" id="rqCreate" type="button">اعمل الجروب وادعُ صحابك</button>' +
+            '</div>' +
+            '<p class="rafqa-or">— أو —</p>' +
+            '<div class="rafqa-card">' +
+              '<h3>انضم لجروب صاحبك 🤝</h3>' +
+              '<label class="rafqa-field">كود الدعوة<input class="rafqa-input" id="rqCode" maxlength="64" placeholder="الصق الكود اللي وصلك" autocomplete="off" value="' + esc(prefillCode || "") + '"></label>' +
+              '<label class="rafqa-field">اسمك المستعار<input class="rafqa-input" id="rqNickJoin" maxlength="30" placeholder="الاسم اللي صحابك هيشوفوه" autocomplete="off"></label>' +
+              '<button class="rafqa-btn rafqa-btn-ghost" id="rqJoin" type="button">انضم للجروب</button>' +
+            '</div>' +
+            '<p class="rafqa-small" style="margin-top:0.9rem">عضويتك بتتحفظ على جهازك ده بس، وصحابك بيشوفوا اسمك المستعار وتقدمك في الجروب.</p>';
+          document.getElementById("rqCreate").addEventListener("click", function () {
+            var g = document.getElementById("rqGroupName").value.trim();
+            var n = document.getElementById("rqNickCreate").value.trim();
+            if (g.length < 2) { setMsg("اكتب اسم الجروب الأول (حرفين على الأقل)", true); return; }
+            if (n.length < 2) { setMsg("اكتب اسمك المستعار (حرفين على الأقل)", true); return; }
+            submit(this, rpc("rafqa_create_group", { p_group_name: g, p_nickname: n }), function (d) {
+              member = { memberId: d.memberId, token: d.token, groupId: d.groupId, groupName: d.groupName, inviteCode: d.inviteCode, isFounder: !!d.isFounder, lastCheerId: 0, pendingTasbih: 0 };
+              saveMember(member);
+              setMsg("اتعمل جروب «" + d.groupName + "» 🎉 ابعت رابط الدعوة لصحابك من زرار الدعوة تحت.");
+              refresh(true);
+            });
+          });
+          document.getElementById("rqJoin").addEventListener("click", function () {
+            var code = document.getElementById("rqCode").value.trim();
+            var n = document.getElementById("rqNickJoin").value.trim();
+            if (!code) { setMsg("الصق كود الدعوة اللي وصلك من صاحبك", true); return; }
+            if (n.length < 2) { setMsg("اكتب اسمك المستعار (حرفين على الأقل)", true); return; }
+            submit(this, rpc("rafqa_join_group", { p_invite_code: code, p_nickname: n }), function (d) {
+              member = { memberId: d.memberId, token: d.token, groupId: d.groupId, groupName: d.groupName, inviteCode: code, isFounder: !!d.isFounder, lastCheerId: 0, pendingTasbih: 0 };
+              saveMember(member);
+              setMsg("أهلًا بيك في جروب «" + d.groupName + "» 🤝");
+              refresh(true);
+            });
+          });
+        }
+        function submit(btn, promise, onOk) {
+          if (busy) return;
+          busy = true;
+          var old = btn.textContent;
+          btn.disabled = true; btn.textContent = "لحظة واحدة…";
+          promise.then(function (res) {
+            busy = false; btn.disabled = false; btn.textContent = old;
+            if (res && res.ok) onOk(res.data);
+            else setMsg((res && res.error && res.error.message) || "حصلت مشكلة، جرّب تاني", true);
+          }).catch(function () {
+            busy = false; btn.disabled = false; btn.textContent = old;
+            setMsg("مش قادرين نوصل للخدمة دلوقتي، اتأكد من النت وجرّب تاني", true);
+          });
+        }
+
+        /* ---------- member view ---------- */
+        function me() {
+          if (!state) return null;
+          for (var i = 0; i < state.members.length; i++) if (state.members[i].isMe) return state.members[i];
+          return null;
+        }
+        function renderMember() {
+          var g = state.group, mine = me();
+          var pending = member.pendingTasbih || 0;
+          var total = (state.week.tasbihTotal || 0) + pending;
+          var myWeek = (mine ? mine.tasbihWeek : 0) + pending;
+          var pct = g.weeklyGoal > 0 ? Math.min(100, Math.round(total / g.weeklyGoal * 100)) : 0;
+          var rows = state.members.map(function (m) {
+            var done = PRAYERS.filter(function (p) { return m.prayers[p[0]]; }).length;
+            var dots = PRAYERS.map(function (p) {
+              var on = !!m.prayers[p[0]];
+              if (m.isMe) {
+                return '<button type="button" class="rafqa-dot' + (on ? " done" : "") + '" data-prayer="' + p[0] + '" aria-pressed="' + on + '" aria-label="صلاة ' + p[1] + (on ? "، اتعلّم عليها" : "، علّم عليها لما تصليها") + '">' + (on ? "✓" : "") + '</button>';
+              }
+              return '<span class="rafqa-dot' + (on ? " done" : "") + '" role="img" aria-label="صلاة ' + p[1] + (on ? " اتصلت" : " لسه") + '">' + (on ? "✓" : "") + '</span>';
+            }).join("");
+            var cheer = m.isMe ? "" :
+              '<button type="button" class="rafqa-cheer" data-cheer="' + esc(m.memberId) + '" data-name="' + esc(m.nickname) + '" aria-label="شجّع ' + esc(m.nickname) + '">شد حيلك 💪</button>';
+            return '<div class="rafqa-member">' +
+              '<div class="rafqa-avatar' + (m.isMe ? " me" : "") + '" aria-hidden="true">' + esc(m.nickname.slice(0, 2)) + '</div>' +
+              '<div class="rafqa-member-main"><div class="rafqa-member-name">' + esc(m.isMe ? "أنت" : m.nickname) +
+              (m.isFounder ? ' <span>· مؤسس الجروب</span>' : "") +
+              ' <span>· ' + fmt(Math.round(done / 5 * 100)) + '٪</span></div>' +
+              '<div class="rafqa-dots">' + dots + '</div></div>' + cheer + '</div>';
+          }).join("");
+          var founderTools = member.isFounder ?
+            '<details class="rafqa-settings"><summary>إعدادات المؤسس ⚙️</summary><div class="rafqa-card">' +
+              '<label class="rafqa-field">هدف تسبيح الأسبوع<input class="rafqa-input" id="rqGoal" type="number" min="100" max="10000000" step="100" value="' + esc(g.weeklyGoal) + '"></label>' +
+              '<button class="rafqa-btn rafqa-btn-ghost" id="rqSaveGoal" type="button">احفظ الهدف</button>' +
+              '<button class="rafqa-btn rafqa-btn-ghost" id="rqRegen" type="button">جدّد كود الدعوة</button>' +
+              '<p class="rafqa-small">تجديد الكود بيبطل الكود القديم، والأعضاء الحاليين زي ما هما.</p>' +
+            '</div></details>' : "";
+          body.innerHTML =
+            '<p class="rafqa-group-line">جروب <b>' + esc(g.name) + '</b> · ' + fmt(g.memberCount) + ' أصدقاء</p>' +
+            '<span class="rafqa-streak">🔥 سلسلة الجروب: ' + fmt(state.streakDays) + ' يوم</span>' +
+            '<div class="rafqa-card"><h3>صلوات النهاردة 🕌</h3>' + rows +
+              '<p class="rafqa-small" style="text-align:start;margin-top:0.5rem">دوّس على نقط صلواتك انت عشان تعلّم عليها (فجر · ظهر · عصر · مغرب · عشاء)</p></div>' +
+            '<div class="rafqa-adhkar">' +
+              '<button type="button" id="rqAdhkarMorning" class="' + (mine && mine.adhkarMorning ? "done" : "") + '" aria-pressed="' + !!(mine && mine.adhkarMorning) + '">☀️ أذكار الصباح' + (mine && mine.adhkarMorning ? " ✓" : "") + '</button>' +
+              '<button type="button" id="rqAdhkarEvening" class="' + (mine && mine.adhkarEvening ? "done" : "") + '" aria-pressed="' + !!(mine && mine.adhkarEvening) + '">🌙 أذكار المساء' + (mine && mine.adhkarEvening ? " ✓" : "") + '</button>' +
+            '</div>' +
+            '<div class="rafqa-card" style="text-align:center"><h3 style="text-align:center">تحدي الأسبوع: ' + fmt(g.weeklyGoal) + ' استغفار 📿</h3>' +
+              '<div class="rafqa-bar" role="progressbar" aria-label="تقدم الجروب نحو هدف الأسبوع" aria-valuemin="0" aria-valuemax="' + esc(g.weeklyGoal) + '" aria-valuenow="' + esc(Math.min(total, g.weeklyGoal)) + '"><div class="rafqa-fill" id="rqFill" style="width:' + pct + '%"></div></div>' +
+              '<p id="rqTotalLine">وصلنا <b>' + fmt(total) + '</b> من ' + fmt(g.weeklyGoal) + ' (' + fmt(pct) + '٪) · مساهمتك <b>' + fmt(myWeek) + '</b></p>' +
+              '<button type="button" class="rafqa-tasbih" id="rqTasbih" aria-label="زوّد استغفارك في تحدي الجروب بواحدة">أستغفر<br>الله</button>' +
+              '<p class="rafqa-small">كل دوسة بتزود عدّادك وعدّاد الجروب</p></div>' +
+            '<div class="rafqa-actions">' +
+              '<button type="button" class="btn btn-gold" id="rqInviteWhats">ادعُ صاحبك واتساب 💬</button>' +
+              '<button type="button" class="btn btn-ghost" id="rqInviteCopy">انسخ رابط الدعوة</button>' +
+              '<button type="button" class="btn btn-ghost" id="rqRefresh">حدّث</button>' +
+            '</div>' + founderTools +
+            '<div class="rafqa-actions"><button type="button" class="btn btn-ghost" id="rqLeave">اخرج من الجروب على الجهاز ده</button></div>';
+          wireMember();
+        }
+        function wireMember() {
+          Array.prototype.forEach.call(body.querySelectorAll("[data-prayer]"), function (btn) {
+            btn.addEventListener("click", function () {
+              var key = btn.getAttribute("data-prayer");
+              var mine = me(); if (!mine) return;
+              var next = !mine.prayers[key];
+              mine.prayers[key] = next;
+              btn.classList.toggle("done", next); btn.textContent = next ? "✓" : "";
+              btn.setAttribute("aria-pressed", String(next));
+              rpc("rafqa_set_prayer", { p_member_id: member.memberId, p_token: member.token, p_prayer: key, p_done: next })
+                .then(function (res) {
+                  if (!res.ok) throw new Error("rpc");
+                  if (next && PRAYERS.every(function (p) { return mine.prayers[p[0]]; })) setMsg("ما شاء الله، كملت صلواتك الخمسة النهاردة 🎉");
+                })
+                .catch(function () { mine.prayers[key] = !next; btn.classList.toggle("done", !next); btn.textContent = !next ? "✓" : ""; btn.setAttribute("aria-pressed", String(!next)); setMsg("معرفناش نحفظ، اتأكد من النت وجرّب تاني", true); });
+            });
+          });
+          [["rqAdhkarMorning", "morning", "adhkarMorning"], ["rqAdhkarEvening", "evening", "adhkarEvening"]].forEach(function (cfg) {
+            var btn = document.getElementById(cfg[0]);
+            if (!btn) return;
+            btn.addEventListener("click", function () {
+              var mine = me(); if (!mine) return;
+              var next = !mine[cfg[2]];
+              mine[cfg[2]] = next;
+              btn.classList.toggle("done", next); btn.setAttribute("aria-pressed", String(next));
+              btn.textContent = btn.textContent.replace(/ ✓$/, "") + (next ? " ✓" : "");
+              rpc("rafqa_set_adhkar", { p_member_id: member.memberId, p_token: member.token, p_kind: cfg[1], p_done: next })
+                .then(function (res) { if (!res.ok) throw new Error("rpc"); if (next) setMsg("تقبل الله، علّمت على أذكارك ✓"); })
+                .catch(function () { mine[cfg[2]] = !next; btn.classList.toggle("done", !next); btn.setAttribute("aria-pressed", String(!next)); btn.textContent = btn.textContent.replace(/ ✓$/, "") + (!next ? " ✓" : ""); setMsg("معرفناش نحفظ، اتأكد من النت وجرّب تاني", true); });
+            });
+          });
+          var tas = document.getElementById("rqTasbih");
+          if (tas) tas.addEventListener("click", function () {
+            member.pendingTasbih = (member.pendingTasbih || 0) + 1;
+            saveMember(member);
+            updateTasbihLine();
+            var mine = me();
+            var myWeek = (mine ? mine.tasbihWeek : 0) + member.pendingTasbih;
+            if (myWeek % 100 === 0) setMsg("بارك الله فيك، وصلت " + fmt(myWeek) + " استغفار الأسبوع ده 🎉");
+            if (navigator.vibrate && myWeek % 100 === 0) navigator.vibrate(30);
+            scheduleTasbihSend();
+          });
+          Array.prototype.forEach.call(body.querySelectorAll("[data-cheer]"), function (btn) {
+            btn.addEventListener("click", function () {
+              var to = btn.getAttribute("data-cheer"), name = btn.getAttribute("data-name");
+              btn.disabled = true;
+              rpc("rafqa_send_cheer", { p_member_id: member.memberId, p_token: member.token, p_to_member_id: to, p_message_code: "keep_going" })
+                .then(function (res) {
+                  btn.disabled = false;
+                  if (res.ok) setMsg("وصل تشجيعك لـ" + name + " 💪");
+                  else setMsg((res.error && res.error.message) || "معرفناش نبعت التشجيع", true);
+                })
+                .catch(function () { btn.disabled = false; setMsg("مش قادرين نوصل للخدمة دلوقتي، جرّب تاني", true); });
+            });
+          });
+          var whats = document.getElementById("rqInviteWhats");
+          if (whats) whats.addEventListener("click", function () {
+            if (!member.inviteCode) { setMsg("كود الدعوة مش محفوظ على الجهاز ده، اطلبه من مؤسس الجروب", true); return; }
+            var text = "تعالى انضم لجروبنا «" + state.group.name + "» في رفقة دقيقة 🤝 نتابع صلواتنا وأذكارنا ونشجع بعض: " + inviteLink(member.inviteCode);
+            window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
+          });
+          var copy = document.getElementById("rqInviteCopy");
+          if (copy) copy.addEventListener("click", function () {
+            if (!member.inviteCode) { setMsg("كود الدعوة مش محفوظ على الجهاز ده، اطلبه من مؤسس الجروب", true); return; }
+            var link = inviteLink(member.inviteCode);
+            function done() { setMsg("اتنسخ رابط الدعوة، ابعته لصحابك 💬"); }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(link).then(done, function () { setMsg("انسخ الرابط ده: " + link); });
+            } else setMsg("انسخ الرابط ده: " + link);
+          });
+          var ref = document.getElementById("rqRefresh");
+          if (ref) ref.addEventListener("click", function () { refresh(false); });
+          var leave = document.getElementById("rqLeave");
+          if (leave) leave.addEventListener("click", function () {
+            if (!window.confirm("تخرج من الجروب على الجهاز ده؟ عضويتك المحفوظة هنا هتتمسح.")) return;
+            member = null; state = null; saveMember(null);
+            setMsg("خرجت من الجروب على الجهاز ده. تقدر تنضم تاني بكود دعوة.");
+            renderGuest(joinCodeFromHash());
+          });
+          var saveGoal = document.getElementById("rqSaveGoal");
+          if (saveGoal) saveGoal.addEventListener("click", function () {
+            var val = parseInt(document.getElementById("rqGoal").value, 10);
+            if (!val || val < 100) { setMsg("الهدف لازم يكون ١٠٠ على الأقل", true); return; }
+            submit(this, rpc("rafqa_set_weekly_goal", { p_member_id: member.memberId, p_token: member.token, p_weekly_goal: val }), function () {
+              setMsg("اتحفظ هدف الأسبوع الجديد ✓"); refresh(false);
+            });
+          });
+          var regen = document.getElementById("rqRegen");
+          if (regen) regen.addEventListener("click", function () {
+            if (!window.confirm("تجدد كود الدعوة؟ الكود القديم هيبطل يشتغل.")) return;
+            submit(this, rpc("rafqa_regenerate_invite", { p_member_id: member.memberId, p_token: member.token }), function (d) {
+              member.inviteCode = d.inviteCode; saveMember(member);
+              setMsg("اتعمل كود دعوة جديد، ابعت الرابط الجديد لصحابك 💬");
+            });
+          });
+        }
+        function updateTasbihLine() {
+          var line = document.getElementById("rqTotalLine"), fill = document.getElementById("rqFill");
+          if (!line || !state) return;
+          var pending = member.pendingTasbih || 0;
+          var total = (state.week.tasbihTotal || 0) + pending;
+          var myWeek = (me() ? me().tasbihWeek : 0) + pending;
+          var goal = state.group.weeklyGoal;
+          var pct = goal > 0 ? Math.min(100, Math.round(total / goal * 100)) : 0;
+          line.innerHTML = "وصلنا <b>" + fmt(total) + "</b> من " + fmt(goal) + " (" + fmt(pct) + "٪) · مساهمتك <b>" + fmt(myWeek) + "</b>";
+          if (fill) fill.style.width = pct + "%";
+        }
+        function scheduleTasbihSend() {
+          if (tasbihTimer) clearTimeout(tasbihTimer);
+          tasbihTimer = setTimeout(sendTasbih, 1500);
+        }
+        function sendTasbih() {
+          if (!member || !member.pendingTasbih) return;
+          var amount = Math.min(member.pendingTasbih, 1000);
+          rpc("rafqa_add_tasbih", { p_member_id: member.memberId, p_token: member.token, p_amount: amount })
+            .then(function (res) {
+              if (!res.ok) throw new Error("rpc");
+              member.pendingTasbih -= amount;
+              saveMember(member);
+              if (state && me()) { me().tasbihWeek += amount; me().tasbihToday += amount; state.week.tasbihTotal += amount; updateTasbihLine(); }
+              if (member.pendingTasbih > 0) scheduleTasbihSend();
+            })
+            .catch(function () {
+              setMsg("استغفارك محفوظ على جهازك وهيتبعت أول ما النت يرجع", true);
+              tasbihTimer = setTimeout(sendTasbih, 20000);
+            });
+        }
+
+        /* ---------- state refresh ---------- */
+        function refresh(first) {
+          if (!member) { renderGuest(joinCodeFromHash()); return; }
+          if (first && !state) body.innerHTML = '<p class="rafqa-msg" role="status">بنجيب حالة جروبك…</p>';
+          rpc("rafqa_get_state", { p_member_id: member.memberId, p_token: member.token, p_since_cheer_id: member.lastCheerId || 0 })
+            .then(function (res) {
+              if (!res.ok) {
+                if (res.error && res.error.code === "unauthorized") {
+                  member = null; state = null; saveMember(null);
+                  setMsg("عضويتك على الجهاز ده مش صالحة، انضم تاني بكود دعوة.", true);
+                  renderGuest(joinCodeFromHash());
+                } else setMsg((res.error && res.error.message) || "حصلت مشكلة، جرّب تحدّث", true);
+                return;
+              }
+              state = res.data;
+              member.groupName = state.group.name;
+              var cheers = state.cheers || [];
+              if (cheers.length) {
+                var last = cheers[cheers.length - 1];
+                member.lastCheerId = last.cheerId;
+                setMsg(last.fromNickname + " بيقولك: " + (CHEER_TEXT[last.messageCode] || CHEER_TEXT.keep_going));
+              }
+              saveMember(member);
+              renderMember();
+              if (member.pendingTasbih > 0) scheduleTasbihSend();
+            })
+            .catch(function () {
+              if (!state) {
+                body.innerHTML = '<div class="rafqa-card" style="text-align:center"><h3>مش قادرين نوصل لرفقتك دلوقتي</h3>' +
+                  '<p>اتأكد من النت وجرّب تاني، عضويتك محفوظة على جهازك.</p>' +
+                  '<button class="rafqa-btn" id="rqRetry" type="button">جرّب تاني</button></div>';
+                document.getElementById("rqRetry").addEventListener("click", function () { refresh(true); });
+              } else setMsg("التحديث وقف لحظة، دي آخر حالة وصلتنا. هنحاول تاني لوحدنا.", true);
+            });
+        }
+        refresh(true);
+        setInterval(function () { if (member && !document.hidden) refresh(false); }, 45000);
+        document.addEventListener("visibilitychange", function () {
+          if (member && !document.hidden) refresh(false);
+        });
+        window.addEventListener("hashchange", function () {
+          var code = joinCodeFromHash();
+          if (code && !member) renderGuest(code);
+        });
       })();
     </script>
     <script>
