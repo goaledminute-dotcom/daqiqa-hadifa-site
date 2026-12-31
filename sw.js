@@ -1,11 +1,11 @@
 /* Daqiqa Hadifa service worker: offline shell for the single-file site.
    Same-origin GETs are cached; cross-origin (fonts, videos.json) always
    goes to the network so follower/view counts stay live. */
-var CACHE = "daqiqa-hadifa-v26";
+var CACHE = "daqiqa-hadifa-v27";
 self.addEventListener("install", function (e) {
   e.waitUntil(
     caches.open(CACHE).then(function (c) {
-      return c.addAll(["./", "./assets/manifest.webmanifest", "./assets/logo.svg", "./assets/thumbs/7725056682799287570-lg.svg"]);
+      return c.addAll(["./", "./assets/manifest.webmanifest", "./assets/logo.svg", "./assets/badge.svg", "./assets/thumbs/7725056682799287570-lg.svg"]);
     }).then(function () { return self.skipWaiting(); })
   );
 });
@@ -62,7 +62,7 @@ self.addEventListener("push", function (e) {
     lang: "ar",
     dir: "rtl",
     icon: "./assets/logo.svg",
-    badge: "./assets/logo.svg",
+    badge: "./assets/badge.svg",
     data: { url: data.url || "./#rafqa" }
   };
   e.waitUntil(self.registration.showNotification(title, opts));

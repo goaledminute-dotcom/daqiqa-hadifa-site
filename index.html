@@ -6847,6 +6847,8 @@
         }
         function showSiteNotification(title, body, hash) {
           var opts = { body: body, tag: "daqiqa-" + title, lang: "ar", dir: "rtl",
+                       icon: SITE_URL + "assets/logo.svg",
+                       badge: SITE_URL + "assets/badge.svg",
                        data: { url: SITE_URL + (hash || "") } };
           if ("serviceWorker" in navigator && navigator.serviceWorker.ready) {
             return navigator.serviceWorker.ready.then(function (reg) {
