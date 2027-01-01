@@ -82,5 +82,23 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/assets/og-share.png",
+      "destination": "/api/img?name=og-share"
+    },
+    {
+      "source": "/assets/icon-192.png",
+      "destination": "/api/img?name=icon-192"
+    },
+    {
+      "source": "/assets/icon-512.png",
+      "destination": "/api/img?name=icon-512"
+    },
+    {
+      "source": "/assets/apple-touch-icon.png",
+      "destination": "/api/img?name=apple-touch-icon"
+    }
   ]
 }
