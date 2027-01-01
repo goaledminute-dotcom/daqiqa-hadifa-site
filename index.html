@@ -3884,7 +3884,7 @@
         <p class="year">دقيقة هادفة | ١٤٢٧هـ — تذكير قصير... أثر يدوم</p>
         <details class="privacy-note" id="privacy">
           <summary>الخصوصية</summary>
-          <p>مفيش حسابات ولا تتبّع إعلاني. إعداداتك وتقدّمك — الثيم والمفضلة ومدينة المواقيت ومتابعة العبادات والسبحة — بيتحفظوا على جهازك بس، ومسح بيانات المتصفح بيمسحهم. لو استخدمت «موقعي» فمكانك بيتقرّب وبيتحفظ على جهازك لحساب المواقيت. في «رفقة دقيقة» بيتحفظ على الخادم اسمك المستعار واسم الجروب وتقدّمك اليومي عشان صحابك يشوفوا لوحة الجروب، وعضويتك على جهازك. ولو فعّلت إشعارات التذكير بيتحفظ اشتراك الإشعارات ومدينة المواقيت عشان يوصلك التذكير في معاده، وتقدر توقفه في أي وقت من قسم رفقة. الروابط الخارجية والفيديوهات بتفتح بس لما تدوس عليها.</p>
+          <p>مفيش حسابات ولا تتبّع إعلاني. إعداداتك وتقدّمك — الثيم والمفضلة ومدينة المواقيت ومتابعة العبادات والسبحة — بيتحفظوا على جهازك بس، ومسح بيانات المتصفح بيمسحهم. لو استخدمت «موقعي» فمكانك بيتقرّب وبيتحفظ على جهازك لحساب المواقيت. في «رفقة دقيقة» بيتحفظ على الخادم اسمك المستعار واسم الجروب وتقدّمك اليومي عشان صحابك يشوفوا لوحة الجروب، وعضويتك على جهازك. ولو فعّلت إشعارات التذكير بيتحفظ اشتراك الإشعارات ومدينة المواقيت عشان يوصلك التذكير في معاده، وتقدر توقفه في أي وقت من إعدادات إشعارات المتصفح أو الجهاز. الروابط الخارجية والفيديوهات بتفتح بس لما تدوس عليها.</p>
         </details>
       </div>
     </footer>
@@ -8042,12 +8042,10 @@
           }).then(function (sub2) {
             if (!document.getElementById("rqPushBtn")) return;
             if (sub2 && Notification.permission === "granted") {
-              /* already enabled: keep only a compact stop control */
-              slot.hidden = false;
-              slot.innerHTML = '<p class="rafqa-push-sub">إشعارات التذكير شغالة على الجهاز ده.</p>' +
-                '<button type="button" class="rafqa-push-btn" id="rqPushBtn">إيقاف إشعارات التذكير</button>';
-              var stopBtn = document.getElementById("rqPushBtn");
-              if (stopBtn) stopBtn.onclick = function () { togglePush(stopBtn); };
+              /* already enabled: no card at all (user request); stopping
+                 stays possible from browser/device notification settings */
+              slot.hidden = true;
+              slot.innerHTML = "";
               if (!pushSynced) {
                 pushSynced = true;
                 sendSubscriptionToServer(sub2).catch(function () {});
