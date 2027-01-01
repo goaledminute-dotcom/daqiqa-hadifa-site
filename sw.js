@@ -1,7 +1,7 @@
 /* Daqiqa Hadifa service worker: offline shell for the single-file site.
    Same-origin GETs are cached; cross-origin (fonts, videos.json) always
    goes to the network so follower/view counts stay live. */
-var CACHE = "daqiqa-hadifa-v35";
+var CACHE = "daqiqa-hadifa-v36";
 self.addEventListener("install", function (e) {
   e.waitUntil(
     caches.open(CACHE).then(function (c) {
@@ -61,7 +61,7 @@ self.addEventListener("push", function (e) {
     tag: data.tag || "rafqa-prayer",
     lang: "ar",
     dir: "rtl",
-    icon: "./assets/logo.svg", "./assets/logo-transparent.svg",
+    icon: "./assets/logo.svg",
     badge: "./assets/badge.svg",
     data: { url: data.url || "./#rafqa" }
   };
@@ -70,7 +70,12 @@ self.addEventListener("push", function (e) {
 
 self.addEventListener("notificationclick", function (e) {
   e.notification.close();
-  var url = (e.notification.data && e.notification.data.url) || "./";
+  var rawUrl = (e.notification.data && e.notification.data.url) || "./";
+  var url = "./#rafqa";
+  try {
+    var parsed = new URL(rawUrl, self.location.origin);
+    if (parsed.origin === self.location.origin) url = parsed.pathname + parsed.search + parsed.hash;
+  } catch (err) { /* keep safe same-origin fallback */ }
   e.waitUntil(
     self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (list) {
       for (var i = 0; i < list.length; i++) {
