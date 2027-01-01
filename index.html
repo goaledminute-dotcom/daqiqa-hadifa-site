@@ -816,10 +816,10 @@
       }
       .adhkar-progress { font-weight: 800; color: var(--ink-soft); }
       .adhkar-head .btn { margin-inline-start: auto; min-height: 2.9rem; padding-inline: 1.25rem; }
-      .adhkar-grid { display: grid; gap: 1rem; align-items: stretch; }
-      @media (min-width: 52rem) { .adhkar-grid { grid-template-columns: repeat(2, 1fr); } }
+      .adhkar-grid { display: grid; gap: 1rem; align-items: stretch; grid-template-columns: minmax(0, 1fr); }
+      @media (min-width: 52rem) { .adhkar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
       .adhkar-card {
-        display: flex; flex-direction: column; gap: 0.75rem;
+        display: flex; flex-direction: column; gap: 0.75rem; min-width: 0;
         background: var(--paper); border: 1px solid rgba(var(--gold-rgb), 0.45);
         border-radius: 1.35rem; padding: 1.2rem 1.3rem 1.3rem;
         box-shadow: 0 10px 26px rgba(var(--green-950-rgb), 0.07);
@@ -846,23 +846,38 @@
         background: linear-gradient(90deg, var(--green-700), var(--gold));
         transition: width 0.18s ease;
       }
-      .adhkar-foot { margin-top: auto; display: flex; align-items: center; gap: 0.8rem; }
+      .adhkar-foot {
+        margin-top: auto; display: grid; align-items: center; gap: 0.8rem;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      }
+      .adhkar-foot-side { display: flex; align-items: center; gap: 0.8rem; min-width: 0; }
+      .adhkar-foot-side.start { justify-self: start; }
+      .adhkar-foot-side.end { justify-self: end; }
+      /* counter circle: the remaining number only, progress ring around it */
       .adhkar-count-btn {
-        flex: 1; min-height: 3.65rem; padding: 0.4rem 1rem; border-radius: 999px;
-        border: 1.5px solid var(--green-900);
-        background: linear-gradient(180deg, var(--green-800), var(--green-900));
-        color: var(--on-dark); font-family: "Cairo", sans-serif;
-        font-weight: 900; font-size: 1.1rem; line-height: 1.4;
-        display: flex; align-items: center; justify-content: center; gap: 0.75rem;
+        position: relative; flex: none; width: 5.6rem; height: 5.6rem;
+        padding: 0; border: 0; border-radius: 50%;
+        background: conic-gradient(var(--gold) calc(var(--p, 0) * 1%), rgba(var(--gold-rgb), 0.22) 0);
+        color: var(--on-dark); font-family: "Cairo", sans-serif; font-weight: 900;
+        display: grid; place-items: center;
         touch-action: manipulation; user-select: none; -webkit-user-select: none;
-        transition: transform 0.1s ease, background-color 0.15s ease;
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 0.1s ease;
       }
-      .adhkar-count-btn:active { transform: scale(0.98); }
+      .adhkar-count-btn::before {
+        content: ""; position: absolute; inset: 5px; border-radius: 50%;
+        background: linear-gradient(180deg, var(--green-800), var(--green-900));
+      }
+      .adhkar-count-btn:active { transform: scale(0.96); }
       .adhkar-count-btn .remain {
-        font-size: 1.6rem; color: var(--gold-soft);
-        font-variant-numeric: tabular-nums; min-width: 2ch; text-align: center;
+        position: relative; z-index: 1; font-size: 2.1rem; line-height: 1;
+        color: var(--gold-soft); font-variant-numeric: tabular-nums; text-align: center;
       }
-      .adhkar-card.done .adhkar-count-btn { background: var(--green-700); border-color: var(--green-700); color: #fff; }
+      .adhkar-card.done .adhkar-count-btn {
+        background: conic-gradient(var(--gold) 100%, rgba(var(--gold-rgb), 0.22) 0);
+      }
+      .adhkar-card.done .adhkar-count-btn::before { background: var(--green-700); }
+      .adhkar-card.done .adhkar-count-btn .remain { color: #fff; font-size: 2.5rem; }
       .adhkar-reset {
         flex: none; width: 3rem; height: 3rem; border-radius: 50%;
         border: 1.5px solid rgba(var(--ink-rgb), 0.3); background: transparent;
@@ -1548,7 +1563,6 @@
       @keyframes tasbihPop {
         0% { transform: scale(1); } 40% { transform: scale(1.16); } 100% { transform: scale(1); }
       }
-      .tasbih-hint { font-weight: 800; color: rgba(var(--on-dark-rgb), 0.85); }
       .tasbih-msg { margin: 0.8rem auto 0; min-height: 1.75em; font-weight: 900; color: var(--green-800); }
       .tasbih-controls { display: flex; justify-content: center; gap: 0.75rem; margin-top: 0.4rem; flex-wrap: wrap; }
 
@@ -3623,7 +3637,6 @@
               <button class="tasbih-tap" id="tasbihTap" type="button" aria-label="عدّ الذكر">
                 <span class="tasbih-word" id="tasbihWord">سُبْحَانَ اللَّه</span>
                 <span class="tasbih-count" id="tasbihCount">٠</span>
-                <span class="tasbih-hint">اضغط للعدّ</span>
               </button>
               <p class="tasbih-msg" id="tasbihMsg" aria-live="polite"></p>
               <div class="tasbih-controls">
@@ -5018,14 +5031,12 @@
           if (item.free) {
             els.card.classList.toggle("done", remain > 0);
             els.barFill.style.width = Math.min(remain, 100) + "%";
+            els.btn.style.setProperty("--p", Math.min(remain, 100));
             els.btn.innerHTML = "";
             var freeCount = document.createElement("span");
             freeCount.className = "remain";
             freeCount.textContent = ar(remain);
-            var freeLabel = document.createElement("span");
-            freeLabel.textContent = "اضغط للعدّ — بلا عدد محدد";
             els.btn.appendChild(freeCount);
-            els.btn.appendChild(freeLabel);
             els.btn.setAttribute("aria-label",
               ar(remain) + " اضغط للعدّ — بلا عدد محدد — " + item.name);
             return;
@@ -5033,25 +5044,15 @@
           var done = remain <= 0;
           els.card.classList.toggle("done", done);
           els.barFill.style.width = ((item.repeat - remain) / item.repeat * 100) + "%";
-          if (done) {
-            els.btn.innerHTML = "";
-            els.btn.textContent = "تم ✓ تقبّل الله";
-            els.btn.setAttribute("aria-label", "تم ✓ تقبّل الله — " + item.name);
-          } else if (item.repeat === 1) {
-            els.btn.innerHTML = "";
-            els.btn.textContent = "قرأته ✓";
-            els.btn.setAttribute("aria-label", "قرأته ✓ — " + item.name);
-          } else {
-            els.btn.innerHTML = "";
-            var remainEl = document.createElement("span");
-            remainEl.className = "remain";
-            remainEl.textContent = ar(remain);
-            var labelEl = document.createElement("span");
-            labelEl.textContent = "متبقّي من " + ar(item.repeat) + " — اضغط للعدّ";
-            els.btn.appendChild(remainEl);
-            els.btn.appendChild(labelEl);
-            els.btn.setAttribute("aria-label", ar(remain) + " متبقّي من " + ar(item.repeat) + " — اضغط للعدّ — " + item.name);
-          }
+          els.btn.style.setProperty("--p", (item.repeat - remain) / item.repeat * 100);
+          els.btn.innerHTML = "";
+          var remainEl = document.createElement("span");
+          remainEl.className = "remain";
+          remainEl.textContent = done ? "✓" : ar(remain);
+          els.btn.appendChild(remainEl);
+          els.btn.setAttribute("aria-label", done
+            ? "تم ✓ تقبّل الله — " + item.name
+            : ar(remain) + " متبقّي من " + ar(item.repeat) + " — اضغط للعدّ — " + item.name);
         }
         function updateAdhkarProgress() {
           var entries = adhkarEntries();
@@ -5154,10 +5155,12 @@
               updateAdhkarCard(listIdx);
               updateAdhkarProgress();
             });
-            foot.appendChild(btn);
-            foot.appendChild(makeFavButton("adhkar-fav", "adhkar",
-              adhkarFavId(entry.cat, item), item.name));
-            foot.appendChild(makeShareButton("adhkar-share",
+            var sideStart = document.createElement("div");
+            sideStart.className = "adhkar-foot-side start";
+            sideStart.appendChild(reset);
+            var sideEnd = document.createElement("div");
+            sideEnd.className = "adhkar-foot-side end";
+            sideEnd.appendChild(makeShareButton("adhkar-share",
               "شارك ذكر «" + item.name + "»",
               function () {
                 return {
@@ -5166,7 +5169,11 @@
                   url: SITE_URL + "#adhkar"
                 };
               }));
-            foot.appendChild(reset);
+            sideEnd.appendChild(makeFavButton("adhkar-fav", "adhkar",
+              adhkarFavId(entry.cat, item), item.name));
+            foot.appendChild(sideStart);
+            foot.appendChild(btn);
+            foot.appendChild(sideEnd);
             card.appendChild(foot);
 
             adhkarGridEl.appendChild(card);
@@ -6677,23 +6684,15 @@
           var done = remain <= 0;
           els.card.classList.toggle("done", done);
           els.barFill.style.width = ((item.repeat - remain) / item.repeat * 100) + "%";
+          els.btn.style.setProperty("--p", (item.repeat - remain) / item.repeat * 100);
           els.btn.textContent = "";
-          if (done) {
-            els.btn.textContent = "تم ✓ تقبّل الله";
-            els.btn.setAttribute("aria-label", "تم ✓ تقبّل الله — " + item.name);
-          } else if (item.repeat === 1) {
-            els.btn.textContent = "قرأته ودعيت به ✓";
-            els.btn.setAttribute("aria-label", "قرأته ودعيت به ✓ — " + item.name);
-          } else {
-            var remainEl = document.createElement("span");
-            remainEl.className = "remain";
-            remainEl.textContent = ar(remain);
-            var labelEl = document.createElement("span");
-            labelEl.textContent = "متبقّي من " + ar(item.repeat) + " — اضغط للعدّ";
-            els.btn.appendChild(remainEl);
-            els.btn.appendChild(labelEl);
-            els.btn.setAttribute("aria-label", ar(remain) + " متبقّي من " + ar(item.repeat) + " — اضغط للعدّ — " + item.name);
-          }
+          var remainEl = document.createElement("span");
+          remainEl.className = "remain";
+          remainEl.textContent = done ? "✓" : ar(remain);
+          els.btn.appendChild(remainEl);
+          els.btn.setAttribute("aria-label", done
+            ? "تم ✓ تقبّل الله — " + item.name
+            : ar(remain) + " متبقّي من " + ar(item.repeat) + " — اضغط للعدّ — " + item.name);
         }
         function updateDuasProgress() {
           var entries = duasEntries();
@@ -6779,10 +6778,12 @@
               updateDuasCard(listIdx);
               updateDuasProgress();
             });
-            foot.appendChild(btn);
-            foot.appendChild(makeFavButton("adhkar-fav", "duas",
-              duasFavId(entry.cat, item), item.name));
-            foot.appendChild(makeShareButton("adhkar-share",
+            var sideStart = document.createElement("div");
+            sideStart.className = "adhkar-foot-side start";
+            sideStart.appendChild(reset);
+            var sideEnd = document.createElement("div");
+            sideEnd.className = "adhkar-foot-side end";
+            sideEnd.appendChild(makeShareButton("adhkar-share",
               "شارك دعاء «" + item.name + "»",
               function () {
                 return {
@@ -6791,7 +6792,11 @@
                   url: SITE_URL + "#duas"
                 };
               }));
-            foot.appendChild(reset);
+            sideEnd.appendChild(makeFavButton("adhkar-fav", "duas",
+              duasFavId(entry.cat, item), item.name));
+            foot.appendChild(sideStart);
+            foot.appendChild(btn);
+            foot.appendChild(sideEnd);
             card.appendChild(foot);
             duasGridEl.appendChild(card);
             duasCardEls.push({ card: card, btn: btn, barFill: barFill, entry: entry });
