@@ -1,11 +1,11 @@
 /* Daqiqa Hadifa service worker: offline shell for the single-file site.
    Same-origin GETs are cached; cross-origin (fonts, videos.json) always
    goes to the network so follower/view counts stay live. */
-var CACHE = "daqiqa-hadifa-v32";
+var CACHE = "daqiqa-hadifa-v33";
 self.addEventListener("install", function (e) {
   e.waitUntil(
     caches.open(CACHE).then(function (c) {
-      return c.addAll(["./", "./assets/manifest.webmanifest", "./assets/logo.svg", "./favicon.svg", "./assets/badge.svg", "./assets/thumbs/7725556184760995079-lg.svg"]);
+      return c.addAll(["./", "./assets/manifest.webmanifest", "./assets/logo.svg", "./assets/logo-transparent.svg", "./favicon.svg", "./assets/badge.svg", "./assets/thumbs/7725556184760995079-lg.svg"]);
     }).then(function () { return self.skipWaiting(); })
   );
 });
@@ -61,7 +61,7 @@ self.addEventListener("push", function (e) {
     tag: data.tag || "rafqa-prayer",
     lang: "ar",
     dir: "rtl",
-    icon: "./assets/logo.svg",
+    icon: "./assets/logo.svg", "./assets/logo-transparent.svg",
     badge: "./assets/badge.svg",
     data: { url: data.url || "./#rafqa" }
   };

@@ -1991,6 +1991,104 @@
       html[data-palette="bw"][data-theme="light"] .palette-btn[aria-pressed="true"] {
         border-color: #111111; background: rgba(0,0,0,0.12); color: #000000;
       }
+    
+      /* ===== Bottom nav + logo-only header (approved preview v2, logo ~44px) ===== */
+      .topbar{
+        border-bottom:0;
+        background:linear-gradient(180deg, rgba(var(--green-900-rgb),.97), rgba(var(--green-900-rgb),.90));
+        box-shadow:0 12px 34px rgba(0,0,0,.16);
+      }
+      .nav{min-height:4.1rem;padding-block:.4rem;gap:.55rem}
+      .brand{gap:0;padding:.15rem .1rem;border-radius:1rem}
+      .brand-logo-transparent{
+        width:2.75rem;height:auto;aspect-ratio:142/141;object-fit:contain;
+        border:0;border-radius:0;background:transparent;
+        filter:drop-shadow(0 2px 9px rgba(var(--gold-rgb),.20));
+      }
+      .menu-btn,.theme-btn{width:2.65rem;height:2.65rem}
+      .nav-follow{min-height:2.65rem}
+      html[data-palette="bw"][data-theme="light"] .topbar{
+        background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(255,255,255,.92));
+        border-bottom:0;box-shadow:0 12px 34px rgba(0,0,0,.10);
+      }
+      html[data-palette="bw"][data-theme="light"] .brand-logo-transparent{filter:invert(1)}
+
+      .bottom-nav{display:none}
+      @media (max-width:63.99rem){
+        body{padding-bottom:calc(4.95rem + env(safe-area-inset-bottom,0px))}
+        html{scroll-padding-bottom:calc(5.15rem + env(safe-area-inset-bottom,0px))}
+        .bottom-nav{
+          position:fixed;z-index:55;
+          inset-inline:0;bottom:0;
+          display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+          padding:0 0 env(safe-area-inset-bottom,0px);
+          border-top:1px solid rgba(var(--gold-rgb),.38);
+          background:rgba(var(--green-900-rgb),.82);
+          -webkit-backdrop-filter:blur(20px) saturate(1.2);
+          backdrop-filter:blur(20px) saturate(1.2);
+          box-shadow:0 -14px 38px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,255,255,.06);
+        }
+        .bottom-nav-item{
+          position:relative;min-width:0;min-height:4.35rem;
+          display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.22rem;
+          padding-top:.35rem;
+          color:rgba(var(--on-dark-rgb),.62);text-decoration:none;
+          font-family:'Cairo','Tajawal',sans-serif;font-size:.76rem;font-weight:800;line-height:1.15;
+          transition:color .18s ease;
+        }
+        .bottom-nav-item::before{
+          content:"";position:absolute;top:-1px;left:50%;transform:translateX(-50%) scaleX(.4);
+          width:2rem;height:3px;border-radius:0 0 3px 3px;
+          background:var(--gold-soft);opacity:0;transition:opacity .18s ease,transform .18s ease;
+        }
+        .bottom-nav-item .icon{width:1.5rem;height:1.5rem;flex:none}
+        .bottom-nav-item span{white-space:nowrap}
+        .bottom-nav-item[aria-current="page"]{color:var(--gold-soft)}
+        .bottom-nav-item[aria-current="page"]::before{opacity:1;transform:translateX(-50%) scaleX(1)}
+        .bottom-nav-item[aria-current="page"] .icon{filter:drop-shadow(0 3px 8px rgba(var(--gold-rgb),.45))}
+        .bottom-nav-item:focus-visible{outline:2px solid var(--gold-soft);outline-offset:-2px}
+        .toast{bottom:calc(5.15rem + env(safe-area-inset-bottom,0px))}
+        html[data-palette="bw"][data-theme="light"] .bottom-nav{
+          background:rgba(255,255,255,.85);border-top-color:rgba(0,0,0,.22);
+          box-shadow:0 -14px 38px rgba(0,0,0,.14);
+        }
+        html[data-palette="bw"][data-theme="light"] .bottom-nav-item{color:rgba(17,17,17,.55)}
+        html[data-palette="bw"][data-theme="light"] .bottom-nav-item[aria-current="page"]{color:#000}
+        html[data-palette="bw"][data-theme="light"] .bottom-nav-item::before{background:#000}
+      }
+      @media (max-width:30rem){
+        .nav{gap:.38rem;min-height:4rem}
+        .brand-logo-transparent{width:2.75rem}
+        .menu-btn,.theme-btn{width:2.45rem;height:2.45rem}
+        .menu-btn .icon,.theme-btn .icon{width:1.2rem;height:1.2rem}
+        .nav-follow{min-height:2.45rem;padding-inline:.72rem;font-size:.9rem}
+      }
+      @media (prefers-reduced-motion:reduce){.bottom-nav-item,.bottom-nav-item::before{transition:none}}
+
+      /* ===== Adhkar/duas counter: option C (user-chosen) — original flank
+         layout fixed: slightly smaller circle centred, reset at one edge,
+         share+fav at the other, equal outer margins, no overlap ===== */
+      .adhkar-foot{
+        width:100%;margin-inline:auto;
+        grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+        grid-template-areas:"reset count side";
+        gap:.8rem;align-items:center;
+      }
+      .adhkar-foot .adhkar-count-btn{width:4.5rem;height:4.5rem}
+      .adhkar-foot .adhkar-count-btn .remain{font-size:1.8rem}
+      .adhkar-foot .adhkar-reset,.adhkar-foot .adhkar-share,.adhkar-foot .adhkar-fav{
+        width:2.65rem;height:2.65rem;flex:none;
+      }
+      .adhkar-foot .adhkar-reset{grid-area:reset;justify-self:start}
+      .adhkar-foot-side.end{display:flex;grid-area:side;justify-self:end;gap:.55rem}
+      @media (max-width:21.25rem){
+        .adhkar-foot{gap:.45rem}
+        .adhkar-foot .adhkar-count-btn{width:4rem;height:4rem}
+        .adhkar-foot .adhkar-count-btn .remain{font-size:1.6rem}
+        .adhkar-foot .adhkar-reset,.adhkar-foot .adhkar-share,.adhkar-foot .adhkar-fav{width:2.25rem;height:2.25rem}
+        .adhkar-foot-side.end{gap:.4rem}
+      }
+
     </style>
     <noscript>
       <style>
@@ -2272,8 +2370,7 @@
       <div class="wrap">
         <nav class="nav" aria-label="أقسام الصفحة">
           <a class="brand" href="#home" aria-label="دقيقة هادفة — الرئيسية">
-            <img class="brand-logo" decoding="async" src="assets/logo.svg" alt="" width="160" height="160" />
-            <span class="brand-name"><span>دقيقة</span><span class="second">هادفة</span></span>
+            <img class="brand-logo brand-logo-transparent" decoding="async" src="assets/logo-transparent.svg" alt="دقيقة هادفة" width="142" height="141" />
           </a>
           <button class="menu-btn search-btn" id="globalSearchBtn" type="button" aria-haspopup="dialog" aria-label="بحث شامل في الموقع">
             <svg class="icon" aria-hidden="true"><use href="#icon-search" /></svg>
@@ -8338,5 +8435,40 @@
         }, { passive: true });
       })();
     </script>
+  
+    <nav class="bottom-nav" aria-label="التنقل السفلي">
+      <a class="bottom-nav-item" href="#home" data-bottom-nav="home" aria-current="page">
+        <svg class="icon" aria-hidden="true"><use href="#icon-home" /></svg><span>الرئيسية</span>
+      </a>
+      <a class="bottom-nav-item" href="#videos" data-bottom-nav="videos">
+        <svg class="icon" aria-hidden="true"><use href="#icon-play" fill="currentColor" /></svg><span>الفيديوهات</span>
+      </a>
+      <a class="bottom-nav-item" href="#adhkar" data-bottom-nav="adhkar">
+        <svg class="icon" aria-hidden="true"><use href="#icon-book" /></svg><span>الأذكار</span>
+      </a>
+      <a class="bottom-nav-item" href="#tracker" data-bottom-nav="tracker">
+        <svg class="icon" aria-hidden="true"><use href="#icon-list-check" /></svg><span>العبادات</span>
+      </a>
+      <a class="bottom-nav-item" href="#rafqa" data-bottom-nav="rafqa">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.5-3.2 2.6-5 5.5-5s5 1.8 5.5 5"/><circle cx="17.2" cy="9" r="2.5"/><path d="M16.4 15.2c2.2.2 3.7 1.7 4.1 4.3"/></svg><span>رفقة</span>
+      </a>
+    </nav>
+    <script>
+      (function(){
+        var map={home:'home',videos:'videos',series:'videos',seriespage:'videos',adhkar:'adhkar',duas:'adhkar',tracker:'tracker',rafqa:'rafqa'};
+        function sync(){
+          var h=(location.hash||'#home').slice(1).split(/[/?]/)[0]||'home';
+          var active=map[h]||'';
+          document.querySelectorAll('[data-bottom-nav]').forEach(function(a){
+            if(a.getAttribute('data-bottom-nav')===active)a.setAttribute('aria-current','page');
+            else a.removeAttribute('aria-current');
+          });
+        }
+        window.addEventListener('hashchange',sync);
+        document.querySelectorAll('[data-bottom-nav]').forEach(function(a){a.addEventListener('click',function(){setTimeout(sync,0);});});
+        sync();
+      })();
+    </script>
+
   </body>
 </html>
