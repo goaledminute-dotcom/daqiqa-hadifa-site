@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "app.daqiqa.hadifa",
+    "sha256_cert_fingerprints": ["B3:40:4E:6C:FE:59:03:02:A3:55:51:FA:48:DA:09:E0:90:D1:7E:12:B1:1C:42:73:8D:11:79:C6:9C:23:98:BE"]
+  }
+}]
