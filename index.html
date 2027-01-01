@@ -2414,10 +2414,6 @@
               <button class="palette-btn" type="button" data-palette-choice="amber" aria-pressed="false"><span class="palette-dot palette-dot-amber" aria-hidden="true"></span>عنبر الشام</button>
             </div>
           </div>
-          <button class="theme-btn" id="themeBtn" type="button" aria-pressed="false" aria-label="التبديل للوضع الليلي" title="الوضع الليلي">
-            <svg class="icon icon-moon" aria-hidden="true"><use href="#icon-moon" /></svg>
-            <svg class="icon icon-sun" aria-hidden="true"><use href="#icon-sun" /></svg>
-          </button>
           <a class="btn btn-gold nav-follow" href="https://www.tiktok.com/@daqiqa_hadifa" target="_blank" rel="noopener noreferrer">
             <svg class="icon" aria-hidden="true"><use href="#icon-tiktok" /></svg>
             <span>تابع<span class="long"> على تيك توك</span></span>
@@ -4094,12 +4090,7 @@
               if (action === "rafqa") { goAnchor("home", "rafqa"); return; }
               if (action === "tasbih") { goAnchor("adhkar", "tasbih"); return; }
             }
-            if (e.target.closest("#menuThemeBtn")) {
-              var themeBtnEl = document.getElementById("themeBtn");
-              if (themeBtnEl) themeBtnEl.click();
-              syncMenuThemeLabel();
-              return; /* keep the menu open so the change is visible */
-            }
+            if (e.target.closest("#menuThemeBtn")) return; /* handled below; keep menu open */
             if (e.target.closest("#menuInstallBtn")) {
               closeMenu();
               var installBtnEl = document.getElementById("installBtn");
@@ -5474,7 +5465,6 @@
         }
 
         /* ---------- theme: manual toggle overrides system, saved ---------- */
-        var themeBtn = document.getElementById("themeBtn");
         var themeMeta = document.querySelector('meta[name="theme-color"]');
         var colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
         function storedTheme() {
@@ -5507,11 +5497,6 @@
           document.documentElement.setAttribute("data-theme", t);
           if (themeMeta) themeMeta.setAttribute("content", PALETTE_META[currentPalette()][t]);
           if (colorSchemeMeta) colorSchemeMeta.setAttribute("content", t);
-          if (themeBtn) {
-            themeBtn.setAttribute("aria-pressed", t === "dark" ? "true" : "false");
-            themeBtn.setAttribute("aria-label", t === "dark" ? "التبديل للوضع النهاري" : "التبديل للوضع الليلي");
-            themeBtn.title = t === "dark" ? "الوضع النهاري" : "الوضع الليلي";
-          }
         }
         applyPalette(currentPalette());
         var paletteBtns = document.querySelectorAll("[data-palette-choice]");
@@ -5522,11 +5507,15 @@
             try { window.localStorage.setItem("dq-palette", p); } catch (e) { /* private mode */ }
           });
         }
-        if (themeBtn) {
-          themeBtn.addEventListener("click", function () {
+        /* Day/night toggle lives in the menu only (header icon removed). */
+        var menuThemeBtn = document.getElementById("menuThemeBtn");
+        if (menuThemeBtn) {
+          menuThemeBtn.addEventListener("click", function () {
             var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
             applyTheme(next);
             try { window.localStorage.setItem("dq-theme", next); } catch (e) { /* private mode */ }
+            var label = document.getElementById("menuThemeLabel");
+            if (label) label.textContent = next === "dark" ? "الوضع النهاري" : "الوضع الليلي";
           });
         }
         if (window.matchMedia) {
