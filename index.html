@@ -846,13 +846,20 @@
         background: linear-gradient(90deg, var(--green-700), var(--gold));
         transition: width 0.18s ease;
       }
+      /* balanced action cross: reset and favourite flank the counter at equal
+         distances, share sits centred beneath it. The old 1-vs-2 side columns
+         overflowed into the circle on narrow phones. */
       .adhkar-foot {
-        margin-top: auto; display: grid; align-items: center; gap: 0.8rem;
+        margin-top: auto; margin-inline: auto; width: min(100%, 26rem);
+        display: grid; align-items: center; gap: 0.55rem 0.8rem;
         grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        grid-template-areas: "reset count fav" ". share .";
       }
-      .adhkar-foot-side { display: flex; align-items: center; gap: 0.8rem; min-width: 0; }
-      .adhkar-foot-side.start { justify-self: start; }
-      .adhkar-foot-side.end { justify-self: end; }
+      .adhkar-foot-side { display: contents; }
+      .adhkar-foot .adhkar-reset { grid-area: reset; justify-self: start; }
+      .adhkar-foot .adhkar-count-btn { grid-area: count; }
+      .adhkar-foot .adhkar-fav { grid-area: fav; justify-self: end; }
+      .adhkar-foot .adhkar-share { grid-area: share; justify-self: center; }
       /* counter circle: the remaining number only, progress ring around it */
       .adhkar-count-btn {
         position: relative; flex: none; width: 5.6rem; height: 5.6rem;
